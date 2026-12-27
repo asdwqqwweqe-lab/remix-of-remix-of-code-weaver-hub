@@ -31,7 +31,7 @@ export async function fetchPublicShare(token: string): Promise<PublicShareResult
     const row = Array.isArray(data) ? data[0] : data;
     if (!row) return { status: 'not-found' };
     if (row.revoked) return { status: 'revoked' };
-    return { status: 'ok', snapshot: row.snapshot as PostShareSnapshot };
+    return { status: 'ok', snapshot: row.snapshot as unknown as PostShareSnapshot };
   }
 
   const { data: fallback, error: fallbackError } = await supabase

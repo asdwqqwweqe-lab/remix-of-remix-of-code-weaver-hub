@@ -49,7 +49,7 @@ export async function fetchPublishedPage(slug: string): Promise<PublishedPage | 
   const { data, error } = await supabase.rpc('get_published_page', { p_slug: slug });
   if (!error) {
     const row = Array.isArray(data) ? data[0] : data;
-    return (row as PublishedPage) ?? null;
+    return (row as unknown as PublishedPage) ?? null;
   }
   return null;
 }

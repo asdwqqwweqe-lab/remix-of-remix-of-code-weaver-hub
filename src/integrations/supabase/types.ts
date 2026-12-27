@@ -294,6 +294,43 @@ export type Database = {
         }
         Relationships: []
       }
+      published_pages: {
+        Row: {
+          blocks: NonNullable<Json>
+          created_at: string
+          direction: string
+          id: string
+          is_public: boolean
+          owner_id: string
+          slug: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          blocks?: NonNullable<Json>
+          created_at?: string
+          direction?: string
+          id?: string
+          is_public?: boolean
+          owner_id: string
+          slug: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          blocks?: NonNullable<Json>
+          created_at?: string
+          direction?: string
+          id?: string
+          is_public?: boolean
+          owner_id?: string
+          slug?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       quiz_results: {
         Row: {
           created_at: string
@@ -583,6 +620,34 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_public_share: {
+        Args: { p_token: string }
+        Returns: {
+          revoked: boolean
+          snapshot: Json
+        }[]
+      }
+      get_published_page: {
+        Args: { p_slug: string }
+        Returns: {
+          blocks: Json
+          direction: string
+          slug: string
+          title: string
+          updated_at: string
+        }[]
+      }
+      get_shared_doc: {
+        Args: { p_token: string }
+        Returns: {
+          content: Json
+          id: string
+          kind: string
+          share_token: string
+          title: string
+          updated_at: string
+        }[]
+      }
       is_room_member: {
         Args: { _email: string; _room_id: string; _user_id: string }
         Returns: boolean

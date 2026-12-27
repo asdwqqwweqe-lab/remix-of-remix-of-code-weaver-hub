@@ -8,6 +8,13 @@
       "when": 1795021464555,
       "tag": "0000_restrict_reading_analytics_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798388576955,
+      "tag": "0001_security_and_share_fixes",
+      "breakpoints": true
     }
   ]
 }
