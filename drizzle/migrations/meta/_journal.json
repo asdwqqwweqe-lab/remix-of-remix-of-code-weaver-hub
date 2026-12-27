@@ -15,6 +15,13 @@
       "when": 1798388576955,
       "tag": "0001_security_and_share_fixes",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798388645688,
+      "tag": "0002_restrict_post_backlink_reads",
+      "breakpoints": true
     }
   ]
 }
