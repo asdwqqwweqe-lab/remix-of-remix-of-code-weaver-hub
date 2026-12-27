@@ -21,16 +21,17 @@ export type Database = {
           is_auto: boolean
           label: string
           size_bytes: number
-          snapshot: Json
+          snapshot: NonNullable<Json>
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           is_auto?: boolean
           label?: string
           size_bytes?: number
-          snapshot: Json
+          snapshot: NonNullable<Json>
           user_id: string
         }
         Update: {
@@ -39,7 +40,7 @@ export type Database = {
           is_auto?: boolean
           label?: string
           size_bytes?: number
-          snapshot?: Json
+          snapshot?: NonNullable<Json>
           user_id?: string
         }
         Relationships: []
@@ -61,6 +62,7 @@ export type Database = {
           user_id: string
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           authors?: string | null
           citation_type?: string
@@ -106,6 +108,7 @@ export type Database = {
           title: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           author_name?: string | null
@@ -146,6 +149,7 @@ export type Database = {
           owner_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -178,6 +182,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           encrypted_key: string
@@ -207,21 +212,22 @@ export type Database = {
           backup_name: string
           created_at: string
           id: string
-          pages_data: Json
+          pages_data: NonNullable<Json>
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           backup_name?: string
           created_at?: string
           id?: string
-          pages_data?: Json
+          pages_data?: NonNullable<Json>
           user_id: string
         }
         Update: {
           backup_name?: string
           created_at?: string
           id?: string
-          pages_data?: Json
+          pages_data?: NonNullable<Json>
           user_id?: string
         }
         Relationships: []
@@ -234,6 +240,7 @@ export type Database = {
           target_post_id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -257,18 +264,19 @@ export type Database = {
           id: string
           post_id: string
           revoked: boolean
-          snapshot: Json
+          snapshot: NonNullable<Json>
           token: string
           updated_at: string
           view_count: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
           id?: string
           post_id: string
           revoked?: boolean
-          snapshot: Json
+          snapshot: NonNullable<Json>
           token: string
           updated_at?: string
           view_count?: number
@@ -279,7 +287,7 @@ export type Database = {
           id?: string
           post_id?: string
           revoked?: boolean
-          snapshot?: Json
+          snapshot?: NonNullable<Json>
           token?: string
           updated_at?: string
           view_count?: number
@@ -296,6 +304,7 @@ export type Database = {
           total_questions: number
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -327,6 +336,7 @@ export type Database = {
           session_id: string
           time_on_page: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -359,6 +369,7 @@ export type Database = {
           topics: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           explanation: string
@@ -381,7 +392,7 @@ export type Database = {
       }
       shared_docs: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           created_at: string
           id: string
           is_public: boolean
@@ -391,8 +402,9 @@ export type Database = {
           title: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           id?: string
           is_public?: boolean
@@ -403,7 +415,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           id?: string
           is_public?: boolean
@@ -430,6 +442,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name?: string | null
           category?: string | null
@@ -471,6 +484,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name?: string | null
           body: string
@@ -501,6 +515,7 @@ export type Database = {
           item_type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -532,6 +547,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name?: string | null
           code: string
