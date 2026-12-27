@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -16,15 +16,19 @@ const GoogleIcon = () => (
 );
 
 const Login = () => {
-  const { isAuthenticated, isLoading, signInWithGoogle } = useAuth();
+  const { isAuthenticated, isLoading, signInWithGoogle, user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [signingIn, setSigningIn] = useState(false);
 
   useEffect(() => {
-    if (isAuthenticated && !isLoading) {
-      navigate('/');
+    // Anonymous sessions are created on boot for RLS; they are not a login.
+    const isAnonymous = Boolean((user as { is_anonymous?: boolean } | null)?.is_anonymous);
+    if (isAuthenticated && !isAnonymous && !isLoading) {
+      const from = (location.state as { from?: string } | null)?.from;
+      navigate(from && from !== '/login' ? from : '/', { replace: true });
     }
-  }, [isAuthenticated, isLoading, navigate]);
+  }, [isAuthenticated, isLoading, navigate, user, location.state]);
 
   const handleGoogleSignIn = async () => {
     setSigningIn(true);

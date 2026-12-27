@@ -664,7 +664,11 @@ const Gallery = () => {
                           try {
                             return hljs.highlight(selectedImage.code, { language: hlLang }).value;
                           } catch {
-                            return selectedImage.code;
+                            // Unknown language: escape instead of injecting raw text
+                            return selectedImage.code
+                              .replace(/&/g, '&amp;')
+                              .replace(/</g, '&lt;')
+                              .replace(/>/g, '&gt;');
                           }
                         })()
                       }}

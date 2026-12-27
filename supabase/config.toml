@@ -1,7 +1,5 @@
 project_id = "zxlpfpaswptuwxlzyiar"
 
-[functions.transcribe-audio]
-verify_jwt = false
-
-[functions.generate-flashcards]
-verify_jwt = false
+# All functions require a valid JWT. `transcribe-audio` and
+# `generate-flashcards` were opted out, which let any anonymous request burn
+# the project's AI credits. The app always calls them with a session.

@@ -118,7 +118,7 @@ ${JSON.stringify(currentStructure, null, 2)}
         return new Response(JSON.stringify({ error: "الرصيد غير كافٍ، يرجى إضافة رصيد" }), {
           status: 402,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });1
+        });
       }
       throw new Error(`AI gateway error: ${response.status}`);
     }

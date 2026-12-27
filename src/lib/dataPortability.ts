@@ -12,6 +12,21 @@ function download(filename: string, content: string, mime: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/** Zustand slice that holds provider API keys — never leave the device. */
+const SETTINGS_STORAGE_KEY = 'blog-settings-storage';
+
+function stripSettingsSecrets(raw: unknown): unknown {
+  if (!raw || typeof raw !== 'object') return raw;
+  const envelope = raw as { state?: { settings?: Record<string, unknown> } } & Record<string, unknown>;
+  const settings = envelope.state?.settings;
+  if (!settings) return raw;
+  const { openRouterKeys, geminiKeys, ollamaKeys, ...restSettings } = settings;
+  void openRouterKeys;
+  void geminiKeys;
+  void ollamaKeys;
+  return { ...envelope, state: { ...envelope.state, settings: restSettings } };
+}
+
 /** Dump every localStorage key into a versioned JSON envelope. */
 export function exportAllJson() {
   const data: Record<string, unknown> = {};
@@ -20,7 +35,12 @@ export function exportAllJson() {
     if (!k) continue;
     const v = localStorage.getItem(k);
     if (v == null) continue;
-    try { data[k] = JSON.parse(v); } catch { data[k] = v; }
+    try {
+      const parsed = JSON.parse(v);
+      data[k] = k === SETTINGS_STORAGE_KEY ? stripSettingsSecrets(parsed) : parsed;
+    } catch {
+      data[k] = v;
+    }
   }
   const envelope = {
     format: 'devtale-backup',

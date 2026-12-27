@@ -12,6 +12,7 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import SimpleCodeBlock from '@/components/common/SimpleCodeBlock';
+import DOMPurify from 'dompurify';
 
 interface CodeHighlighterProps {
   content: string;
@@ -546,7 +547,12 @@ const CodeHighlighter = ({
           dir={dir}
         >
           {isMarkdown(content) ? renderMarkdown(content) : (
-            <div dangerouslySetInnerHTML={{ __html: content }} style={{ fontSize: `${fontSize}px`, lineHeight }} />
+            <div
+              // Content can arrive from AI imports and public shares, so it is
+              // sanitised before it is injected as HTML.
+              dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(content) }}
+              style={{ fontSize: `${fontSize}px`, lineHeight }}
+            />
           )}
         </article>
       </div>

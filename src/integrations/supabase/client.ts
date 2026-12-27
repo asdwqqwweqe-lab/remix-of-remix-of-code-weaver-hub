@@ -14,5 +14,7 @@ export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABL
     storage: brokeredPreviewStorage(),
     persistSession: true,
     autoRefreshToken: true,
+    // PKCE keeps the OAuth tokens out of the address bar (#access_token=…)
+    flowType: 'pkce',
   }
 });

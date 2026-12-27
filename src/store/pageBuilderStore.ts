@@ -53,12 +53,15 @@ export const usePageBuilderStore = create<PageBuilderState>()(
       setActivePage: (id) => set({ activePageId: id }),
 
       reorderPages: (ids) => {
-        set((state) => ({
-          pages: ids.map((id, i) => {
-            const page = state.pages.find((p) => p.id === id)!;
-            return { ...page, order: i };
-          }),
-        }));
+        set((state) => {
+          const byId = new Map(state.pages.map((p) => [p.id, p]));
+          const ordered = ids
+            .map((id) => byId.get(id))
+            .filter((p): p is Page => Boolean(p));
+          // Keep pages that were not part of the reorder instead of dropping them
+          const rest = state.pages.filter((p) => !ids.includes(p.id));
+          return { pages: [...ordered, ...rest].map((p, i) => ({ ...p, order: i })) };
+        });
       },
 
       addBlock: (pageId, blockData, atIndex) => {
@@ -141,10 +144,13 @@ export const usePageBuilderStore = create<PageBuilderState>()(
         set((state) => ({
           pages: state.pages.map((p) => {
             if (p.id !== pageId) return p;
-            const blocks = blockIds.map((id, i) => {
-              const block = p.blocks.find((b) => b.id === id)!;
-              return { ...block, order: i };
-            });
+            const byId = new Map(p.blocks.map((b) => [b.id, b]));
+            const ordered = blockIds
+              .map((id) => byId.get(id))
+              .filter((b): b is Block => Boolean(b));
+            // Blocks missing from the incoming list are appended, never dropped
+            const rest = p.blocks.filter((b) => !blockIds.includes(b.id));
+            const blocks = [...ordered, ...rest].map((b, i) => ({ ...b, order: i }));
             return { ...p, blocks, updatedAt: new Date().toISOString() };
           }),
         }));

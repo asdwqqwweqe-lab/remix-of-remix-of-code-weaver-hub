@@ -5,6 +5,13 @@ import { lovable } from '@/integrations/lovable';
 
 const FIRST_LOGIN_KEY = 'blog_first_login';
 
+/** Remove OAuth tokens that a provider may have appended to the URL hash. */
+function stripAuthHash() {
+  if (typeof window === 'undefined') return;
+  if (!window.location.hash.includes('access_token')) return;
+  window.history.replaceState(null, '', window.location.pathname + window.location.search);
+}
+
 interface AuthContextType {
   isAuthenticated: boolean;
   isLoading: boolean;
@@ -26,6 +33,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     // Set up listener first
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, newSession) => {
+      if (newSession) stripAuthHash();
       setSession(newSession);
       setUser(newSession?.user ?? null);
 
@@ -41,6 +49,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     // Then hydrate current session
     supabase.auth.getSession().then(({ data: { session: existing } }) => {
+      if (existing) stripAuthHash();
       setSession(existing);
       setUser(existing?.user ?? null);
       setIsLoading(false);

@@ -85,9 +85,19 @@ const PostDetails = () => {
   const post = getPostById(id || '');
 
   useEffect(() => {
-    if (post) {
-      incrementViews(post.id);
-      setAIContext(`# ${post.title}\n\n${post.content}`);
+    if (!post) return;
+    setAIContext(`# ${post.title}\n\n${post.content}`);
+    // QA-09: count one view per browser session, and only for published posts
+    if (post.status === 'published') {
+      const key = `viewed:${post.id}`;
+      try {
+        if (!sessionStorage.getItem(key)) {
+          sessionStorage.setItem(key, '1');
+          incrementViews(post.id);
+        }
+      } catch {
+        incrementViews(post.id);
+      }
     }
     return () => setAIContext(null);
   }, [id]);
@@ -102,8 +112,13 @@ const PostDetails = () => {
 
   if (!post) {
     return (
-      <div className="text-center py-12">
-        <h2 className="text-2xl font-bold mb-4">{t('posts.notFound')}</h2>
+      <div className="text-center py-16 space-y-3">
+        <h2 className="text-2xl font-bold">{t('posts.notFound')}</h2>
+        <p className="text-muted-foreground text-sm">
+          {language === 'ar'
+            ? 'الرابط قديم أو تم حذف الموضوع، أو أنه غير متاح في هذا الجهاز.'
+            : 'The link may be old, the post was deleted, or it is not available on this device.'}
+        </p>
         <Link to="/posts">
           <Button>{t('common.backToList')}</Button>
         </Link>

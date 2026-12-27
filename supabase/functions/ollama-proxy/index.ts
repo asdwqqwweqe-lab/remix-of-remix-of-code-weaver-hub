@@ -7,6 +7,50 @@ const corsHeaders = {
 
 const OLLAMA_HOST = 'https://ollama.com';
 
+/**
+ * Ollama keys used to be written to `ollama_keys.encrypted_key` as plain text
+ * (the column name promised encryption that never happened). They are now
+ * encrypted with AES-GCM using KEYS_ENCRYPTION_SECRET. Rows written before the
+ * change have no `enc:v1:` prefix and are still read as-is, so nothing breaks
+ * until each key is re-saved.
+ */
+const KEY_PREFIX = 'enc:v1:';
+const ENC_SECRET = Deno.env.get('KEYS_ENCRYPTION_SECRET') ?? '';
+
+async function cryptoKey(): Promise<CryptoKey | null> {
+  if (!ENC_SECRET) return null;
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ENC_SECRET));
+  return crypto.subtle.importKey('raw', digest, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+}
+
+const b64 = (buf: ArrayBuffer) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+
+async function encryptKey(plain: string): Promise<string> {
+  const key = await cryptoKey();
+  if (!key) return plain; // no secret configured yet — keep legacy behaviour
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const cipher = await crypto.subtle.encrypt(
+    { name: 'AES-GCM', iv },
+    key,
+    new TextEncoder().encode(plain)
+  );
+  return `${KEY_PREFIX}${b64(iv.buffer)}:${b64(cipher)}`;
+}
+
+async function decryptKey(stored: string): Promise<string> {
+  if (!stored.startsWith(KEY_PREFIX)) return stored; // legacy plaintext row
+  const key = await cryptoKey();
+  if (!key) throw new Error('KEYS_ENCRYPTION_SECRET غير مضبوط — تعذّر فك تشفير المفتاح');
+  const [, , ivPart, cipherPart] = stored.split(':');
+  const plain = await crypto.subtle.decrypt(
+    { name: 'AES-GCM', iv: unb64(ivPart) },
+    key,
+    unb64(cipherPart)
+  );
+  return new TextDecoder().decode(plain);
+}
+
 interface OllamaRequest {
   action: 'chat' | 'test' | 'list-keys' | 'add-key' | 'delete-key' | 'update-key';
   messages?: Array<{ role: string; content: string }>;
@@ -109,7 +153,7 @@ Deno.serve(async (req) => {
           .insert({
             user_id: userId,
             name: keyName,
-            encrypted_key: keyValue, // In production, encrypt this
+            encrypted_key: await encryptKey(keyValue),
             is_active: true,
             fail_count: 0,
           })
@@ -234,6 +278,13 @@ Deno.serve(async (req) => {
 
         // Try each key
         for (const keyData of keys) {
+          let plainKey: string;
+          try {
+            plainKey = await decryptKey(keyData.encrypted_key);
+          } catch (e) {
+            console.error(`Key ${keyData.id} cannot be decrypted:`, e);
+            continue;
+          }
           try {
             if (stream) {
               // Streaming response
@@ -241,7 +292,7 @@ Deno.serve(async (req) => {
                 method: 'POST',
                 headers: {
                   'Content-Type': 'application/json',
-                  'Authorization': `Bearer ${keyData.encrypted_key}`,
+                  'Authorization': `Bearer ${plainKey}`,
                 },
                 body: JSON.stringify({
                   model: modelToUse,
@@ -272,7 +323,7 @@ Deno.serve(async (req) => {
                 method: 'POST',
                 headers: {
                   'Content-Type': 'application/json',
-                  'Authorization': `Bearer ${keyData.encrypted_key}`,
+                  'Authorization': `Bearer ${plainKey}`,
                 },
                 body: JSON.stringify({
                   model: modelToUse,

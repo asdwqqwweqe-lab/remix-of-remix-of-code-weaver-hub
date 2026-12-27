@@ -188,7 +188,7 @@ const App = () => {
                                     <Route path="/podcast" element={<PodcastGenerator />} />
                                     <Route path="/notifications" element={<NotificationsCenter />} />
                                     <Route path="/collab-live" element={<CollabEditor />} />
-                                    <Route path="/data" element={<DataPortability />} />
+                                    <Route path="/export-import" element={<DataPortability />} />
                                     <Route path="/roadmap" element={<Roadmap />} />
                                     <Route path="/reports" element={<Reports />} />
                                     <Route path="/reports/new" element={<ReportEditor />} />

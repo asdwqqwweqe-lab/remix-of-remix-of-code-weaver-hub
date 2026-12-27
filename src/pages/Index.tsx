@@ -92,15 +92,20 @@ const Index = () => {
           <Card>
             <CardHeader><CardTitle className="flex items-center gap-2"><Code className="w-5 h-5 text-accent" />{t('programmingLanguages.title')}</CardTitle></CardHeader>
             <CardContent className="space-y-2">
-              {programmingLanguages.slice(0, 6).map((lang) => (
-                <Link key={lang.id} to={`/languages/${lang.slug}`} className="flex items-center justify-between p-2 rounded-lg hover:bg-muted">
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: lang.color }} />
-                    <span>{lang.name}</span>
-                  </div>
-                  <Badge variant="secondary">{posts.filter(p => p.programmingLanguages.includes(lang.id)).length}</Badge>
-                </Link>
-              ))}
+              {programmingLanguages
+                // QA-12: a language with no posts is not a working link
+                .map((lang) => ({ lang, count: posts.filter(p => p.programmingLanguages.includes(lang.id)).length }))
+                .filter(({ count }) => count > 0)
+                .slice(0, 6)
+                .map(({ lang, count }) => (
+                  <Link key={lang.id} to={`/languages/${lang.slug}`} className="flex items-center justify-between p-2 rounded-lg hover:bg-muted">
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 rounded-full" style={{ backgroundColor: lang.color }} />
+                      <span>{lang.name}</span>
+                    </div>
+                    <Badge variant="secondary">{count}</Badge>
+                  </Link>
+                ))}
             </CardContent>
           </Card>
 

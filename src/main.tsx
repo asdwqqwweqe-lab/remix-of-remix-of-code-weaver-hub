@@ -4,10 +4,13 @@ import App from "./App.tsx";
 import "./index.css";
 import "./pages/Appearance"; // side-effect: applies saved UI prefs before render
 import { registerSW } from "./lib/registerSW";
+import ErrorBoundary from "./components/common/ErrorBoundary";
 
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <App />
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
   </React.StrictMode>
 );
 

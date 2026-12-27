@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Checkbox } from '@/components/ui/checkbox';
 import { CheckSquare, Copy, Trash2, Plus, Filter, Search } from 'lucide-react';
 import { toast } from 'sonner';
+import { localDateKey } from '@/lib/dateKey';
 import ShareLiveButton from '@/components/sharing/ShareLiveButton';
 
 type Priority = 'low' | 'med' | 'high';
@@ -40,7 +41,7 @@ const load = (): Task[] => {
   }
 };
 
-const todayStr = () => new Date().toISOString().slice(0, 10);
+const todayStr = () => localDateKey();
 
 export default function Tasks() {
   const { language, isRTL } = useLanguage();

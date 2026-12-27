@@ -1,3 +1,5 @@
+import { daysBetweenKeys, localDateKey } from './dateKey';
+
 const KEY = 'studyStreak.v1';
 
 export interface StreakData {
@@ -11,11 +13,13 @@ export interface StreakData {
 const MILESTONES = [3, 7, 30, 100];
 
 function todayKey() {
-  return new Date().toISOString().slice(0, 10);
+  // Local calendar day — the old UTC version reset streaks for anyone in
+  // UTC+ timezones who studied between midnight and 03:00 local time.
+  return localDateKey();
 }
 
 function daysBetween(a: string, b: string) {
-  return Math.floor((new Date(b).getTime() - new Date(a).getTime()) / (1000 * 60 * 60 * 24));
+  return daysBetweenKeys(a, b);
 }
 
 export function getStreak(): StreakData {

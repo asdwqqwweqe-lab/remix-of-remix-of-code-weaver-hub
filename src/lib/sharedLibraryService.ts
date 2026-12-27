@@ -59,6 +59,15 @@ export interface ListOptions {
   limit?: number;
 }
 
+/**
+ * PostgREST treats `,` `.` `(` `)` `%` `*` as filter syntax. Passing raw user
+ * input into `.or()` let a search like `a,b.eq.is_public` rewrite the filter,
+ * so the wildcards and separators are stripped before interpolation.
+ */
+function sanitizeFilterTerm(term: string): string {
+  return term.replace(/[%,()*\\]/g, ' ').trim().slice(0, 80);
+}
+
 export async function listSharedSnippets(opts: ListOptions = {}): Promise<{
   items: SharedSnippet[];
   likedIds: Set<string>;
@@ -71,7 +80,10 @@ export async function listSharedSnippets(opts: ListOptions = {}): Promise<{
     .limit(opts.limit ?? 60);
 
   if (opts.language) q = q.eq('language', opts.language);
-  if (opts.search) q = q.or(`title.ilike.%${opts.search}%,description.ilike.%${opts.search}%`);
+  if (opts.search) {
+    const term = sanitizeFilterTerm(opts.search);
+    if (term) q = q.or(`title.ilike.%${term}%,description.ilike.%${term}%`);
+  }
   if (opts.tag) q = q.contains('tags', [opts.tag]);
   q = opts.sort === 'popular'
     ? q.order('likes_count', { ascending: false })
@@ -205,7 +217,10 @@ export async function listSharedGallery(opts: GalleryListOptions = {}): Promise<
     .limit(opts.limit ?? 60);
 
   if (opts.category) q = q.eq('category', opts.category);
-  if (opts.search) q = q.or(`title.ilike.%${opts.search}%,description.ilike.%${opts.search}%`);
+  if (opts.search) {
+    const term = sanitizeFilterTerm(opts.search);
+    if (term) q = q.or(`title.ilike.%${term}%,description.ilike.%${term}%`);
+  }
   if (opts.tag) q = q.contains('tags', [opts.tag]);
   q = opts.sort === 'popular'
     ? q.order('likes_count', { ascending: false })

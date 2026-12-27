@@ -1,19 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Loader2, AlertTriangle, ExternalLink, Calendar } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
 import CodeHighlighter from '@/components/post/CodeHighlighter';
 import { Badge } from '@/components/ui/badge';
+import { fetchPublicShare, type PostShareSnapshot } from '@/lib/publicShareService';
 
-interface Snapshot {
-  title: string;
-  summary?: string;
-  content: string;
-  tags?: string[];
-  mainLanguage?: string;
-  updatedAt?: string;
-  capturedAt?: string;
-}
+type Snapshot = PostShareSnapshot;
 
 export default function PublicPostShare() {
   const { token } = useParams<{ token: string }>();
@@ -21,23 +13,24 @@ export default function PublicPostShare() {
   const [state, setState] = useState<'loading' | 'ok' | 'not-found' | 'revoked'>('loading');
 
   useEffect(() => {
+    let cancelled = false;
     (async () => {
-      if (!token) return setState('not-found');
-      const { data, error } = await supabase
-        .from('public_post_shares')
-        .select('snapshot, revoked, view_count, id')
-        .eq('token', token)
-        .maybeSingle();
-      if (error || !data) return setState('not-found');
-      if (data.revoked) return setState('revoked');
-      setSnap(data.snapshot as unknown as Snapshot);
-      setState('ok');
-      // increment view count (best-effort; anon has no UPDATE — silently ignore)
-      supabase.from('public_post_shares')
-        .update({ view_count: (data.view_count ?? 0) + 1 })
-        .eq('id', data.id)
-        .then(() => {});
+      if (!token) {
+        setState('not-found');
+        return;
+      }
+      const result = await fetchPublicShare(token);
+      if (cancelled) return;
+      if (result.status === 'ok') {
+        setSnap(result.snapshot);
+        setState('ok');
+        return;
+      }
+      setState(result.status);
     })();
+    return () => {
+      cancelled = true;
+    };
   }, [token]);
 
   if (state === 'loading') {

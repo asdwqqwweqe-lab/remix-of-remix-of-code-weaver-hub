@@ -102,9 +102,14 @@ const DAILY_LIMIT = 100; // Example limit
 const getStoredUsage = () => {
   const stored = localStorage.getItem('lovable-ai-usage');
   if (stored) {
-    const { count, date } = JSON.parse(stored);
-    const today = new Date().toDateString();
-    if (date === today) return count;
+    try {
+      const { count, date } = JSON.parse(stored);
+      const today = new Date().toDateString();
+      if (date === today && typeof count === 'number') return count;
+    } catch {
+      // corrupted counter — start fresh instead of crashing Settings
+      localStorage.removeItem('lovable-ai-usage');
+    }
   }
   return 0;
 };

@@ -22,6 +22,19 @@ export interface BackupSnapshot {
   reports: unknown;
 }
 
+/**
+ * Backups are stored in Supabase, so provider API keys (OpenRouter, Gemini,
+ * Ollama) are stripped before the snapshot leaves the device. Firebase config
+ * is kept because it is public by design and needed to re-attach sync.
+ */
+function settingsWithoutSecrets(settings: unknown): Record<string, unknown> {
+  const { openRouterKeys, geminiKeys, ollamaKeys, ...rest } = (settings ?? {}) as Record<string, unknown>;
+  void openRouterKeys;
+  void geminiKeys;
+  void ollamaKeys;
+  return rest;
+}
+
 export function buildSnapshot(): BackupSnapshot {
   const blog = useBlogStore.getState();
   const rm = useRoadmapStore.getState();
@@ -36,7 +49,7 @@ export function buildSnapshot(): BackupSnapshot {
     tags: blog.tags,
     roadmaps: rm.roadmaps,
     roadmapSections: rm.roadmapSections,
-    settings: s.settings,
+    settings: settingsWithoutSecrets(s.settings),
     pages: pb.pages,
     reports: rep.reports,
   };
@@ -113,7 +126,9 @@ export async function restoreBackup(id: string) {
     roadmaps: snap.roadmaps as never,
     roadmapSections: snap.roadmapSections as never,
   });
-  useSettingsStore.setState({ settings: snap.settings as never });
+  useSettingsStore.setState((state) => ({
+    settings: { ...state.settings, ...(snap.settings as Record<string, unknown>) },
+  }));
   usePageBuilderStore.setState({ pages: snap.pages as never });
   useReportStore.setState({ reports: snap.reports as never });
 }

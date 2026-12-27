@@ -149,7 +149,20 @@ export async function streamAI(
     }
   }
 
-  // For Lovable AI and OpenRouter, use edge function streaming
+  // OpenRouter has no server-side key on this project, so stream its answer by
+  // asking for the full completion and emitting it as a single delta.
+  if (provider === 'openrouter') {
+    const orMessages: ChatMessage[] = [];
+    if (systemPrompt) orMessages.push({ role: 'system', content: systemPrompt });
+    orMessages.push({ role: 'user', content: prompt });
+    const res = await callOpenRouter(orMessages);
+    if (!res.success) throw new Error(res.error || 'فشل الاتصال بمزوّد الذكاء الاصطناعي');
+    if (res.content) onDelta(res.content);
+    onDone();
+    return;
+  }
+
+  // Lovable AI: server-side SSE proxy (supabase/functions/ai-stream).
   const response = await fetch(
     `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-stream`,
     {
@@ -158,7 +171,7 @@ export async function streamAI(
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
       },
-      body: JSON.stringify({ prompt, systemPrompt, provider }),
+      body: JSON.stringify({ prompt, systemPrompt }),
     }
   );
 

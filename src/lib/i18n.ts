@@ -19,6 +19,8 @@ const resources = {
         settings: 'الإعدادات',
         newPost: 'موضوع جديد',
         search: 'بحث...',
+        collapseSidebar: 'طي القائمة الجانبية',
+        expandSidebar: 'توسيع القائمة الجانبية',
       },
       // Common
       common: {
@@ -30,6 +32,7 @@ const resources = {
         create: 'إنشاء',
         update: 'تحديث',
         search: 'بحث',
+        backToList: 'رجوع إلى المواضيع',
         filter: 'فلترة',
         all: 'الكل',
         none: 'لا يوجد',
@@ -63,6 +66,7 @@ const resources = {
         postTitle: 'عنوان الموضوع',
         summary: 'ملخص',
         content: 'المحتوى',
+        contentPlaceholder: 'اكتب محتوى الموضوع هنا…',
         category: 'التصنيف',
         tags: 'الوسوم',
         programmingLanguages: 'لغات البرمجة',
@@ -150,6 +154,7 @@ const resources = {
       // Programming Languages
       programmingLanguages: {
         title: 'لغات البرمجة',
+        posts: 'موضوع',
         newLanguage: 'لغة جديدة',
         add: 'إضافة لغة',
         edit: 'تعديل اللغة',
@@ -222,6 +227,7 @@ const resources = {
         yourName: 'اسمك',
         yourEmail: 'بريدك الإلكتروني',
         yourComment: 'اكتب تعليقك هنا...',
+        toSend: 'Ctrl+Enter للإرسال',
         reply: 'رد',
         pending: 'قيد المراجعة',
         approved: 'موافق عليه',
@@ -360,6 +366,8 @@ const resources = {
         settings: 'Settings',
         newPost: 'New Post',
         search: 'Search...',
+        collapseSidebar: 'Collapse sidebar',
+        expandSidebar: 'Expand sidebar',
       },
       // Common
       common: {
@@ -371,6 +379,7 @@ const resources = {
         create: 'Create',
         update: 'Update',
         search: 'Search',
+        backToList: 'Back to posts',
         filter: 'Filter',
         all: 'All',
         none: 'None',
@@ -404,6 +413,7 @@ const resources = {
         postTitle: 'Post Title',
         summary: 'Summary',
         content: 'Content',
+        contentPlaceholder: 'Write the post content here…',
         category: 'Category',
         tags: 'Tags',
         programmingLanguages: 'Programming Languages',
@@ -479,6 +489,7 @@ const resources = {
       // Programming Languages
       programmingLanguages: {
         title: 'Programming Languages',
+        posts: 'Posts',
         newLanguage: 'New Language',
         add: 'Add Language',
         edit: 'Edit Language',
@@ -551,6 +562,7 @@ const resources = {
         yourName: 'Your Name',
         yourEmail: 'Your Email',
         yourComment: 'Write your comment here...',
+        toSend: 'Ctrl+Enter to send',
         reply: 'Reply',
         pending: 'Pending',
         approved: 'Approved',

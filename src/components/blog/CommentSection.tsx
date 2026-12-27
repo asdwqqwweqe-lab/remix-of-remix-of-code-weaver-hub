@@ -25,7 +25,15 @@ interface CommentSectionProps {
 
 // Simple markdown renderer for comments
 const renderMarkdown = (text: string) => {
-  return text
+  // Escape first: comment bodies are user input and this output is injected
+  // with dangerouslySetInnerHTML, so raw HTML used to execute as-is.
+  const escaped = text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+  return escaped
     // Code blocks
     .replace(/```([\s\S]*?)```/g, '<pre class="bg-muted p-2 rounded my-2 overflow-x-auto text-sm"><code>$1</code></pre>')
     // Inline code

@@ -1,24 +1,23 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { RealtimeChannel } from "@supabase/supabase-js";
+import { fetchSharedDoc } from "@/lib/publicShareService";
 
 export type SharedDocKind = "note" | "task" | "mindmap" | "markdown";
 
 export interface SharedDoc {
   id: string;
-  owner_id: string;
   kind: SharedDocKind;
   title: string | null;
   content: any;
   share_token: string;
-  is_public: boolean;
-  created_at: string;
   updated_at: string;
 }
 
 /**
- * Subscribe to a shared doc by token: fetches initial + listens to realtime updates
- * + tracks live viewer count via Supabase Presence.
+ * Subscribe to a shared doc by token: one-time fetch through the
+ * `get_shared_doc` RPC (the table itself is no longer readable by `anon`),
+ * then live updates over a Broadcast channel plus a Presence viewer count.
  */
 export function useSharedDoc(token: string | undefined) {
   const [doc, setDoc] = useState<SharedDoc | null>(null);
@@ -33,23 +32,14 @@ export function useSharedDoc(token: string | undefined) {
 
     (async () => {
       setLoading(true);
-      const { data, error } = await supabase
-        .from("shared_docs")
-        .select("*")
-        .eq("share_token", token)
-        .maybeSingle();
+      const row = await fetchSharedDoc(token);
       if (!mounted) return;
-      if (error) {
-        setError(error.message);
-        setLoading(false);
-        return;
-      }
-      if (!data) {
+      if (!row) {
         setError("المستند غير موجود أو تم إلغاء المشاركة");
         setLoading(false);
         return;
       }
-      setDoc(data as SharedDoc);
+      setDoc(row);
       setLoading(false);
 
       const viewerId = crypto.randomUUID();
@@ -58,21 +48,20 @@ export function useSharedDoc(token: string | undefined) {
           config: { presence: { key: viewerId } },
         })
         .on(
-          "postgres_changes",
-          {
-            event: "UPDATE",
-            schema: "public",
-            table: "shared_docs",
-            filter: `share_token=eq.${token}`,
-          },
-          (payload) => {
-            if (mounted) setDoc(payload.new as SharedDoc);
+          "broadcast",
+          { event: "doc-update" },
+          ({ payload }) => {
+            if (!mounted || !payload) return;
+            setDoc((prev) =>
+              prev
+                ? { ...prev, content: payload.content, updated_at: payload.updated_at ?? prev.updated_at }
+                : prev
+            );
           }
         )
         .on("presence", { event: "sync" }, () => {
           if (!channel || !mounted) return;
-          const state = channel.presenceState();
-          setViewers(Object.keys(state).length);
+          setViewers(Object.keys(channel.presenceState()).length);
         })
         .subscribe(async (status) => {
           if (status === "SUBSCRIBED" && channel) {
@@ -91,7 +80,8 @@ export function useSharedDoc(token: string | undefined) {
 }
 
 /**
- * Owner-side hook: creates or updates a shared_doc entry, throttled broadcasts.
+ * Owner-side hook: creates a shared_doc row, keeps it in sync and broadcasts
+ * throttled updates to viewers.
  */
 export function useLiveShareOwner(kind: SharedDocKind) {
   const [shareToken, setShareToken] = useState<string | null>(null);
@@ -121,7 +111,6 @@ export function useLiveShareOwner(kind: SharedDocKind) {
       docIdRef.current = data.id;
       setShareToken(data.share_token);
 
-      // presence channel to count viewers
       const ch = supabase
         .channel(`shared_doc:${data.share_token}`, {
           config: { presence: { key: uid } },
@@ -146,6 +135,13 @@ export function useLiveShareOwner(kind: SharedDocKind) {
       timerRef.current = null;
       const payload = pendingRef.current;
       pendingRef.current = null;
+      // Live viewers get the update over Broadcast (no table read needed)…
+      void channelRef.current?.send({
+        type: "broadcast",
+        event: "doc-update",
+        payload: { content: payload },
+      });
+      // …and the row is persisted so a later visitor sees the latest version.
       if (!docIdRef.current) return;
       await supabase
         .from("shared_docs")
