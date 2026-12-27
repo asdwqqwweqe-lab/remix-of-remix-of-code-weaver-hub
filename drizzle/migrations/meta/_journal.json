@@ -29,6 +29,13 @@
       "when": 1798388805479,
       "tag": "0003_restrict_reading_analytics_select",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798389300000,
+      "tag": "0004_reading_stats_aggregate",
+      "breakpoints": true
     }
   ]
 }

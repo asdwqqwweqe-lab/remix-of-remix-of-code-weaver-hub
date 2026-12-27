@@ -20,14 +20,15 @@ import {
   Bar,
 } from 'recharts';
 
-interface Row {
-  id: string;
-  post_id: string;
-  session_id: string;
-  scroll_depth: number;
-  time_on_page: number;
-  section_id: string | null;
-  created_at: string;
+interface ReadingStats {
+  total: number;
+  uniqueSessions: number;
+  avgTime: number;
+  avgScroll: number;
+  daily: { day: string; views: number; avgTime: number }[];
+  sections: { section: string; views: number; avgScroll: number }[];
+  posts: { postId: string; views: number; avgTime: number; avgScroll: number }[];
+  completionRate: number;
 }
 
 const chartConfig = {
@@ -39,28 +40,23 @@ const chartConfig = {
 export default function ReadingAnalytics() {
   const { language } = useLanguage();
   const { posts } = useBlogStore();
-  const [rows, setRows] = useState<Row[]>([]);
+  const [stats, setStats] = useState<ReadingStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [unavailable, setUnavailable] = useState(false);
 
+  // Aggregates only: the table itself is not readable by clients (privacy),
+  // so the dashboard calls get_reading_stats instead of selecting rows.
   useEffect(() => {
     let mounted = true;
     (async () => {
-      const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
-      const { data, error } = await supabase
-        .from('reading_analytics')
-        .select('*')
-        .gte('created_at', since)
-        .order('created_at', { ascending: false })
-        .limit(2000);
-      if (mounted) {
-        if (error) {
-          setUnavailable(true);
-        } else {
-          setRows((data as Row[]) || []);
-        }
-        setLoading(false);
+      const { data, error } = await supabase.rpc('get_reading_stats', { p_days: 30 });
+      if (!mounted) return;
+      if (error || !data) {
+        setUnavailable(true);
+      } else {
+        setStats(data as unknown as ReadingStats);
       }
+      setLoading(false);
     })();
     return () => {
       mounted = false;
@@ -68,88 +64,50 @@ export default function ReadingAnalytics() {
   }, []);
 
   const summary = useMemo(() => {
-    if (rows.length === 0) {
-      return { total: 0, avgTime: 0, avgScroll: 0, uniqueSessions: 0 };
-    }
-    const totalTime = rows.reduce((s, r) => s + r.time_on_page, 0);
-    const totalScroll = rows.reduce((s, r) => s + r.scroll_depth, 0);
-    const sessions = new Set(rows.map((r) => r.session_id));
+    if (!stats) return { total: 0, avgTime: 0, avgScroll: 0, uniqueSessions: 0 };
     return {
-      total: rows.length,
-      avgTime: Math.round(totalTime / rows.length),
-      avgScroll: Math.round(totalScroll / rows.length),
-      uniqueSessions: sessions.size,
+      total: Number(stats.total) || 0,
+      avgTime: Number(stats.avgTime) || 0,
+      avgScroll: Number(stats.avgScroll) || 0,
+      uniqueSessions: Number(stats.uniqueSessions) || 0,
     };
-  }, [rows]);
+  }, [stats]);
 
   // Daily views (last 14 days)
   const dailySeries = useMemo(() => {
-    const days: Record<string, { date: string; views: number; time: number; count: number }> = {};
+    const byDay = new Map((stats?.daily ?? []).map((d) => [d.day, d]));
+    const out: { date: string; views: number; time: number }[] = [];
     for (let i = 13; i >= 0; i--) {
       const d = new Date();
       d.setDate(d.getDate() - i);
-      const key = d.toISOString().slice(0, 10);
-      days[key] = { date: key.slice(5), views: 0, time: 0, count: 0 };
+      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const hit = byDay.get(key);
+      out.push({ date: key.slice(5), views: Number(hit?.views) || 0, time: Number(hit?.avgTime) || 0 });
     }
-    rows.forEach((r) => {
-      const key = r.created_at.slice(0, 10);
-      if (days[key]) {
-        days[key].views += 1;
-        days[key].time += r.time_on_page;
-        days[key].count += 1;
-      }
-    });
-    return Object.values(days).map((d) => ({
-      date: d.date,
-      views: d.views,
-      time: d.count > 0 ? Math.round(d.time / d.count) : 0,
-    }));
-  }, [rows]);
+    return out;
+  }, [stats]);
 
   // Heatmap: sections engagement (top 10)
   const sectionHeatmap = useMemo(() => {
-    const map = new Map<string, { name: string; views: number; totalScroll: number }>();
-    rows.forEach((r) => {
-      if (!r.section_id) return;
-      const key = r.section_id.slice(0, 60);
-      const existing = map.get(key) || { name: key, views: 0, totalScroll: 0 };
-      existing.views += 1;
-      existing.totalScroll += r.scroll_depth;
-      map.set(key, existing);
-    });
-    return Array.from(map.values())
-      .sort((a, b) => b.views - a.views)
-      .slice(0, 10)
-      .map((s) => ({
-        name: s.name,
-        views: s.views,
-        scroll: Math.round(s.totalScroll / s.views),
-      }));
-  }, [rows]);
+    return (stats?.sections ?? []).slice(0, 10).map((s) => ({
+      name: String(s.section).slice(0, 60),
+      views: Number(s.views) || 0,
+      scroll: Number(s.avgScroll) || 0,
+    }));
+  }, [stats]);
 
   // Top posts
   const topPosts = useMemo(() => {
-    const map = new Map<string, { id: string; views: number; totalTime: number; totalScroll: number }>();
-    rows.forEach((r) => {
-      const e = map.get(r.post_id) || { id: r.post_id, views: 0, totalTime: 0, totalScroll: 0 };
-      e.views += 1;
-      e.totalTime += r.time_on_page;
-      e.totalScroll += r.scroll_depth;
-      map.set(r.post_id, e);
+    return (stats?.posts ?? []).slice(0, 5).map((p) => {
+      const post = posts.find((x) => x.id === p.postId);
+      return {
+        title: post?.title || (language === 'ar' ? 'مقال محذوف' : 'Deleted post'),
+        views: Number(p.views) || 0,
+        avgTime: Number(p.avgTime) || 0,
+        avgScroll: Number(p.avgScroll) || 0,
+      };
     });
-    return Array.from(map.values())
-      .sort((a, b) => b.views - a.views)
-      .slice(0, 5)
-      .map((p) => {
-        const post = posts.find((x) => x.id === p.id);
-        return {
-          title: post?.title || (language === 'ar' ? 'مقال محذوف' : 'Deleted post'),
-          views: p.views,
-          avgTime: Math.round(p.totalTime / p.views),
-          avgScroll: Math.round(p.totalScroll / p.views),
-        };
-      });
-  }, [rows, posts, language]);
+  }, [stats, posts, language]);
 
   const t = (ar: string, en: string) => (language === 'ar' ? ar : en);
 
@@ -243,9 +201,7 @@ export default function ReadingAnalytics() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              {rows.length > 0
-                ? Math.round((rows.filter((r) => r.scroll_depth >= 80).length / rows.length) * 100)
-                : 0}
+              {Number(stats?.completionRate) || 0}
               %
             </div>
             <p className="text-xs text-muted-foreground">{t('قرأوا 80%+', 'read 80%+')}</p>
