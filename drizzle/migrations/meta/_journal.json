@@ -22,6 +22,13 @@
       "when": 1798388645688,
       "tag": "0002_restrict_post_backlink_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798388805479,
+      "tag": "0003_restrict_reading_analytics_select",
+      "breakpoints": true
     }
   ]
 }
