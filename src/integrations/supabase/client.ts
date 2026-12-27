@@ -14,7 +14,11 @@ export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABL
     storage: brokeredPreviewStorage(),
     persistSession: true,
     autoRefreshToken: true,
-    // PKCE keeps the OAuth tokens out of the address bar (#access_token=…)
-    flowType: 'pkce',
+    // Flow stays implicit (the default): Lovable's OAuth broker redirects back
+    // to the app with #access_token=…&refresh_token=…, and supabase-js only
+    // accepts that shape in implicit mode. With flowType 'pkce' it throws
+    // "Not a valid PKCE flow url", the session is never created and the user
+    // bounces back to /login. The tokens are scrubbed from the URL right after
+    // the session is established (see AuthContext.stripAuthHash).
   }
 });

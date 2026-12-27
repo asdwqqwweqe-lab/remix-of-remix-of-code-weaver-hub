@@ -5,11 +5,21 @@ import { lovable } from '@/integrations/lovable';
 
 const FIRST_LOGIN_KEY = 'blog_first_login';
 
-/** Remove OAuth tokens that a provider may have appended to the URL hash. */
-function stripAuthHash() {
+/**
+ * Remove OAuth tokens that the provider appended to the URL hash.
+ *
+ * Runs one task later than the caller so supabase-js has already parsed the
+ * hash into a session, and only for a real (non-anonymous) session — clearing
+ * it earlier or for the device's anonymous session would drop the login.
+ */
+function stripAuthHash(session: Session | null) {
   if (typeof window === 'undefined') return;
+  if (!session?.user || (session.user as { is_anonymous?: boolean }).is_anonymous) return;
   if (!window.location.hash.includes('access_token')) return;
-  window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  setTimeout(() => {
+    if (!window.location.hash.includes('access_token')) return;
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }, 0);
 }
 
 interface AuthContextType {
@@ -33,7 +43,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     // Set up listener first
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, newSession) => {
-      if (newSession) stripAuthHash();
+      stripAuthHash(newSession);
       setSession(newSession);
       setUser(newSession?.user ?? null);
 
@@ -49,7 +59,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     // Then hydrate current session
     supabase.auth.getSession().then(({ data: { session: existing } }) => {
-      if (existing) stripAuthHash();
+      stripAuthHash(existing);
       setSession(existing);
       setUser(existing?.user ?? null);
       setIsLoading(false);
