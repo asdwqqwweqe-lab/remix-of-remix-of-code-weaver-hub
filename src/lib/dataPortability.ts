@@ -59,7 +59,16 @@ export function importAllJson(text: string, mode: 'merge' | 'replace' = 'merge')
     throw new Error('Invalid backup file');
   }
   const entries = Object.entries(parsed.data as Record<string, unknown>);
-  if (mode === 'replace') localStorage.clear();
+  // Keep the Supabase session: wiping it would sign the user out mid-restore.
+  if (mode === 'replace') {
+    const keep: Record<string, string> = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('sb-')) keep[k] = localStorage.getItem(k) ?? '';
+    }
+    localStorage.clear();
+    for (const [k, v] of Object.entries(keep)) localStorage.setItem(k, v);
+  }
   for (const [k, v] of entries) {
     localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
   }

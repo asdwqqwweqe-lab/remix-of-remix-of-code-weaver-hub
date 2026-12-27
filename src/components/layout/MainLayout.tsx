@@ -15,6 +15,7 @@ import InstallPrompt from '@/components/pwa/InstallPrompt';
 const AIAssistantDrawer = lazy(() => import('@/components/ai/AIAssistantDrawer'));
 const CommandPalette = lazy(() => import('@/components/command/CommandPalette'));
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { useNotificationTriggers } from '@/hooks/useNotificationTriggers';
 import { useSharedCommentNotifications } from '@/hooks/useSharedCommentNotifications';
 import { useWeeklyReviewReminder } from '@/hooks/useWeeklyReviewReminder';
@@ -89,6 +90,9 @@ const MainLayout = ({ children }: MainLayoutProps) => {
     };
   }, []);
   
+  // Per-route document title (QA-04)
+  useDocumentTitle();
+
   // Initialize keyboard shortcuts
   const { showShortcutsHelp } = useKeyboardShortcuts();
   
@@ -248,6 +252,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
               variant="ghost"
               size="icon"
               className="lg:hidden"
+              aria-label={language === 'ar' ? 'فتح القائمة' : 'Open menu'}
               onClick={() => setSidebarOpen(true)}
             >
               <Menu className="w-5 h-5" />
@@ -259,6 +264,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
               size="icon"
               className="hidden lg:flex"
               onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+              aria-label={sidebarCollapsed ? t('nav.expandSidebar') : t('nav.collapseSidebar')}
               title={sidebarCollapsed ? t('nav.expandSidebar') : t('nav.collapseSidebar')}
             >
               {sidebarCollapsed ? (
@@ -282,6 +288,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
               size="icon"
               onClick={showShortcutsHelp}
               className="hidden lg:flex"
+              aria-label={language === 'ar' ? 'اختصارات لوحة المفاتيح' : 'Keyboard shortcuts'}
               title={language === 'ar' ? 'اختصارات لوحة المفاتيح' : 'Keyboard shortcuts'}
             >
               <Keyboard className="w-5 h-5" />
@@ -291,6 +298,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
               size="icon"
               onClick={() => setLanguage(language === 'ar' ? 'en' : 'ar')}
               className="hidden lg:flex"
+              aria-label={language === 'ar' ? 'تغيير اللغة' : 'Change language'}
             >
               <Globe className="w-5 h-5" />
             </Button>
@@ -299,6 +307,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
               size="icon"
               onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
               className="hidden lg:flex"
+              aria-label={resolvedTheme === 'dark' ? (language === 'ar' ? 'الوضع الفاتح' : 'Light mode') : (language === 'ar' ? 'الوضع الداكن' : 'Dark mode')}
             >
               {resolvedTheme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </Button>
@@ -312,7 +321,8 @@ const MainLayout = ({ children }: MainLayoutProps) => {
         </header>
 
         {/* Page Content */}
-        <main className="flex-1 p-4 md:p-6 lg:p-8">
+        {/* pb-24 keeps the floating AI button and quick notes off the content (QA-08) */}
+        <main className="flex-1 p-4 md:p-6 lg:p-8 pb-24">
           {children}
         </main>
         
@@ -324,6 +334,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
       {/* AI Assistant floating button */}
       <button
         onClick={() => setAiOpen(true)}
+        aria-label={language === 'ar' ? 'مساعد AI (Ctrl+J)' : 'AI Assistant (Ctrl+J)'}
         title={language === 'ar' ? 'مساعد AI (Ctrl+J)' : 'AI Assistant (Ctrl+J)'}
         className="fixed bottom-6 end-6 z-40 w-12 h-12 rounded-full bg-primary text-primary-foreground shadow-lg flex items-center justify-center hover:scale-110 transition-transform"
       >

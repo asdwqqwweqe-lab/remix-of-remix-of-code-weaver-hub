@@ -28,6 +28,7 @@ import {
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   Save,
+  Trash2,
   ArrowLeft,
   ArrowRight,
   Plus,
@@ -118,6 +119,7 @@ const PostEditor = () => {
     addPostToCollection,
     addCollection,
     addProgrammingLanguage,
+    deletePost,
   } = useBlogStore();
 
   const isEditing = !!id;
@@ -373,6 +375,20 @@ const PostEditor = () => {
     }
   };
 
+  // QA-11: delete from inside the editor, same confirm as the list
+  const handleDeletePost = () => {
+    if (!id) return;
+    const ok = confirm(
+      language === 'ar'
+        ? 'هل تريد حذف هذا الموضوع نهائيًا؟ لا يمكن التراجع.'
+        : 'Delete this post permanently? This cannot be undone.'
+    );
+    if (!ok) return;
+    deletePost(id);
+    toast.success(language === 'ar' ? 'تم حذف الموضوع' : 'Post deleted');
+    navigate('/posts');
+  };
+
   const handleSelectTemplate = (content: string) => {
     if (formData.content && content) {
       if (!confirm(language === 'ar' ? 'هل تريد استبدال المحتوى الحالي؟' : 'Replace current content?')) {
@@ -429,10 +445,18 @@ const PostEditor = () => {
             <Maximize2 className="w-4 h-4" />
           </Button>
         </div>
-        <Button onClick={handleSubmit} className="gap-2" data-save-button>
-          <Save className="w-4 h-4" />
-          {isEditing ? t('common.save') : t('common.create')}
-        </Button>
+        <div className="flex items-center gap-2">
+          {isEditing && (
+            <Button variant="destructive" onClick={handleDeletePost} className="gap-2">
+              <Trash2 className="w-4 h-4" />
+              {t('common.delete')}
+            </Button>
+          )}
+          <Button onClick={handleSubmit} className="gap-2" data-save-button>
+            <Save className="w-4 h-4" />
+            {isEditing ? t('common.save') : t('common.create')}
+          </Button>
+        </div>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-5">

@@ -87,6 +87,7 @@ const PostDetails = () => {
   useEffect(() => {
     if (!post) return;
     setAIContext(`# ${post.title}\n\n${post.content}`);
+    document.title = `${post.title} — ${language === 'ar' ? 'مدونة المطور' : 'Developer Blog'}`;
     // QA-09: count one view per browser session, and only for published posts
     if (post.status === 'published') {
       const key = `viewed:${post.id}`;

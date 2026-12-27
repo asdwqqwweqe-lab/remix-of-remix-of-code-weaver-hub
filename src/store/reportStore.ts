@@ -18,7 +18,10 @@ interface ReportStore {
   getFilteredReports: () => Report[];
 }
 
-const generateId = () => Math.random().toString(36).substr(2, 9);
+const generateId = () =>
+  typeof crypto !== 'undefined' && 'randomUUID' in crypto
+    ? crypto.randomUUID().slice(0, 12)
+    : Math.random().toString(36).slice(2, 11);
 
 export const useReportStore = create<ReportStore>()(
   persist(
