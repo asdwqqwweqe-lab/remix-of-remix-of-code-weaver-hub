@@ -237,7 +237,7 @@ const Reports = () => {
                     <CardTitle className="text-lg line-clamp-1">{report.title}</CardTitle>
                   </div>
                   <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Button
+                    <Button aria-label="View"
                       variant="ghost"
                       size="icon"
                       className="h-8 w-8"
@@ -259,7 +259,7 @@ const Reports = () => {
                     >
                       <Edit className="w-4 h-4" />
                     </Button>
-                    <Button
+                    <Button aria-label="Delete"
                       variant="ghost"
                       size="icon"
                       className="h-8 w-8 text-destructive"

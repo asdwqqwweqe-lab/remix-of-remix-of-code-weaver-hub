@@ -198,7 +198,7 @@ const Languages = () => {
                     <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(lang)}>
                       <Edit className="w-4 h-4" />
                     </Button>
-                    <Button 
+                    <Button aria-label="Delete" 
                       variant="ghost" 
                       size="icon" 
                       className="h-8 w-8 text-destructive hover:text-destructive"

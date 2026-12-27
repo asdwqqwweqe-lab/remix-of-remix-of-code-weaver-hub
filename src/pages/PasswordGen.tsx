@@ -134,8 +134,8 @@ export default function PasswordGen() {
       <Card className="p-6 space-y-4">
         <div className="flex gap-2">
           <Input value={current} readOnly className="font-mono text-lg" />
-          <Button variant="outline" size="icon" onClick={() => copy(current)}><Copy className="w-4 h-4" /></Button>
-          <Button variant="outline" size="icon" onClick={regen}><RefreshCw className="w-4 h-4" /></Button>
+          <Button aria-label="Copy" variant="outline" size="icon" onClick={() => copy(current)}><Copy className="w-4 h-4" /></Button>
+          <Button aria-label="Refresh" variant="outline" size="icon" onClick={regen}><RefreshCw className="w-4 h-4" /></Button>
         </div>
 
         <div className="space-y-1">
@@ -185,7 +185,7 @@ export default function PasswordGen() {
         {history.map((p, i) => (
           <div key={i} className="flex items-center gap-2">
             <code className="flex-1 font-mono text-sm bg-muted p-2 rounded truncate">{p}</code>
-            <Button variant="ghost" size="icon" onClick={() => copy(p)}><Copy className="w-4 h-4" /></Button>
+            <Button aria-label="Copy" variant="ghost" size="icon" onClick={() => copy(p)}><Copy className="w-4 h-4" /></Button>
           </div>
         ))}
       </Card>

@@ -338,7 +338,7 @@ const Gallery = () => {
                       alt="Preview" 
                       className="max-h-48 mx-auto rounded-lg"
                     />
-                    <Button
+                    <Button aria-label="Close"
                       variant="destructive"
                       size="icon"
                       className="absolute top-2 right-2"
@@ -436,7 +436,7 @@ const Gallery = () => {
                       }
                     }}
                   />
-                  <Button variant="outline" onClick={handleAddTag}>
+                  <Button aria-label="Add" variant="outline" onClick={handleAddTag}>
                     <Plus className="w-4 h-4" />
                   </Button>
                 </div>
@@ -546,7 +546,7 @@ const Gallery = () => {
                     >
                       <Share2 className="w-4 h-4" />
                     </Button>
-                    <Button
+                    <Button aria-label="Delete"
                       variant="destructive"
                       size="icon"
                       onClick={(e) => {

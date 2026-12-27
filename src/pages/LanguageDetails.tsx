@@ -98,7 +98,7 @@ const SortablePostItem = ({ id, post, onRemove }: SortablePostItemProps) => {
       <Link to={`/posts/${post.id}`} className="flex-1 hover:text-accent">
         {post.title}
       </Link>
-      <Button
+      <Button aria-label="Delete"
         variant="ghost"
         size="icon"
         className="h-8 w-8 text-destructive"
@@ -229,7 +229,7 @@ const SortableSectionItem = ({
               <Button variant="outline" size="sm" onClick={onEdit}>
                 <Edit className="w-4 h-4" />
               </Button>
-              <Button 
+              <Button aria-label="Delete" 
                 variant="outline" 
                 size="sm" 
                 className="text-destructive"

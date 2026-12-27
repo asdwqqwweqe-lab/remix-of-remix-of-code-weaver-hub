@@ -275,7 +275,7 @@ export default function Flashcards() {
                     </DialogContent>
                   </Dialog>
                   <Button size="sm" variant="outline" onClick={exportJSON}><Download className="w-4 h-4 me-1" />{t('تصدير', 'Export')}</Button>
-                  <Button size="sm" variant="outline" className="text-destructive" onClick={() => deleteDeck(selected.id)}>
+                  <Button aria-label="Delete" size="sm" variant="outline" className="text-destructive" onClick={() => deleteDeck(selected.id)}>
                     <Trash2 className="w-4 h-4" />
                   </Button>
                 </div>
@@ -302,8 +302,8 @@ export default function Flashcards() {
                           <>
                             <Input value={editing.front} onChange={(e) => setEditing({ ...editing, front: e.target.value })} />
                             <Input value={editing.back} onChange={(e) => setEditing({ ...editing, back: e.target.value })} />
-                            <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => { updateCard(selected.id, editing); setEditing(null); }}><Save className="w-4 h-4" /></Button>
-                            <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => setEditing(null)}><X className="w-4 h-4" /></Button>
+                            <Button aria-label="Save" size="icon" variant="ghost" className="h-8 w-8" onClick={() => { updateCard(selected.id, editing); setEditing(null); }}><Save className="w-4 h-4" /></Button>
+                            <Button aria-label="Close" size="icon" variant="ghost" className="h-8 w-8" onClick={() => setEditing(null)}><X className="w-4 h-4" /></Button>
                           </>
                         ) : (
                           <>
@@ -313,7 +313,7 @@ export default function Flashcards() {
                             </div>
                             <Badge variant="outline" className="text-[10px]">ease {c.sched.ease.toFixed(1)}</Badge>
                             <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => setEditing(c)}><Edit3 className="w-4 h-4" /></Button>
-                            <Button size="icon" variant="ghost" className="h-8 w-8 text-destructive" onClick={() => deleteCard(selected.id, c.id)}><Trash2 className="w-4 h-4" /></Button>
+                            <Button aria-label="Delete" size="icon" variant="ghost" className="h-8 w-8 text-destructive" onClick={() => deleteCard(selected.id, c.id)}><Trash2 className="w-4 h-4" /></Button>
                           </>
                         )}
                       </div>

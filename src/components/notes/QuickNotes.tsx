@@ -141,7 +141,7 @@ const QuickNotes = forwardRef<HTMLDivElement>((_, ref) => {
           >
             {isMinimized ? <Maximize2 className="w-3 h-3" /> : <Minimize2 className="w-3 h-3" />}
           </Button>
-          <Button
+          <Button aria-label="Close"
             variant="ghost"
             size="icon"
             className="h-7 w-7"
@@ -182,7 +182,7 @@ const QuickNotes = forwardRef<HTMLDivElement>((_, ref) => {
                     <p className="text-xs text-muted-foreground truncate">
                       {note.content.substring(0, 30) || '...'}
                     </p>
-                    <Button
+                    <Button aria-label="Delete"
                       variant="ghost"
                       size="icon"
                       className="absolute top-1 end-1 h-6 w-6 opacity-0 group-hover:opacity-100"

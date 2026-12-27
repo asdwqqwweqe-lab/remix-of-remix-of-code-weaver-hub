@@ -188,7 +188,7 @@ const Categories = () => {
                 <Button variant="outline" size="sm" onClick={() => handleEdit(category)}>
                   <Edit className="w-4 h-4" />
                 </Button>
-                <Button 
+                <Button aria-label="Delete" 
                   variant="outline" 
                   size="sm" 
                   onClick={() => handleDelete(category.id)}

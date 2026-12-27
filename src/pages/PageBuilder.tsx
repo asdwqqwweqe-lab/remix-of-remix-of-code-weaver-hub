@@ -20,6 +20,7 @@ import { toast } from 'sonner';
 import { Eye, GripVertical, Pencil, LayoutTemplate, Undo2, Redo2, Share2, Check, Cloud } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { generateSlug } from '@/lib/slug-utils';
+import { publishPage } from '@/lib/publishedPagesService';
 import {
   DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors, DragEndEvent,
 } from '@dnd-kit/core';
@@ -44,7 +45,7 @@ function SortableBlock({ block, onEdit, onDuplicate, onDelete, onMove, onAddBloc
           <button {...attributes} {...listeners} className="cursor-grab active:cursor-grabbing text-muted-foreground hover:text-foreground p-1 touch-none">
             <GripVertical className="w-4 h-4" />
           </button>
-          <Button variant="ghost" size="icon" className="h-7 w-7" onClick={onEdit}>
+          <Button aria-label="Edit" variant="ghost" size="icon" className="h-7 w-7" onClick={onEdit}>
             <Pencil className="w-3.5 h-3.5" />
           </Button>
         </div>
@@ -184,7 +185,7 @@ export default function PageBuilder() {
               <div className="flex items-center gap-1 border border-border rounded-lg px-1">
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={undo} disabled={!canUndo}>
+                    <Button aria-label="Undo" variant="ghost" size="icon" className="h-8 w-8" onClick={undo} disabled={!canUndo}>
                       <Undo2 className="w-4 h-4" />
                     </Button>
                   </TooltipTrigger>
@@ -192,7 +193,7 @@ export default function PageBuilder() {
                 </Tooltip>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={redo} disabled={!canRedo}>
+                    <Button aria-label="Redo" variant="ghost" size="icon" className="h-8 w-8" onClick={redo} disabled={!canRedo}>
                       <Redo2 className="w-4 h-4" />
                     </Button>
                   </TooltipTrigger>
@@ -215,10 +216,21 @@ export default function PageBuilder() {
                     variant="outline"
                     size="sm"
                     className="gap-1.5"
-                    onClick={() => {
+                    onClick={async () => {
+                      // Publish first: the link only works on other devices once
+                      // the page exists in the database.
+                      const result = await publishPage(activePage);
+                      if (result.error) {
+                        toast.error(result.error);
+                        return;
+                      }
                       const url = `${window.location.origin}/p/${activePage.slug}`;
-                      navigator.clipboard.writeText(url);
-                      toast.success(isRTL ? 'تم نسخ الرابط!' : 'Link copied!');
+                      try {
+                        await navigator.clipboard.writeText(url);
+                        toast.success(isRTL ? 'تم نشر الصفحة ونسخ الرابط!' : 'Page published, link copied!');
+                      } catch {
+                        toast.success(isRTL ? 'تم نشر الصفحة' : 'Page published');
+                      }
                     }}
                   >
                     <Share2 className="w-4 h-4" />

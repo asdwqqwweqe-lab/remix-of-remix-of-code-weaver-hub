@@ -265,8 +265,8 @@ export default function Tasks() {
               </div>
             </div>
             <div className="flex gap-1">
-              <Button variant="ghost" size="icon" onClick={() => duplicate(t)}><Copy className="w-4 h-4" /></Button>
-              <Button variant="ghost" size="icon" onClick={() => remove(t.id)}><Trash2 className="w-4 h-4 text-destructive" /></Button>
+              <Button aria-label="Copy" variant="ghost" size="icon" onClick={() => duplicate(t)}><Copy className="w-4 h-4" /></Button>
+              <Button aria-label="Delete" variant="ghost" size="icon" onClick={() => remove(t.id)}><Trash2 className="w-4 h-4 text-destructive" /></Button>
             </div>
           </Card>
         ))}

@@ -206,7 +206,7 @@ export default function RssReader() {
                 </div>
               </div>
               <a href={item.link} target="_blank" rel="noreferrer">
-                <Button variant="ghost" size="icon"><ExternalLink className="w-4 h-4" /></Button>
+                <Button aria-label="Open link" variant="ghost" size="icon"><ExternalLink className="w-4 h-4" /></Button>
               </a>
             </div>
             <p className="text-sm text-muted-foreground line-clamp-3">{item.description}</p>

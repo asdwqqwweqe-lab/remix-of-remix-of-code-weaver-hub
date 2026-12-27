@@ -149,7 +149,7 @@ const LivePreview = ({ content, title, className }: LivePreviewProps) => {
               >
                 {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
               </Button>
-              <Button
+              <Button aria-label="Hide"
                 variant="ghost"
                 size="icon"
                 className="h-7 w-7"
@@ -177,7 +177,7 @@ const LivePreview = ({ content, title, className }: LivePreviewProps) => {
       </Card>
       
       {isFullscreen && (
-        <Button
+        <Button aria-label="Close"
           variant="ghost"
           size="icon"
           className="absolute top-2 end-2 h-8 w-8"

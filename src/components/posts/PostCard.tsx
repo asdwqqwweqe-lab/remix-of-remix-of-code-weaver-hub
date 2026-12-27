@@ -93,7 +93,7 @@ export const PostCard = ({
                             </div>
                         </div>
                         <div className="flex items-center gap-1 shrink-0">
-                            <Button
+                            <Button aria-label="Favorite"
                                 variant="ghost"
                                 size="icon"
                                 className="h-8 w-8"
@@ -103,7 +103,7 @@ export const PostCard = ({
                             </Button>
                             <AlertDialog>
                                 <AlertDialogTrigger asChild>
-                                    <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
+                                    <Button aria-label="Delete" variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
                                         <Trash2 className="w-4 h-4" />
                                     </Button>
                                 </AlertDialogTrigger>
@@ -147,7 +147,7 @@ export const PostCard = ({
                             <TextImage text={post.title} size="md" variant="gradient" />
                         </div>
                         <div className="flex items-center gap-1">
-                            <Button
+                            <Button aria-label="Favorite"
                                 variant="ghost"
                                 size="icon"
                                 className="h-8 w-8"
@@ -157,7 +157,7 @@ export const PostCard = ({
                             </Button>
                             <AlertDialog>
                                 <AlertDialogTrigger asChild>
-                                    <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
+                                    <Button aria-label="Delete" variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
                                         <Trash2 className="w-4 h-4" />
                                     </Button>
                                 </AlertDialogTrigger>
@@ -327,7 +327,7 @@ export const PostCard = ({
                     </div>
 
                     <div className="flex flex-col gap-1">
-                        <Button
+                        <Button aria-label="Favorite"
                             variant="ghost"
                             size="icon"
                             onClick={() => toggleFavorite(post.id)}
@@ -336,7 +336,7 @@ export const PostCard = ({
                         </Button>
                         <AlertDialog>
                             <AlertDialogTrigger asChild>
-                                <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
+                                <Button aria-label="Delete" variant="ghost" size="icon" className="text-destructive hover:text-destructive">
                                     <Trash2 className="w-5 h-5" />
                                 </Button>
                             </AlertDialogTrigger>

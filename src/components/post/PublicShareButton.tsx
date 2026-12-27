@@ -144,11 +144,11 @@ export default function PublicShareButton({ post }: Props) {
               <span className="text-[10px] text-muted-foreground flex items-center gap-1 whitespace-nowrap">
                 <Eye className="w-3 h-3" /> {r.view_count}
               </span>
-              <Button size="icon" variant="ghost" className="h-7 w-7"
+              <Button aria-label="Copy" size="icon" variant="ghost" className="h-7 w-7"
                       disabled={r.revoked} onClick={() => copy(r.token)}>
                 <Copy className="w-3.5 h-3.5" />
               </Button>
-              <Button size="icon" variant="ghost" className="h-7 w-7"
+              <Button aria-label="Open link" size="icon" variant="ghost" className="h-7 w-7"
                       disabled={r.revoked}
                       onClick={() => window.open(shareUrl(r.token), '_blank')}>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -159,7 +159,7 @@ export default function PublicShareButton({ post }: Props) {
                   {isAr ? 'إلغاء' : 'Revoke'}
                 </Button>
               ) : (
-                <Button size="icon" variant="ghost" className="h-7 w-7 text-destructive"
+                <Button aria-label="Delete" size="icon" variant="ghost" className="h-7 w-7 text-destructive"
                         onClick={() => remove(r.id)}>
                   <Trash2 className="w-3.5 h-3.5" />
                 </Button>

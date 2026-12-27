@@ -260,7 +260,7 @@ const Collections = () => {
                   <Button variant="outline" size="sm" onClick={() => handleEdit(collection)}>
                     <Edit className="w-4 h-4" />
                   </Button>
-                  <Button 
+                  <Button aria-label="Delete" 
                     variant="outline" 
                     size="sm"
                     className="text-destructive hover:text-destructive"

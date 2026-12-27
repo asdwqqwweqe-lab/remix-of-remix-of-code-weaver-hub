@@ -194,7 +194,7 @@ function LabelManager({
               onChange={e => setColor(e.target.value)}
               className="w-7 h-7 rounded cursor-pointer border-0 p-0"
             />
-            <Button size="sm" className="h-7 px-2" onClick={handleAdd}>
+            <Button aria-label="Add" size="sm" className="h-7 px-2" onClick={handleAdd}>
               <Plus className="w-3 h-3" />
             </Button>
           </div>
@@ -333,7 +333,7 @@ function SortableTodoItem({
           )}
         </div>
       </div>
-      <Button variant="ghost" size="icon" className="shrink-0 h-7 w-7 text-muted-foreground hover:text-destructive" onClick={onDelete}>
+      <Button aria-label="Delete" variant="ghost" size="icon" className="shrink-0 h-7 w-7 text-muted-foreground hover:text-destructive" onClick={onDelete}>
         <Trash2 className="w-3.5 h-3.5" />
       </Button>
     </div>
@@ -541,7 +541,7 @@ export default function TodoPanel() {
                 <SelectItem value="high">{language === 'ar' ? 'عالي' : 'High'}</SelectItem>
               </SelectContent>
             </Select>
-            <Button onClick={addTodo} className="gap-1">
+            <Button aria-label="Add" onClick={addTodo} className="gap-1">
               <Plus className="w-4 h-4" />
             </Button>
           </div>

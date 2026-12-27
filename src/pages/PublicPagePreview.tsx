@@ -4,12 +4,43 @@ import BlockRenderer from '@/components/pageBuilder/BlockRenderer';
 import { Helmet } from 'react-helmet-async';
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Moon, Sun, Download } from 'lucide-react';
+import { Moon, Sun, Download, Loader2 } from 'lucide-react';
+import { fetchPublishedPage, type PublishedPage } from '@/lib/publishedPagesService';
+import type { Page } from '@/types/pageBuilder';
+
+type RenderPage = { slug: string; title: string; direction: 'rtl' | 'ltr'; blocks: Page['blocks'] };
 
 export default function PublicPagePreview() {
   const { slug } = useParams<{ slug: string }>();
   const { pages } = usePageBuilderStore();
-  const page = pages.find((p) => p.slug === slug);
+  const localPage = pages.find((p) => p.slug === slug);
+  const [remote, setRemote] = useState<PublishedPage | null>(null);
+  const [checked, setChecked] = useState(false);
+
+  // Published pages come from the database so the link works on any device;
+  // the local copy is only a fallback for the owner's own browser.
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      if (!slug) {
+        setChecked(true);
+        return;
+      }
+      const found = await fetchPublishedPage(slug);
+      if (cancelled) return;
+      setRemote(found);
+      setChecked(true);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [slug]);
+
+  const page: RenderPage | null = remote
+    ? { slug: remote.slug, title: remote.title, direction: remote.direction, blocks: remote.blocks }
+    : localPage
+    ? { slug: localPage.slug, title: localPage.title, direction: localPage.direction, blocks: localPage.blocks }
+    : null;
   const [dark, setDark] = useState(() => {
     if (typeof window !== 'undefined') {
       return document.documentElement.classList.contains('dark');
@@ -91,6 +122,14 @@ ${blocksHtml}
     URL.revokeObjectURL(url);
   };
 
+  if (!checked) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
+
   if (!page) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
@@ -115,7 +154,7 @@ ${blocksHtml}
         <Button variant="outline" size="icon" className="h-9 w-9 rounded-full bg-background/80 backdrop-blur-sm shadow-lg" onClick={() => setDark(!dark)}>
           {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
         </Button>
-        <Button variant="outline" size="icon" className="h-9 w-9 rounded-full bg-background/80 backdrop-blur-sm shadow-lg" onClick={handleExportHTML}>
+        <Button aria-label="Download" variant="outline" size="icon" className="h-9 w-9 rounded-full bg-background/80 backdrop-blur-sm shadow-lg" onClick={handleExportHTML}>
           <Download className="w-4 h-4" />
         </Button>
       </div>

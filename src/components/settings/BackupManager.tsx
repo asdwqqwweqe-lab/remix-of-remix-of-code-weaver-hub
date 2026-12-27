@@ -114,7 +114,7 @@ export default function BackupManager() {
                   {format(new Date(row.created_at), 'yyyy-MM-dd HH:mm')} · {formatSize(row.size_bytes)}
                 </div>
               </div>
-              <Button
+              <Button aria-label="Reset"
                 size="sm"
                 variant="outline"
                 onClick={() => handleRestore(row)}
@@ -122,7 +122,7 @@ export default function BackupManager() {
               >
                 <RotateCcw className="h-4 w-4" />
               </Button>
-              <Button
+              <Button aria-label="Delete"
                 size="sm"
                 variant="ghost"
                 onClick={() => handleDelete(row)}

@@ -100,7 +100,7 @@ export default function CollabEditor() {
             <Input value={newRoom} onChange={(e) => setNewRoom(e.target.value)}
                    placeholder={isAr ? 'غرفة جديدة...' : 'New room...'}
                    onKeyDown={(e) => e.key === 'Enter' && createRoom()} />
-            <Button size="icon" onClick={createRoom}><Plus className="w-4 h-4" /></Button>
+            <Button aria-label="Add" size="icon" onClick={createRoom}><Plus className="w-4 h-4" /></Button>
           </div>
           <div className="space-y-1">
             {rooms.map(r => (

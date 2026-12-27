@@ -59,7 +59,7 @@ function JsonTool() {
             <Badge variant="destructive">{result.error}</Badge>
           )}
           <div className="flex-1" />
-          {result.ok && <Button size="sm" variant="ghost" onClick={() => copy(result.pretty)}><Copy className="w-4 h-4" /></Button>}
+          {result.ok && <Button aria-label="Copy" size="sm" variant="ghost" onClick={() => copy(result.pretty)}><Copy className="w-4 h-4" /></Button>}
           {result.ok && <Button size="sm" variant="outline" onClick={() => copy(result.min)}>Min</Button>}
         </div>
         <Textarea readOnly value={result.ok ? result.pretty : ''} className="min-h-[300px] font-mono text-sm" />
@@ -243,7 +243,7 @@ function EncodersTool() {
           <Textarea value={b64In} onChange={(e) => setB64In(e.target.value)} rows={2} />
           <div className="flex items-center gap-2">
             <Input readOnly value={b64Encoded} className="font-mono text-sm" />
-            <Button size="sm" variant="ghost" onClick={() => copy(b64Encoded)}><Copy className="w-4 h-4" /></Button>
+            <Button aria-label="Copy" size="sm" variant="ghost" onClick={() => copy(b64Encoded)}><Copy className="w-4 h-4" /></Button>
           </div>
         </div>
         <div className="grid gap-2">
@@ -251,7 +251,7 @@ function EncodersTool() {
           <Textarea value={b64Dec} onChange={(e) => setB64Dec(e.target.value)} rows={2} className="font-mono text-sm" />
           <div className="flex items-center gap-2">
             <Input readOnly value={b64Decoded} className="font-mono text-sm" />
-            <Button size="sm" variant="ghost" onClick={() => copy(b64Decoded)}><Copy className="w-4 h-4" /></Button>
+            <Button aria-label="Copy" size="sm" variant="ghost" onClick={() => copy(b64Decoded)}><Copy className="w-4 h-4" /></Button>
           </div>
         </div>
       </TabsContent>
@@ -262,14 +262,14 @@ function EncodersTool() {
             <Label className="text-xs">Encoded</Label>
             <div className="flex items-center gap-2">
               <Input readOnly value={urlEncoded} className="font-mono text-sm" />
-              <Button size="sm" variant="ghost" onClick={() => copy(urlEncoded)}><Copy className="w-4 h-4" /></Button>
+              <Button aria-label="Copy" size="sm" variant="ghost" onClick={() => copy(urlEncoded)}><Copy className="w-4 h-4" /></Button>
             </div>
           </div>
           <div>
             <Label className="text-xs">Decoded</Label>
             <div className="flex items-center gap-2">
               <Input readOnly value={urlDecoded} className="font-mono text-sm" />
-              <Button size="sm" variant="ghost" onClick={() => copy(urlDecoded)}><Copy className="w-4 h-4" /></Button>
+              <Button aria-label="Copy" size="sm" variant="ghost" onClick={() => copy(urlDecoded)}><Copy className="w-4 h-4" /></Button>
             </div>
           </div>
         </div>
@@ -306,7 +306,7 @@ function GenTool() {
         <div className="flex items-center gap-2">
           <Input readOnly value={uuid} className="font-mono text-sm" />
           <Button size="sm" onClick={() => setUuid(crypto.randomUUID())}>New</Button>
-          <Button size="sm" variant="ghost" onClick={() => copy(uuid)}><Copy className="w-4 h-4" /></Button>
+          <Button aria-label="Copy" size="sm" variant="ghost" onClick={() => copy(uuid)}><Copy className="w-4 h-4" /></Button>
         </div>
       </Card>
       <Card className="p-4 space-y-2">
@@ -348,7 +348,7 @@ function TimestampTool() {
           <Label className="text-xs">Now (Unix seconds)</Label>
           <div className="flex items-center gap-2">
             <Input readOnly value={Math.floor(now / 1000)} className="font-mono" />
-            <Button size="sm" variant="ghost" onClick={() => copy(String(Math.floor(now / 1000)))}><Copy className="w-4 h-4" /></Button>
+            <Button aria-label="Copy" size="sm" variant="ghost" onClick={() => copy(String(Math.floor(now / 1000)))}><Copy className="w-4 h-4" /></Button>
           </div>
         </div>
         <div>

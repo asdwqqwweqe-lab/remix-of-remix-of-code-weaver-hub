@@ -136,7 +136,7 @@ const ReadingMode = ({ children, title, className }: ReadingModeProps) => {
               )}>
                 {fontSize}
               </span>
-              <Button
+              <Button aria-label="Add"
                 variant="ghost"
                 size="icon"
                 className={cn(
@@ -185,7 +185,7 @@ const ReadingMode = ({ children, title, className }: ReadingModeProps) => {
             </Button>
 
             {/* Close Button */}
-            <Button
+            <Button aria-label="Close"
               variant="ghost"
               size="icon"
               onClick={() => setIsActive(false)}

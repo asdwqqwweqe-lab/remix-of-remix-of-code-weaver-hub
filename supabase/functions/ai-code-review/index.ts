@@ -1,5 +1,5 @@
-import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 
+import { corsHeadersFor, rateLimit } from '../_shared/http.ts';
 interface Body {
   code?: string;
   language?: string;
@@ -7,6 +7,9 @@ interface Body {
 }
 
 Deno.serve(async (req) => {
+  const corsHeaders = corsHeadersFor(req);
+  const limited = rateLimit(req);
+  if (limited) return limited;
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
   const apiKey = Deno.env.get('LOVABLE_API_KEY');

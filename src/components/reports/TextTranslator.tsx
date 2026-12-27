@@ -96,7 +96,7 @@ const TextTranslator = ({ containerRef }: TranslatorTooltipProps) => {
             <Languages className="w-3 h-3" />
             ترجمة
           </div>
-          <Button
+          <Button aria-label="Close"
             variant="ghost"
             size="icon"
             className="h-5 w-5"

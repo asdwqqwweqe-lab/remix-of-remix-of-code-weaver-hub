@@ -35,7 +35,7 @@ export const ApiEditor = ({ formData, update, isRTL }: EditorProps) => (
       <div key={m.id} className="space-y-2 p-3 rounded-lg border border-border">
         <div className="flex items-center justify-between">
           <span className="text-xs text-muted-foreground">#{i + 1}</span>
-          <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => update('methods', formData.methods.filter((_: any, idx: number) => idx !== i))}><Trash2 className="w-3 h-3" /></Button>
+          <Button aria-label="Delete" variant="ghost" size="icon" className="h-6 w-6" onClick={() => update('methods', formData.methods.filter((_: any, idx: number) => idx !== i))}><Trash2 className="w-3 h-3" /></Button>
         </div>
         <div className="grid grid-cols-3 gap-2">
           <Select value={m.method} onValueChange={(v) => { const methods = [...formData.methods]; methods[i] = { ...methods[i], method: v }; update('methods', methods); }}>
@@ -72,7 +72,7 @@ export const FileTreeEditor = ({ formData, update, isRTL }: EditorProps) => (
         </Select>
         <Input className="flex-1 font-mono text-sm" value={item.name} onChange={(e) => { const items = [...formData.items]; items[i] = { ...items[i], name: e.target.value }; update('items', items); }} />
         <Input className="w-16" type="number" min={0} max={10} value={item.indent} onChange={(e) => { const items = [...formData.items]; items[i] = { ...items[i], indent: Number(e.target.value) }; update('items', items); }} />
-        <Button variant="ghost" size="icon" className="h-7 w-7 shrink-0" onClick={() => update('items', formData.items.filter((_: any, idx: number) => idx !== i))}><Trash2 className="w-3 h-3" /></Button>
+        <Button aria-label="Delete" variant="ghost" size="icon" className="h-7 w-7 shrink-0" onClick={() => update('items', formData.items.filter((_: any, idx: number) => idx !== i))}><Trash2 className="w-3 h-3" /></Button>
       </div>
     ))}
     <Button variant="outline" size="sm" className="w-full" onClick={() => update('items', [...(formData.items || []), { id: uuidv4(), name: '', type: 'file', indent: 0 }])}>
@@ -99,7 +99,7 @@ export const DiffEditor = ({ formData, update, isRTL }: EditorProps) => (
           </SelectContent>
         </Select>
         <Input className="flex-1 font-mono text-sm" value={line.content} onChange={(e) => { const lines = [...formData.lines]; lines[i] = { ...lines[i], content: e.target.value }; update('lines', lines); }} />
-        <Button variant="ghost" size="icon" className="h-7 w-7 shrink-0" onClick={() => update('lines', formData.lines.filter((_: any, idx: number) => idx !== i))}><Trash2 className="w-3 h-3" /></Button>
+        <Button aria-label="Delete" variant="ghost" size="icon" className="h-7 w-7 shrink-0" onClick={() => update('lines', formData.lines.filter((_: any, idx: number) => idx !== i))}><Trash2 className="w-3 h-3" /></Button>
       </div>
     ))}
     <Button variant="outline" size="sm" className="w-full" onClick={() => update('lines', [...(formData.lines || []), { id: uuidv4(), type: 'unchanged', content: '' }])}>
@@ -116,7 +116,7 @@ export const ChecklistEditor = ({ formData, update, isRTL }: EditorProps) => (
       <div key={item.id} className="flex items-center gap-2">
         <Switch checked={item.checked} onCheckedChange={(v) => { const items = [...formData.items]; items[i] = { ...items[i], checked: v }; update('items', items); }} />
         <Input className="flex-1" value={item.text} onChange={(e) => { const items = [...formData.items]; items[i] = { ...items[i], text: e.target.value }; update('items', items); }} />
-        <Button variant="ghost" size="icon" className="h-7 w-7 shrink-0" onClick={() => update('items', formData.items.filter((_: any, idx: number) => idx !== i))}><Trash2 className="w-3 h-3" /></Button>
+        <Button aria-label="Delete" variant="ghost" size="icon" className="h-7 w-7 shrink-0" onClick={() => update('items', formData.items.filter((_: any, idx: number) => idx !== i))}><Trash2 className="w-3 h-3" /></Button>
       </div>
     ))}
     <Button variant="outline" size="sm" className="w-full" onClick={() => update('items', [...(formData.items || []), { id: uuidv4(), text: '', checked: false }])}>
@@ -160,7 +160,7 @@ export const KanbanEditor = ({ formData, update, isRTL }: EditorProps) => (
       <div key={col.id} className="space-y-2 p-3 rounded-lg border border-border">
         <div className="flex items-center justify-between">
           <Input className="font-semibold border-none bg-transparent shadow-none p-0 h-auto" value={col.title} onChange={(e) => { const columns = [...formData.columns]; columns[i] = { ...columns[i], title: e.target.value }; update('columns', columns); }} />
-          <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => update('columns', formData.columns.filter((_: any, idx: number) => idx !== i))}><Trash2 className="w-3 h-3" /></Button>
+          <Button aria-label="Delete" variant="ghost" size="icon" className="h-6 w-6" onClick={() => update('columns', formData.columns.filter((_: any, idx: number) => idx !== i))}><Trash2 className="w-3 h-3" /></Button>
         </div>
         <Textarea placeholder={isRTL ? 'العناصر (سطر لكل عنصر)' : 'Items (one per line)'} value={col.items.join('\n')} rows={3} onChange={(e) => { const columns = [...formData.columns]; columns[i] = { ...columns[i], items: e.target.value.split('\n') }; update('columns', columns); }} />
       </div>

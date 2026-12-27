@@ -87,7 +87,7 @@ export default function ShareLiveButton({
           <p className="text-sm font-medium mb-1">رابط المشاركة</p>
           <div className="flex gap-2">
             <Input readOnly value={shareUrl} className="text-xs" />
-            <Button size="icon" variant="outline" onClick={onCopy}>
+            <Button aria-label="Copy" size="icon" variant="outline" onClick={onCopy}>
               <Copy className="w-4 h-4" />
             </Button>
           </div>

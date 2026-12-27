@@ -82,7 +82,7 @@ const Pagination = ({
         >
           <ChevronsLeft className="w-4 h-4" />
         </Button>
-        <Button
+        <Button aria-label="Previous"
           variant="outline"
           size="icon"
           className="h-8 w-8"
@@ -108,7 +108,7 @@ const Pagination = ({
           )
         ))}
 
-        <Button
+        <Button aria-label="Next"
           variant="outline"
           size="icon"
           className="h-8 w-8"

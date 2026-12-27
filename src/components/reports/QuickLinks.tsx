@@ -61,7 +61,7 @@ const QuickLinks = ({ links, onChange, readOnly = false, className }: QuickLinks
             {language === 'ar' ? 'روابط سريعة' : 'Quick Links'}
           </CardTitle>
           {!readOnly && !isAdding && (
-            <Button 
+            <Button aria-label="Add" 
               variant="ghost" 
               size="icon" 
               className="h-7 w-7"
@@ -92,7 +92,7 @@ const QuickLinks = ({ links, onChange, readOnly = false, className }: QuickLinks
               <Button size="sm" className="flex-1 h-7" onClick={handleAdd}>
                 {language === 'ar' ? 'إضافة' : 'Add'}
               </Button>
-              <Button 
+              <Button aria-label="Close" 
                 size="sm" 
                 variant="outline" 
                 className="h-7"
@@ -132,7 +132,7 @@ const QuickLinks = ({ links, onChange, readOnly = false, className }: QuickLinks
                     <ExternalLink className="h-3 w-3 shrink-0 opacity-50" />
                   </a>
                   {!readOnly && (
-                    <Button
+                    <Button aria-label="Close"
                       variant="ghost"
                       size="icon"
                       className="h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity"

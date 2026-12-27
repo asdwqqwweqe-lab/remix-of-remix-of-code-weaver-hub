@@ -142,7 +142,7 @@ const DisplaySettings = ({ onSettingsChange, className }: DisplaySettingsProps) 
                     min={10}
                     max={48}
                   />
-                  <Button
+                  <Button aria-label="Add"
                     variant="ghost"
                     size="icon"
                     className="h-6 w-6"
@@ -187,7 +187,7 @@ const DisplaySettings = ({ onSettingsChange, className }: DisplaySettingsProps) 
                     max={4}
                     step={0.1}
                   />
-                  <Button
+                  <Button aria-label="Add"
                     variant="ghost"
                     size="icon"
                     className="h-6 w-6"
@@ -231,7 +231,7 @@ const DisplaySettings = ({ onSettingsChange, className }: DisplaySettingsProps) 
                     max={5}
                     step={0.25}
                   />
-                  <Button
+                  <Button aria-label="Add"
                     variant="ghost"
                     size="icon"
                     className="h-6 w-6"
@@ -275,7 +275,7 @@ const DisplaySettings = ({ onSettingsChange, className }: DisplaySettingsProps) 
                     min={10}
                     max={48}
                   />
-                  <Button
+                  <Button aria-label="Add"
                     variant="ghost"
                     size="icon"
                     className="h-6 w-6"
@@ -320,7 +320,7 @@ const DisplaySettings = ({ onSettingsChange, className }: DisplaySettingsProps) 
                     max={4}
                     step={0.1}
                   />
-                  <Button
+                  <Button aria-label="Add"
                     variant="ghost"
                     size="icon"
                     className="h-6 w-6"

@@ -311,7 +311,7 @@ const Snippets = () => {
                   <pre className="code-block text-sm overflow-x-auto max-h-[200px] text-left" dir="ltr">
                     <code className={`language-${highlightLang}`}>{snippet.code}</code>
                   </pre>
-                  <Button
+                  <Button aria-label="Copy"
                     variant="ghost"
                     size="icon"
                     className="absolute top-2 right-2"

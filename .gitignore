@@ -22,4 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-package-lock.json
+
+# only npm is used; one lockfile, committed
+bun.lock
+bun.lockb

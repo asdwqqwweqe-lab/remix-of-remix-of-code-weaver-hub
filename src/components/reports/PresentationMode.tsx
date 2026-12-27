@@ -196,7 +196,7 @@ const PresentationMode = ({ content, title, isOpen, onClose }: PresentationModeP
         {/* Top Bar */}
         <div className="flex items-center justify-between p-4 border-b border-border/50">
           <div className="flex items-center gap-4">
-            <Button variant="ghost" size="icon" onClick={onClose}>
+            <Button aria-label="Close" variant="ghost" size="icon" onClick={onClose}>
               <X className="w-5 h-5" />
             </Button>
             <div className="flex items-center gap-3">
@@ -282,7 +282,7 @@ const PresentationMode = ({ content, title, isOpen, onClose }: PresentationModeP
 
             {/* Navigation Controls */}
             <div className="flex items-center gap-4">
-              <Button 
+              <Button aria-label="Previous" 
                 variant="outline" 
                 size="icon"
                 onClick={prevSlide}
@@ -308,7 +308,7 @@ const PresentationMode = ({ content, title, isOpen, onClose }: PresentationModeP
                 ))}
               </div>
               
-              <Button 
+              <Button aria-label="Next" 
                 variant="outline" 
                 size="icon"
                 onClick={nextSlide}

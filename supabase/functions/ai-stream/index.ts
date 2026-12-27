@@ -1,16 +1,16 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { corsHeadersFor, rateLimit } from '../_shared/http.ts';
 
 /**
  * Streaming chat endpoint used by `src/lib/ai-service.ts` (streamAI).
  * It was referenced by the client but never deployed, so every streaming
  * AI action returned 404 and fell back to an error toast.
  */
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
 
 serve(async (req) => {
+  const corsHeaders = corsHeadersFor(req);
+  const limited = rateLimit(req);
+  if (limited) return limited;
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {

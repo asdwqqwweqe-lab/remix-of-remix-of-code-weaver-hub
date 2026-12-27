@@ -706,7 +706,7 @@ const PostEditor = () => {
                       <a href={link.url} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline truncate max-w-[200px]">
                         {link.url}
                       </a>
-                      <Button variant="ghost" size="icon" onClick={() => removeLink(link.id)}>
+                      <Button aria-label="Close" variant="ghost" size="icon" onClick={() => removeLink(link.id)}>
                         <X className="w-4 h-4" />
                       </Button>
                     </div>
@@ -739,7 +739,7 @@ const PostEditor = () => {
                     <SelectItem value="other">{t('common.other')}</SelectItem>
                   </SelectContent>
                 </Select>
-                <Button onClick={addLink} variant="outline">
+                <Button aria-label="Add" onClick={addLink} variant="outline">
                   <Plus className="w-4 h-4" />
                 </Button>
               </div>
@@ -826,7 +826,7 @@ const PostEditor = () => {
                   </Select>
                   <Dialog open={showCategoryDialog} onOpenChange={setShowCategoryDialog}>
                     <DialogTrigger asChild>
-                      <Button variant="outline" size="icon">
+                      <Button aria-label="Add" variant="outline" size="icon">
                         <Plus className="w-4 h-4" />
                       </Button>
                     </DialogTrigger>
@@ -887,7 +887,7 @@ const PostEditor = () => {
                   </Select>
                   <Dialog>
                     <DialogTrigger asChild>
-                      <Button variant="outline" size="icon">
+                      <Button aria-label="Add" variant="outline" size="icon">
                         <Plus className="w-4 h-4" />
                       </Button>
                     </DialogTrigger>
@@ -1002,7 +1002,7 @@ const PostEditor = () => {
                   </Button>
                   <Dialog open={showTagDialog} onOpenChange={setShowTagDialog}>
                     <DialogTrigger asChild>
-                      <Button variant="ghost" size="icon">
+                      <Button aria-label="Add" variant="ghost" size="icon">
                         <Plus className="w-4 h-4" />
                       </Button>
                     </DialogTrigger>

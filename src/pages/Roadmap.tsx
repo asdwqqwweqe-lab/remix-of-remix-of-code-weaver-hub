@@ -96,10 +96,10 @@ const InlineEdit = ({
             if (e.key === 'Escape') handleCancel();
           }}
         />
-        <Button variant="ghost" size="sm" className="h-7 w-7 p-0" onClick={handleSave}>
+        <Button aria-label="Confirm" variant="ghost" size="sm" className="h-7 w-7 p-0" onClick={handleSave}>
           <Check className="h-3 w-3 text-green-500" />
         </Button>
-        <Button variant="ghost" size="sm" className="h-7 w-7 p-0" onClick={handleCancel}>
+        <Button aria-label="Close" variant="ghost" size="sm" className="h-7 w-7 p-0" onClick={handleCancel}>
           <X className="h-3 w-3 text-destructive" />
         </Button>
       </div>
@@ -109,7 +109,7 @@ const InlineEdit = ({
   return (
     <div className={`group flex items-center gap-1 ${className}`}>
       <span>{value}</span>
-      <Button 
+      <Button aria-label="Edit" 
         variant="ghost" 
         size="sm" 
         className="h-6 w-6 p-0 opacity-0 group-hover:opacity-100 transition-opacity"
@@ -231,7 +231,7 @@ const SortableSection = ({
             <span className="text-xs text-muted-foreground">
               {sectionProgress.percentage}%
             </span>
-            <Button
+            <Button aria-label="Delete"
               variant="ghost"
               size="sm"
               onClick={() => deleteSection(section.id)}
@@ -463,7 +463,7 @@ const SortableTopic = ({
             موضوع فرعي
           </Button>
         )}
-        <Button
+        <Button aria-label="Delete"
           variant="ghost"
           size="sm"
           className="h-6 w-6 p-0 mr-auto"
@@ -1083,7 +1083,7 @@ export default function Roadmap() {
                         >
                           <Download className="h-4 w-4" />
                         </Button>
-                        <Button
+                        <Button aria-label="Delete"
                           variant="destructive"
                           size="sm"
                           onClick={(e) => {

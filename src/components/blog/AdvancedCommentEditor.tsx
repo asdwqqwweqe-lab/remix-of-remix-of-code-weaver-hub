@@ -179,7 +179,7 @@ const AdvancedCommentEditor = ({
                 />
               </div>
               <div className="flex gap-2 justify-end">
-                <Button
+                <Button aria-label="Close"
                   type="button"
                   variant="outline"
                   size="sm"

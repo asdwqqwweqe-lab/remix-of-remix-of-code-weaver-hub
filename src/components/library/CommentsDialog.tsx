@@ -103,7 +103,7 @@ export default function CommentsDialog({
                   <span>{new Date(c.created_at).toLocaleString(isAr ? 'ar' : 'en')}</span>
                 </div>
                 {uid === c.user_id && (
-                  <Button size="icon" variant="ghost" className="h-6 w-6 text-destructive" onClick={() => remove(c.id)}>
+                  <Button aria-label="Delete" size="icon" variant="ghost" className="h-6 w-6 text-destructive" onClick={() => remove(c.id)}>
                     <Trash2 className="w-3.5 h-3.5" />
                   </Button>
                 )}

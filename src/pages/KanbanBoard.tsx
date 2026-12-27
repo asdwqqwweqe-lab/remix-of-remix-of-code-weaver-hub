@@ -124,7 +124,7 @@ function Column({
         <Input value={text} onChange={e => setText(e.target.value)}
                placeholder={isAr ? '+ مهمة سريعة' : '+ Quick task'}
                className="h-8 text-xs" />
-        <Button type="submit" size="sm" variant="ghost" className="h-8 w-8 p-0">
+        <Button aria-label="Add" type="submit" size="sm" variant="ghost" className="h-8 w-8 p-0">
           <Plus className="w-4 h-4" />
         </Button>
       </form>

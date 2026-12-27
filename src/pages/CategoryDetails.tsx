@@ -141,7 +141,7 @@ const CategoryDetails = () => {
                       </div>
                     </div>
 
-                    <Button
+                    <Button aria-label="Favorite"
                       variant="ghost"
                       size="icon"
                       onClick={() => toggleFavorite(post.id)}

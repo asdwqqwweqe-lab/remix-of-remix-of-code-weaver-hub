@@ -96,7 +96,7 @@ function SnippetCard({
             <Copy className="w-4 h-4" />{isAr ? 'استيراد' : 'Clone'}
           </Button>
           {isMine && onUnpublish && (
-            <Button size="sm" variant="ghost" className="ms-auto text-destructive" onClick={onUnpublish}><Trash2 className="w-4 h-4" /></Button>
+            <Button aria-label="Delete" size="sm" variant="ghost" className="ms-auto text-destructive" onClick={onUnpublish}><Trash2 className="w-4 h-4" /></Button>
           )}
         </div>
       </CardContent>
@@ -144,7 +144,7 @@ function GalleryCard({
             <Copy className="w-4 h-4" />{isAr ? 'استيراد' : 'Clone'}
           </Button>
           {isMine && onUnpublish && (
-            <Button size="sm" variant="ghost" className="ms-auto text-destructive" onClick={onUnpublish}><Trash2 className="w-4 h-4" /></Button>
+            <Button aria-label="Delete" size="sm" variant="ghost" className="ms-auto text-destructive" onClick={onUnpublish}><Trash2 className="w-4 h-4" /></Button>
           )}
         </div>
       </CardContent>

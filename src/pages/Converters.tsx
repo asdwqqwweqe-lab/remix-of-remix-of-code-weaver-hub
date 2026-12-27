@@ -75,7 +75,7 @@ function ToolShell({ input, setInput, output, error, actions, t }: any) {
         <div className="flex items-center justify-between">
           <label className="text-xs font-medium">{t('الإدخال', 'Input')}</label>
           <div className="flex gap-1">
-            <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => setInput('')}><Trash2 className="w-3.5 h-3.5" /></Button>
+            <Button aria-label="Delete" size="icon" variant="ghost" className="h-7 w-7" onClick={() => setInput('')}><Trash2 className="w-3.5 h-3.5" /></Button>
           </div>
         </div>
         <Textarea value={input} onChange={(e) => setInput(e.target.value)} rows={16} className="font-mono text-sm" dir="ltr" />
@@ -201,8 +201,8 @@ export default function Converters() {
             </Button>
             <ToolShell input={jyIn} setInput={setJyIn} output={jyOut} error={jyErr} t={t}
               actions={<>
-                <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => copy(jyOut, t('تم النسخ', 'Copied'))}><Copy className="w-3.5 h-3.5" /></Button>
-                <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => dl(jyMode === 'j2y' ? 'out.yaml' : 'out.json', jyOut)}><Download className="w-3.5 h-3.5" /></Button>
+                <Button aria-label="Copy" size="icon" variant="ghost" className="h-7 w-7" onClick={() => copy(jyOut, t('تم النسخ', 'Copied'))}><Copy className="w-3.5 h-3.5" /></Button>
+                <Button aria-label="Download" size="icon" variant="ghost" className="h-7 w-7" onClick={() => dl(jyMode === 'j2y' ? 'out.yaml' : 'out.json', jyOut)}><Download className="w-3.5 h-3.5" /></Button>
               </>} />
           </Card>
         </TabsContent>
@@ -214,8 +214,8 @@ export default function Converters() {
             </Button>
             <ToolShell input={cjIn} setInput={setCjIn} output={cjOut} error={cjErr} t={t}
               actions={<>
-                <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => copy(cjOut, t('تم النسخ', 'Copied'))}><Copy className="w-3.5 h-3.5" /></Button>
-                <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => dl(cjMode === 'c2j' ? 'out.json' : 'out.csv', cjOut)}><Download className="w-3.5 h-3.5" /></Button>
+                <Button aria-label="Copy" size="icon" variant="ghost" className="h-7 w-7" onClick={() => copy(cjOut, t('تم النسخ', 'Copied'))}><Copy className="w-3.5 h-3.5" /></Button>
+                <Button aria-label="Download" size="icon" variant="ghost" className="h-7 w-7" onClick={() => dl(cjMode === 'c2j' ? 'out.json' : 'out.csv', cjOut)}><Download className="w-3.5 h-3.5" /></Button>
               </>} />
           </Card>
         </TabsContent>
@@ -226,7 +226,7 @@ export default function Converters() {
               <ArrowRightLeft className="w-4 h-4 me-1" />{b64Mode === 'enc' ? t('نص → Base64', 'Text → Base64') : t('Base64 → نص', 'Base64 → Text')}
             </Button>
             <ToolShell input={b64In} setInput={setB64In} output={b64Out} error={b64Err} t={t}
-              actions={<Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => copy(b64Out, t('تم النسخ', 'Copied'))}><Copy className="w-3.5 h-3.5" /></Button>} />
+              actions={<Button aria-label="Copy" size="icon" variant="ghost" className="h-7 w-7" onClick={() => copy(b64Out, t('تم النسخ', 'Copied'))}><Copy className="w-3.5 h-3.5" /></Button>} />
           </Card>
         </TabsContent>
 
@@ -236,7 +236,7 @@ export default function Converters() {
               <ArrowRightLeft className="w-4 h-4 me-1" />{urlMode === 'enc' ? 'Encode' : 'Decode'}
             </Button>
             <ToolShell input={urlIn} setInput={setUrlIn} output={urlOut} error={urlErr} t={t}
-              actions={<Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => copy(urlOut, t('تم النسخ', 'Copied'))}><Copy className="w-3.5 h-3.5" /></Button>} />
+              actions={<Button aria-label="Copy" size="icon" variant="ghost" className="h-7 w-7" onClick={() => copy(urlOut, t('تم النسخ', 'Copied'))}><Copy className="w-3.5 h-3.5" /></Button>} />
           </Card>
         </TabsContent>
 
@@ -247,7 +247,7 @@ export default function Converters() {
               <Button size="sm" variant={jsonMinify ? 'default' : 'outline'} onClick={() => setJsonMinify(true)}>{t('تصغير', 'Minify')}</Button>
             </div>
             <ToolShell input={jsonIn} setInput={setJsonIn} output={jsonOut} error={jsonErr} t={t}
-              actions={<Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => copy(jsonOut, t('تم النسخ', 'Copied'))}><Copy className="w-3.5 h-3.5" /></Button>} />
+              actions={<Button aria-label="Copy" size="icon" variant="ghost" className="h-7 w-7" onClick={() => copy(jsonOut, t('تم النسخ', 'Copied'))}><Copy className="w-3.5 h-3.5" /></Button>} />
           </Card>
         </TabsContent>
 

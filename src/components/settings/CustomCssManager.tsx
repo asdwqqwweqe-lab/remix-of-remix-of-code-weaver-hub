@@ -317,7 +317,7 @@ a:hover, button:hover {
                         >
                           <Edit2 className="h-4 w-4" />
                         </Button>
-                        <Button
+                        <Button aria-label="Delete"
                           variant="ghost"
                           size="icon"
                           className="h-8 w-8 text-destructive hover:text-destructive"

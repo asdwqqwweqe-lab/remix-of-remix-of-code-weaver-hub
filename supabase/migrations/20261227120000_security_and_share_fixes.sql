@@ -172,3 +172,54 @@ CREATE POLICY "Authenticated read reading analytics"
   ON public.reading_analytics FOR SELECT
   TO authenticated
   USING (true);
+
+-- ---------------------------------------------------------------------------
+-- 7) Public page-builder pages (/p/:slug)
+--    The public route used to read the visitor's localStorage, so a shared page
+--    404'd on every other device. Pages are now published to the database and
+--    read by slug through a SECURITY DEFINER function (no table-wide anon read).
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS public.published_pages (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  owner_id uuid NOT NULL,
+  slug text NOT NULL UNIQUE,
+  title text NOT NULL,
+  direction text NOT NULL DEFAULT 'rtl',
+  blocks jsonb NOT NULL DEFAULT '[]'::jsonb,
+  is_public boolean NOT NULL DEFAULT true,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.published_pages TO authenticated;
+GRANT ALL ON public.published_pages TO service_role;
+
+ALTER TABLE public.published_pages ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Owners manage published pages" ON public.published_pages;
+CREATE POLICY "Owners manage published pages"
+  ON public.published_pages FOR ALL
+  TO authenticated
+  USING (auth.uid() = owner_id)
+  WITH CHECK (auth.uid() = owner_id);
+
+DROP TRIGGER IF EXISTS published_pages_updated_at ON public.published_pages;
+CREATE TRIGGER published_pages_updated_at
+  BEFORE UPDATE ON public.published_pages
+  FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
+
+CREATE OR REPLACE FUNCTION public.get_published_page(p_slug text)
+RETURNS TABLE (slug text, title text, direction text, blocks jsonb, updated_at timestamptz)
+LANGUAGE sql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT p.slug, p.title, p.direction, p.blocks, p.updated_at
+    FROM public.published_pages p
+   WHERE p.slug = p_slug
+     AND p.is_public = true
+   LIMIT 1;
+$$;
+
+REVOKE ALL ON FUNCTION public.get_published_page(text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.get_published_page(text) TO anon, authenticated;

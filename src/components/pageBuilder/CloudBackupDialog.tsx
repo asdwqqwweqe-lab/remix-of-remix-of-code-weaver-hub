@@ -129,7 +129,7 @@ export default function CloudBackupDialog({ open, onOpenChange }: { open: boolea
                       <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => handleRestore(b)}>
                         <CloudDownload className="w-3.5 h-3.5" />
                       </Button>
-                      <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive" onClick={() => handleDelete(b.id)}>
+                      <Button aria-label="Delete" variant="ghost" size="icon" className="h-7 w-7 text-destructive" onClick={() => handleDelete(b.id)}>
                         <Trash2 className="w-3.5 h-3.5" />
                       </Button>
                     </div>

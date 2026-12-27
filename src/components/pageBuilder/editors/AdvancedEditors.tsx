@@ -23,7 +23,7 @@ export const AccordionEditor = ({ formData, update, isRTL }: EditorProps) => (
       <div key={item.id} className="space-y-2 p-3 rounded-lg border border-border">
         <div className="flex items-center justify-between">
           <span className="text-xs text-muted-foreground">#{i + 1}</span>
-          <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => update('items', formData.items.filter((_: any, idx: number) => idx !== i))}><Trash2 className="w-3 h-3" /></Button>
+          <Button aria-label="Delete" variant="ghost" size="icon" className="h-6 w-6" onClick={() => update('items', formData.items.filter((_: any, idx: number) => idx !== i))}><Trash2 className="w-3 h-3" /></Button>
         </div>
         <Input placeholder={isRTL ? 'السؤال' : 'Question'} value={item.question} onChange={(e) => { const items = [...formData.items]; items[i] = { ...items[i], question: e.target.value }; update('items', items); }} />
         <Textarea placeholder={isRTL ? 'الإجابة' : 'Answer'} value={item.answer} rows={2} onChange={(e) => { const items = [...formData.items]; items[i] = { ...items[i], answer: e.target.value }; update('items', items); }} />
@@ -42,7 +42,7 @@ export const TabsEditor = ({ formData, update, isRTL }: EditorProps) => (
       <div key={item.id} className="space-y-2 p-3 rounded-lg border border-border">
         <div className="flex items-center justify-between">
           <span className="text-xs text-muted-foreground">#{i + 1}</span>
-          <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => update('items', formData.items.filter((_: any, idx: number) => idx !== i))}><Trash2 className="w-3 h-3" /></Button>
+          <Button aria-label="Delete" variant="ghost" size="icon" className="h-6 w-6" onClick={() => update('items', formData.items.filter((_: any, idx: number) => idx !== i))}><Trash2 className="w-3 h-3" /></Button>
         </div>
         <Input placeholder={isRTL ? 'العنوان' : 'Label'} value={item.label} onChange={(e) => { const items = [...formData.items]; items[i] = { ...items[i], label: e.target.value }; update('items', items); }} />
         <Textarea placeholder={isRTL ? 'المحتوى' : 'Content'} value={item.content} rows={2} onChange={(e) => { const items = [...formData.items]; items[i] = { ...items[i], content: e.target.value }; update('items', items); }} />
@@ -100,7 +100,7 @@ export const GalleryEditor = ({ formData, update, isRTL }: EditorProps) => (
       <div key={item.id} className="space-y-2 p-3 rounded-lg border border-border">
         <div className="flex items-center justify-between">
           <span className="text-xs text-muted-foreground">#{i + 1}</span>
-          <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => update('items', formData.items.filter((_: any, idx: number) => idx !== i))}><Trash2 className="w-3 h-3" /></Button>
+          <Button aria-label="Delete" variant="ghost" size="icon" className="h-6 w-6" onClick={() => update('items', formData.items.filter((_: any, idx: number) => idx !== i))}><Trash2 className="w-3 h-3" /></Button>
         </div>
         <Input placeholder={isRTL ? 'رابط الصورة' : 'Image URL'} value={item.src} onChange={(e) => { const items = [...formData.items]; items[i] = { ...items[i], src: e.target.value }; update('items', items); }} />
         <Input placeholder={isRTL ? 'النص البديل' : 'Alt'} value={item.alt} onChange={(e) => { const items = [...formData.items]; items[i] = { ...items[i], alt: e.target.value }; update('items', items); }} />
@@ -142,7 +142,7 @@ export const StatsEditor = ({ formData, update, isRTL }: EditorProps) => (
       <div key={item.id} className="space-y-2 p-3 rounded-lg border border-border">
         <div className="flex items-center justify-between">
           <span className="text-xs text-muted-foreground">#{i + 1}</span>
-          <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => update('items', formData.items.filter((_: any, idx: number) => idx !== i))}><Trash2 className="w-3 h-3" /></Button>
+          <Button aria-label="Delete" variant="ghost" size="icon" className="h-6 w-6" onClick={() => update('items', formData.items.filter((_: any, idx: number) => idx !== i))}><Trash2 className="w-3 h-3" /></Button>
         </div>
         <div className="grid grid-cols-2 gap-2">
           <Input placeholder={isRTL ? 'القيمة' : 'Value'} value={item.value} onChange={(e) => { const items = [...formData.items]; items[i] = { ...items[i], value: e.target.value }; update('items', items); }} />
@@ -172,7 +172,7 @@ export const TimelineEditor = ({ formData, update, isRTL }: EditorProps) => (
       <div key={item.id} className="space-y-2 p-3 rounded-lg border border-border">
         <div className="flex items-center justify-between">
           <span className="text-xs text-muted-foreground">#{i + 1}</span>
-          <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => update('items', formData.items.filter((_: any, idx: number) => idx !== i))}><Trash2 className="w-3 h-3" /></Button>
+          <Button aria-label="Delete" variant="ghost" size="icon" className="h-6 w-6" onClick={() => update('items', formData.items.filter((_: any, idx: number) => idx !== i))}><Trash2 className="w-3 h-3" /></Button>
         </div>
         <Input placeholder={isRTL ? 'التاريخ' : 'Date'} value={item.date || ''} onChange={(e) => { const items = [...formData.items]; items[i] = { ...items[i], date: e.target.value }; update('items', items); }} />
         <Input placeholder={isRTL ? 'العنوان' : 'Title'} value={item.title} onChange={(e) => { const items = [...formData.items]; items[i] = { ...items[i], title: e.target.value }; update('items', items); }} />
@@ -206,7 +206,7 @@ export const PricingEditor = ({ formData, update, isRTL }: EditorProps) => (
         <div key={f.id} className="flex items-center gap-2">
           <Switch checked={f.included} onCheckedChange={(v) => { const features = [...formData.features]; features[i] = { ...features[i], included: v }; update('features', features); }} />
           <Input value={f.text} className="flex-1" placeholder={isRTL ? 'الميزة' : 'Feature'} onChange={(e) => { const features = [...formData.features]; features[i] = { ...features[i], text: e.target.value }; update('features', features); }} />
-          <Button variant="ghost" size="icon" className="h-7 w-7 shrink-0" onClick={() => update('features', formData.features.filter((_: any, idx: number) => idx !== i))}><Trash2 className="w-3 h-3" /></Button>
+          <Button aria-label="Delete" variant="ghost" size="icon" className="h-7 w-7 shrink-0" onClick={() => update('features', formData.features.filter((_: any, idx: number) => idx !== i))}><Trash2 className="w-3 h-3" /></Button>
         </div>
       ))}
       <Button variant="outline" size="sm" className="w-full" onClick={() => update('features', [...(formData.features || []), { id: uuidv4(), text: '', included: true }])}>

@@ -187,7 +187,7 @@ export default function Shortcuts() {
                 <div className="flex-1 text-sm">{s.label}</div>
                 <Badge variant="outline" className="text-[10px]">→ {s.action.type === 'navigate' ? s.action.path : ''}</Badge>
                 <Switch checked={s.enabled} onCheckedChange={() => toggle(s.id)} />
-                <Button size="icon" variant="ghost" className="h-8 w-8 text-destructive" onClick={() => remove(s.id)}>
+                <Button aria-label="Delete" size="icon" variant="ghost" className="h-8 w-8 text-destructive" onClick={() => remove(s.id)}>
                   <Trash2 className="w-4 h-4" />
                 </Button>
               </div>

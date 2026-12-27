@@ -35,9 +35,9 @@ function SortablePageItem({ page, isActive, onSelect, onDelete }: any) {
       </div>
       <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
         <Link to={`/preview/${page.slug}`} onClick={(e) => e.stopPropagation()}>
-          <Button variant="ghost" size="icon" className="h-6 w-6"><Eye className="w-3 h-3" /></Button>
+          <Button aria-label="View" variant="ghost" size="icon" className="h-6 w-6"><Eye className="w-3 h-3" /></Button>
         </Link>
-        <Button variant="ghost" size="icon" className="h-6 w-6 text-destructive" onClick={(e) => { e.stopPropagation(); onDelete(); }}>
+        <Button aria-label="Delete" variant="ghost" size="icon" className="h-6 w-6 text-destructive" onClick={(e) => { e.stopPropagation(); onDelete(); }}>
           <Trash2 className="w-3 h-3" />
         </Button>
       </div>
@@ -82,7 +82,7 @@ export default function PageSidebar() {
     <div className="w-64 border-e border-border bg-card/50 flex flex-col h-full">
       <div className="p-3 border-b border-border flex items-center justify-between">
         <h2 className="font-semibold text-sm">{isRTL ? 'الصفحات' : 'Pages'}</h2>
-        <Button variant="outline" size="icon" className="h-7 w-7" onClick={() => setShowCreate(true)}>
+        <Button aria-label="Add" variant="outline" size="icon" className="h-7 w-7" onClick={() => setShowCreate(true)}>
           <Plus className="w-4 h-4" />
         </Button>
       </div>

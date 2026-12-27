@@ -181,7 +181,7 @@ const Tags = () => {
                   <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => handleEdit(tag)}>
                     <Edit className="w-3 h-3" />
                   </Button>
-                  <Button 
+                  <Button aria-label="Delete" 
                     variant="ghost" 
                     size="icon" 
                     className="h-7 w-7 text-destructive hover:text-destructive"

@@ -910,7 +910,7 @@ export default function Settings() {
                             <TestTube className="h-4 w-4" />
                           )}
                         </Button>
-                        <Button
+                        <Button aria-label="Delete"
                           variant="destructive"
                           size="sm"
                           onClick={() => removeGeminiKey(keyData.id)}
@@ -1066,7 +1066,7 @@ export default function Settings() {
                             <TestTube className="h-4 w-4" />
                           )}
                         </Button>
-                        <Button
+                        <Button aria-label="Delete"
                           variant="destructive"
                           size="sm"
                           onClick={() => removeOpenRouterKey(keyData.id)}
@@ -1273,7 +1273,7 @@ export default function Settings() {
                             <TestTube className="h-4 w-4" />
                           )}
                         </Button>
-                        <Button
+                        <Button aria-label="Delete"
                           variant="destructive"
                           size="sm"
                           onClick={() => handleDeleteOllamaKey(keyData.id)}

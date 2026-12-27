@@ -225,7 +225,7 @@ export default function GlobalSearch({ open, onOpenChange }: GlobalSearchProps) 
           onValueChange={setQuery}
           className="flex-1"
         />
-        <Button
+        <Button aria-label="Filter"
           variant="ghost"
           size="sm"
           onClick={() => setShowFilters(!showFilters)}

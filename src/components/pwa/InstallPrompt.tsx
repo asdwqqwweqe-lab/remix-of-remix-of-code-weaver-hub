@@ -81,7 +81,7 @@ export default function InstallPrompt() {
             </Button>
           </div>
         </div>
-        <Button size="icon" variant="ghost" onClick={dismiss} className="h-6 w-6 -mt-1 -me-1">
+        <Button aria-label="Close" size="icon" variant="ghost" onClick={dismiss} className="h-6 w-6 -mt-1 -me-1">
           <X className="w-4 h-4" />
         </Button>
       </div>

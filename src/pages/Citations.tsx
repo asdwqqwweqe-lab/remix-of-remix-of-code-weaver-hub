@@ -181,7 +181,7 @@ export default function CitationsPage() {
                     <Button size="icon" variant="ghost" onClick={() => openEdit(c)}>
                       <Edit3 className="w-4 h-4" />
                     </Button>
-                    <Button size="icon" variant="ghost" onClick={() => handleDelete(c.id)}>
+                    <Button aria-label="Delete" size="icon" variant="ghost" onClick={() => handleDelete(c.id)}>
                       <Trash2 className="w-4 h-4 text-destructive" />
                     </Button>
                   </div>

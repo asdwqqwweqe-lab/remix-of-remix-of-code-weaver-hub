@@ -151,13 +151,13 @@ export default function Playground() {
           <Button size="sm" variant="outline" onClick={run} className="gap-1">
             <Play className="w-3.5 h-3.5" />{isAr ? 'تشغيل' : 'Run'}
           </Button>
-          <Button size="sm" variant="outline" onClick={copyAll} className="gap-1">
+          <Button aria-label="Copy" size="sm" variant="outline" onClick={copyAll} className="gap-1">
             <Copy className="w-3.5 h-3.5" />
           </Button>
-          <Button size="sm" variant="outline" onClick={downloadHtml} className="gap-1">
+          <Button aria-label="Download" size="sm" variant="outline" onClick={downloadHtml} className="gap-1">
             <Download className="w-3.5 h-3.5" />
           </Button>
-          <Button size="sm" variant="ghost" onClick={reset} className="gap-1 text-muted-foreground">
+          <Button aria-label="Reset" size="sm" variant="ghost" onClick={reset} className="gap-1 text-muted-foreground">
             <RotateCcw className="w-3.5 h-3.5" />
           </Button>
         </div>

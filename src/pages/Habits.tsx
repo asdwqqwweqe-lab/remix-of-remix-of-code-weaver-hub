@@ -154,7 +154,7 @@ export default function Habits() {
                   style={doneToday ? { background: h.color, borderColor: h.color } : {}}>
                   <Check className="w-4 h-4 me-1" />{doneToday ? t('أُنجز اليوم', 'Done today') : t('أنجز الآن', 'Mark today')}
                 </Button>
-                <Button size="icon" variant="ghost" className="h-8 w-8 text-destructive" onClick={() => deleteHabit(h.id)}>
+                <Button aria-label="Delete" size="icon" variant="ghost" className="h-8 w-8 text-destructive" onClick={() => deleteHabit(h.id)}>
                   <Trash2 className="w-4 h-4" />
                 </Button>
               </div>

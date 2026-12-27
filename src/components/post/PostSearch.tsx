@@ -178,7 +178,7 @@ const PostSearch = ({ content, className }: PostSearchProps) => {
               autoFocus
             />
             {query && (
-              <Button
+              <Button aria-label="Close"
                 variant="ghost"
                 size="icon"
                 className="absolute end-1 top-1/2 -translate-y-1/2 h-7 w-7"
@@ -215,7 +215,7 @@ const PostSearch = ({ content, className }: PostSearchProps) => {
             </>
           )}
 
-          <Button
+          <Button aria-label="Close"
             variant="ghost"
             size="icon"
             className="h-8 w-8 shrink-0"

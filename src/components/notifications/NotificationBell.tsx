@@ -106,7 +106,7 @@ export default function NotificationBell() {
               </Button>
             )}
             {notifications.length > 0 && (
-              <Button variant="ghost" size="sm" onClick={clearAll} className="text-xs h-7 text-destructive">
+              <Button aria-label="Delete" variant="ghost" size="sm" onClick={clearAll} className="text-xs h-7 text-destructive">
                 <Trash2 className="w-3 h-3" />
               </Button>
             )}

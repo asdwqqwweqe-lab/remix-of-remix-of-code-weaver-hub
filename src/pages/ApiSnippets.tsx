@@ -208,7 +208,7 @@ export default function ApiSnippets() {
               </Select>
               <Input className="font-mono" placeholder="https://api.example.com/{{VERSION}}/users" value={url} onChange={(e) => setUrl(e.target.value)} />
               <Button onClick={run} disabled={loading}><Play className="w-4 h-4 me-2" />{language === 'ar' ? 'تشغيل' : 'Run'}</Button>
-              <Button variant="outline" onClick={save}><Save className="w-4 h-4" /></Button>
+              <Button aria-label="Save" variant="outline" onClick={save}><Save className="w-4 h-4" /></Button>
             </div>
 
             <Tabs defaultValue="headers">

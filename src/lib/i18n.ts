@@ -57,6 +57,16 @@ const resources = {
         oldest: 'الأقدم',
         mostViewed: 'الأكثر مشاهدة',
         clearFilters: 'مسح الفلاتر',
+        added: 'تمت الإضافة',
+        created: 'تم الإنشاء',
+        deleted: 'تم الحذف',
+        removed: 'تمت الإزالة',
+        requiredField: 'هذا الحقل مطلوب',
+        updated: 'تم التحديث',
+      },
+      pagination: {
+        of: 'من',
+        showing: 'يُعرض',
       },
       // Posts
       posts: {
@@ -130,6 +140,18 @@ const resources = {
         deleted: 'تم حذف التصنيف بنجاح',
         nameRequired: 'اسم التصنيف مطلوب',
         hasPostsError: 'لا يمكن حذف تصنيف يحتوي على مواضيع',
+        add: 'إضافة تصنيف',
+        backToCategories: 'رجوع إلى التصنيفات',
+        created: 'تم إنشاء التصنيف',
+        deleted: 'تم حذف التصنيف',
+        edit: 'تعديل التصنيف',
+        hasPostsError: 'لا يمكن حذف تصنيف يحتوي مواضيع',
+        nameRequired: 'اسم التصنيف مطلوب',
+        noPosts: 'لا توجد مواضيع في هذا التصنيف',
+        notFound: 'التصنيف غير موجود',
+        slug: 'الرابط المختصر',
+        total: 'الإجمالي',
+        updated: 'تم تحديث التصنيف',
       },
       // Tags
       tags: {
@@ -193,6 +215,8 @@ const resources = {
         deleted: 'تم حذف الكود بنجاح',
         copied: 'تم نسخ الكود!',
         noSnippets: 'لا توجد أكواد محفوظة',
+        published: 'تم نشر المقتطف',
+        share: 'نشر في المكتبة',
       },
       // Collections
       collections: {
@@ -242,6 +266,16 @@ const resources = {
         submittedDirect: 'تم إضافة تعليقك بنجاح',
         requiredFields: 'محتوى التعليق مطلوب',
         anonymous: 'زائر',
+        bold: 'عريض',
+        code: 'كود',
+        deleteConfirm: 'هل تريد حذف هذا التعليق؟',
+        deleteTitle: 'حذف التعليق',
+        deleted: 'تم حذف التعليق',
+        insertLink: 'إدراج رابط',
+        italic: 'مائل',
+        linkText: 'نص الرابط',
+        linkTextPlaceholder: 'اكتب نص الرابط',
+        linkUrl: 'عنوان الرابط',
       },
       // Context Menu
       contextMenu: {
@@ -320,6 +354,18 @@ const resources = {
         linkUrl: 'رابط URL',
         removeLink: 'إزالة الرابط',
         imageUrl: 'أدخل رابط الصورة',
+        alignment: 'المحاذاة',
+        cut: 'قص',
+        formatting: 'التنسيق',
+        headings: 'العناوين',
+        imageUrl: 'رابط الصورة',
+        linkUrl: 'رابط',
+        lists: 'القوائم',
+        maximize: 'تكبير',
+        minimize: 'تصغير',
+        paste: 'لصق',
+        preview: 'معاينة',
+        removeLink: 'إزالة الرابط',
       },
       // Hero
       hero: {
@@ -404,6 +450,16 @@ const resources = {
         oldest: 'Oldest',
         mostViewed: 'Most Viewed',
         clearFilters: 'Clear Filters',
+        added: 'Added',
+        created: 'Created',
+        deleted: 'Deleted',
+        removed: 'Removed',
+        requiredField: 'This field is required',
+        updated: 'Updated',
+      },
+      pagination: {
+        of: 'of',
+        showing: 'Showing',
       },
       // Posts
       posts: {
@@ -465,6 +521,18 @@ const resources = {
         nameEn: 'Name (English)',
         description: 'Description',
         postsCount: 'Posts Count',
+        add: 'Add category',
+        backToCategories: 'Back to categories',
+        created: 'Category created',
+        deleted: 'Category deleted',
+        edit: 'Edit category',
+        hasPostsError: 'A category with posts cannot be deleted',
+        nameRequired: 'Category name is required',
+        noPosts: 'No posts in this category',
+        notFound: 'Category not found',
+        slug: 'Slug',
+        total: 'Total',
+        updated: 'Category updated',
       },
       // Tags
       tags: {
@@ -528,6 +596,8 @@ const resources = {
         deleted: 'Snippet deleted successfully',
         copied: 'Code copied!',
         noSnippets: 'No snippets saved',
+        published: 'Snippet published',
+        share: 'Share to library',
       },
       // Collections
       collections: {
@@ -577,6 +647,16 @@ const resources = {
         submittedDirect: 'Your comment has been added successfully',
         requiredFields: 'Comment content is required',
         anonymous: 'Guest',
+        bold: 'Bold',
+        code: 'Code',
+        deleteConfirm: 'Delete this comment?',
+        deleteTitle: 'Delete comment',
+        deleted: 'Comment deleted',
+        insertLink: 'Insert link',
+        italic: 'Italic',
+        linkText: 'Link text',
+        linkTextPlaceholder: 'Link text',
+        linkUrl: 'Link URL',
       },
       // Context Menu
       contextMenu: {
@@ -643,6 +723,18 @@ const resources = {
         insertLink: 'Insert Link',
         undo: 'Undo',
         redo: 'Redo',
+        alignment: 'Alignment',
+        cut: 'Cut',
+        formatting: 'Formatting',
+        headings: 'Headings',
+        imageUrl: 'Image URL',
+        linkUrl: 'Link URL',
+        lists: 'Lists',
+        maximize: 'Maximize',
+        minimize: 'Minimize',
+        paste: 'Paste',
+        preview: 'Preview',
+        removeLink: 'Remove link',
       },
       // Hero
       hero: {

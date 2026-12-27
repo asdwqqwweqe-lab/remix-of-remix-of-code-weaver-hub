@@ -160,7 +160,7 @@ export default function FocusTimer() {
           <Button size="lg" onClick={() => setRunning(!running)}>
             {running ? <><Pause className="w-5 h-5 me-2" />{language === 'ar' ? 'إيقاف' : 'Pause'}</> : <><Play className="w-5 h-5 me-2" />{language === 'ar' ? 'ابدأ' : 'Start'}</>}
           </Button>
-          <Button size="lg" variant="outline" onClick={reset}><RotateCcw className="w-5 h-5" /></Button>
+          <Button aria-label="Reset" size="lg" variant="outline" onClick={reset}><RotateCcw className="w-5 h-5" /></Button>
           <Button size="lg" variant="outline" onClick={skip}><SkipForward className="w-5 h-5" /></Button>
         </div>
       </Card>

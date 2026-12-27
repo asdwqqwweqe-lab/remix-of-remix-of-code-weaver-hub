@@ -208,7 +208,7 @@ export default function Collaborate() {
                       )}
                     </div>
                     {active.owner_id === me?.id && (
-                      <Button size="sm" variant="ghost" className="text-destructive"
+                      <Button aria-label="Delete" size="sm" variant="ghost" className="text-destructive"
                               onClick={() => deleteRoom(active)}>
                         <Trash2 className="w-4 h-4" />
                       </Button>

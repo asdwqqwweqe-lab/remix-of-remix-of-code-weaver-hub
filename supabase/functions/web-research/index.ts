@@ -1,6 +1,9 @@
-import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 
+import { corsHeadersFor, rateLimit } from '../_shared/http.ts';
 Deno.serve(async (req) => {
+  const corsHeaders = corsHeadersFor(req);
+  const limited = rateLimit(req);
+  if (limited) return limited;
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
   try {

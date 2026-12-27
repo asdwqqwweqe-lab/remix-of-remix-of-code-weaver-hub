@@ -189,7 +189,7 @@ export default function Workshop() {
             ) : (
               <Button className="flex-1" variant="secondary" onClick={pause}><Pause className="w-4 h-4 me-1" />{t('إيقاف', 'Pause')}</Button>
             )}
-            <Button variant="outline" size="icon" onClick={reset}><RotateCcw className="w-4 h-4" /></Button>
+            <Button aria-label="Reset" variant="outline" size="icon" onClick={reset}><RotateCcw className="w-4 h-4" /></Button>
           </div>
         </Card>
 

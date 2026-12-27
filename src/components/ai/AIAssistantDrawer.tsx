@@ -159,7 +159,7 @@ export default function AIAssistantDrawer({ open, onOpenChange }: Props) {
               <span className="flex-1 truncate">
                 {t('السياق نشط', 'Context active')}: {context.slice(0, 80)}…
               </span>
-              <Button variant="ghost" size="icon" className="h-5 w-5" onClick={() => { setContext(null); setAIContext(null); }}>
+              <Button aria-label="Close" variant="ghost" size="icon" className="h-5 w-5" onClick={() => { setContext(null); setAIContext(null); }}>
                 <X className="w-3 h-3" />
               </Button>
             </div>
@@ -198,7 +198,7 @@ export default function AIAssistantDrawer({ open, onOpenChange }: Props) {
                     <div className="whitespace-pre-wrap break-words">{m.content}</div>
                   )}
                   {m.role === 'assistant' && m.content && (
-                    <Button
+                    <Button aria-label="Copy"
                       variant="ghost"
                       size="icon"
                       onClick={() => copy(m.content)}

@@ -275,7 +275,7 @@ export default function VoiceNotes() {
                     <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => play(n.id)}>
                       {playingId === n.id ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
                     </Button>
-                    <Button size="icon" variant="ghost" className="h-8 w-8 text-destructive" onClick={() => remove(n.id)}>
+                    <Button aria-label="Delete" size="icon" variant="ghost" className="h-8 w-8 text-destructive" onClick={() => remove(n.id)}>
                       <Trash2 className="w-4 h-4" />
                     </Button>
                   </div>

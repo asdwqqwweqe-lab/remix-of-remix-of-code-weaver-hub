@@ -1,9 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { corsHeadersFor, rateLimit } from '../_shared/http.ts';
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
 
 interface Item { id: string; text: string; title?: string; }
 
@@ -35,6 +32,9 @@ async function embed(texts: string[], apiKey: string): Promise<number[][]> {
 }
 
 serve(async (req) => {
+  const corsHeaders = corsHeadersFor(req);
+  const limited = rateLimit(req);
+  if (limited) return limited;
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   try {
     const { query, items, topK = 8 } = await req.json() as {

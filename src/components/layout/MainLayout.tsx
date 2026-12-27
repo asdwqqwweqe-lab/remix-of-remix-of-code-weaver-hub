@@ -182,7 +182,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
             </div>
             {!sidebarCollapsed && <span className="font-bold text-lg">{t('hero.title')}</span>}
           </Link>
-          <Button
+          <Button aria-label="Close"
             variant="ghost"
             size="icon"
             className="lg:hidden"
@@ -222,7 +222,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
         {/* Sidebar Footer */}
         <div className="p-3 border-t border-sidebar-border">
           <div className={cn("flex items-center", sidebarCollapsed ? "flex-col gap-2" : "gap-2")}>
-            <Button
+            <Button aria-label="Language"
               variant="ghost"
               size="icon"
               onClick={() => setLanguage(language === 'ar' ? 'en' : 'ar')}

@@ -255,7 +255,7 @@ const ReportEditor = () => {
                 {formData.featuredImage ? (
                   <div className="relative">
                     <img src={formData.featuredImage} alt="Featured" className="max-h-32 mx-auto rounded-lg" />
-                    <Button
+                    <Button aria-label="Close"
                       variant="destructive"
                       size="icon"
                       className="absolute top-1 right-1 h-6 w-6"
@@ -289,7 +289,7 @@ const ReportEditor = () => {
                 {formData.featuredImage && (
                   <div className="relative border rounded-lg p-2">
                     <img src={formData.featuredImage} alt="Featured" className="max-h-32 mx-auto rounded-lg" />
-                    <Button
+                    <Button aria-label="Close"
                       variant="destructive"
                       size="icon"
                       className="absolute top-1 right-1 h-6 w-6"
@@ -377,7 +377,7 @@ const ReportEditor = () => {
                   placeholder={language === 'ar' ? 'أضف وسم...' : 'Add tag...'}
                   onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddTag())}
                 />
-                <Button type="button" variant="outline" size="icon" onClick={handleAddTag}>
+                <Button aria-label="Add" type="button" variant="outline" size="icon" onClick={handleAddTag}>
                   <Plus className="w-4 h-4" />
                 </Button>
               </div>
