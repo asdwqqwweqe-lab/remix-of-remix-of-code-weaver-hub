@@ -2,6 +2,7 @@ import { useSettingsStore } from '@/store/settingsStore';
 import { callOpenRouter, ChatMessage } from './openrouter';
 import { callGemini, streamGemini } from './gemini';
 import { callOllama, streamOllama, OllamaChatMessage } from './ollama';
+import { callGroq, streamGroq, GroqChatMessage } from './groq';
 import { supabase } from '@/integrations/supabase/client';
 
 export interface AIServiceResult {
@@ -42,6 +43,14 @@ export async function callAI(
       }
       ollamaMessages.push({ role: 'user', content: prompt });
       return callOllama(ollamaMessages);
+
+    case 'groq':
+      const groqMessages: GroqChatMessage[] = [];
+      if (systemPrompt) {
+        groqMessages.push({ role: 'system', content: systemPrompt });
+      }
+      groqMessages.push({ role: 'user', content: prompt });
+      return callGroq(groqMessages);
     
     default:
       return callLovableAI(prompt, systemPrompt);
@@ -149,6 +158,15 @@ export async function streamAI(
     }
   }
 
+  // Groq streams natively over the OpenAI-compatible endpoint.
+  if (provider === 'groq') {
+    const messages: GroqChatMessage[] = [];
+    if (systemPrompt) messages.push({ role: 'system', content: systemPrompt });
+    messages.push({ role: 'user', content: prompt });
+    await streamGroq(messages, onDelta, onDone);
+    return;
+  }
+
   // OpenRouter has no server-side key on this project, so stream its answer by
   // asking for the full completion and emitting it as a single delta.
   if (provider === 'openrouter') {
@@ -224,6 +242,7 @@ export function getAIProviderName(): string {
     case 'lovable': return 'Lovable AI';
     case 'gemini': return 'Google Gemini';
     case 'openrouter': return 'OpenRouter';
+    case 'groq': return 'Groq';
     default: return 'AI';
   }
 }

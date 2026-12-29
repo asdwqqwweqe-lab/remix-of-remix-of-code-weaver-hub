@@ -217,6 +217,15 @@ export interface OllamaKey {
   failCount: number;
 }
 
+export interface GroqKey {
+  id: string;
+  key: string;
+  name: string;
+  isActive: boolean;
+  lastUsed?: Date;
+  failCount: number;
+}
+
 export interface CustomCss {
   id: string;
   name: string;
@@ -226,7 +235,7 @@ export interface CustomCss {
   createdAt: Date;
 }
 
-export type AIProvider = 'lovable' | 'openrouter' | 'gemini' | 'ollama';
+export type AIProvider = 'lovable' | 'openrouter' | 'gemini' | 'ollama' | 'groq';
 
 export interface FirebaseConfig {
   apiKey: string;
@@ -243,8 +252,10 @@ export interface AppSettings {
   openRouterKeys: OpenRouterKey[];
   geminiKeys: GeminiKey[];
   ollamaKeys: OllamaKey[];
+  groqKeys?: GroqKey[];
   defaultModel: string;
   defaultOllamaModel?: string;
+  defaultGroqModel?: string;
   defaultProvider: AIProvider;
   theme: 'light' | 'dark' | 'system';
   customCss: CustomCss[];

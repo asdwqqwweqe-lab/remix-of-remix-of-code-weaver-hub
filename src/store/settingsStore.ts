@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { OpenRouterKey, GeminiKey, OllamaKey, AppSettings, CustomCss, AIProvider, FirebaseConfig } from '@/types/blog';
+import { OpenRouterKey, GeminiKey, OllamaKey, GroqKey, AppSettings, CustomCss, AIProvider, FirebaseConfig } from '@/types/blog';
 
 const generateId = () => Math.random().toString(36).substr(2, 9);
 
@@ -25,6 +25,15 @@ interface SettingsStore {
   markGeminiKeyFailed: (id: string) => void;
   resetGeminiKeyFailCount: (id: string) => void;
   getActiveGeminiKey: () => GeminiKey | null;
+
+  // Groq actions
+  addGroqKey: (key: string, name: string) => void;
+  removeGroqKey: (id: string) => void;
+  updateGroqKey: (id: string, updates: Partial<GroqKey>) => void;
+  toggleGroqKeyActive: (id: string) => void;
+  markGroqKeyFailed: (id: string) => void;
+  resetGroqKeyFailCount: (id: string) => void;
+  getActiveGroqKey: () => GroqKey | null;
   
   // Ollama actions
   addOllamaKey: (key: string, name: string) => void;
@@ -38,6 +47,7 @@ interface SettingsStore {
   // General settings
   setDefaultModel: (model: string) => void;
   setDefaultOllamaModel: (model: string) => void;
+  setDefaultGroqModel: (model: string) => void;
   setDefaultProvider: (provider: AIProvider) => void;
   setTheme: (theme: 'light' | 'dark' | 'system') => void;
   
@@ -64,8 +74,10 @@ export const useSettingsStore = create<SettingsStore>()(
         openRouterKeys: [],
         geminiKeys: [],
         ollamaKeys: [],
+        groqKeys: [],
         defaultModel: 'gemini-2.5-flash',
         defaultOllamaModel: 'gemini-3-flash-preview:cloud',
+        defaultGroqModel: 'openai/gpt-oss-120b',
         defaultProvider: 'lovable',
         theme: 'system',
         customCss: [],
@@ -164,6 +176,47 @@ export const useSettingsStore = create<SettingsStore>()(
         return settings.geminiKeys.find((k) => k.isActive && k.failCount < 3) || null;
       },
       
+      // Groq actions
+      addGroqKey: (key, name) => set((state) => ({
+        settings: {
+          ...state.settings,
+          groqKeys: [...(state.settings.groqKeys || []), { id: generateId(), key, name, isActive: (state.settings.groqKeys?.length || 0) === 0, failCount: 0 }],
+        },
+      })),
+
+      removeGroqKey: (id) => set((state) => ({
+        settings: { ...state.settings, groqKeys: (state.settings.groqKeys || []).filter((k) => k.id !== id) },
+      })),
+
+      updateGroqKey: (id, updates) => set((state) => ({
+        settings: { ...state.settings, groqKeys: (state.settings.groqKeys || []).map((k) => k.id === id ? { ...k, ...updates } : k) },
+      })),
+
+      toggleGroqKeyActive: (id) => set((state) => ({
+        settings: { ...state.settings, groqKeys: (state.settings.groqKeys || []).map((k) => k.id === id ? { ...k, isActive: !k.isActive } : k) },
+      })),
+
+      markGroqKeyFailed: (id) => set((state) => {
+        const keys = (state.settings.groqKeys || []).map((k) => k.id === id ? { ...k, failCount: k.failCount + 1 } : k);
+        const failedKey = keys.find((k) => k.id === id);
+        if (failedKey && failedKey.failCount >= 3) {
+          const nextKey = keys.find((k) => k.id !== id && k.isActive && k.failCount < 3);
+          if (nextKey) {
+            return { settings: { ...state.settings, groqKeys: keys.map((k) => ({ ...k, isActive: k.id === nextKey.id })) } };
+          }
+        }
+        return { settings: { ...state.settings, groqKeys: keys } };
+      }),
+
+      resetGroqKeyFailCount: (id) => set((state) => ({
+        settings: { ...state.settings, groqKeys: (state.settings.groqKeys || []).map((k) => k.id === id ? { ...k, failCount: 0 } : k) },
+      })),
+
+      getActiveGroqKey: () => {
+        const { settings } = get();
+        return (settings.groqKeys || []).find((k) => k.isActive && k.failCount < 3) || null;
+      },
+
       // Ollama actions
       addOllamaKey: (key, name) => set((state) => ({
         settings: {
@@ -208,6 +261,7 @@ export const useSettingsStore = create<SettingsStore>()(
       // General settings
       setDefaultModel: (model) => set((state) => ({ settings: { ...state.settings, defaultModel: model } })),
       setDefaultOllamaModel: (model) => set((state) => ({ settings: { ...state.settings, defaultOllamaModel: model } })),
+      setDefaultGroqModel: (model) => set((state) => ({ settings: { ...state.settings, defaultGroqModel: model } })),
       setDefaultProvider: (provider) => set((state) => ({ settings: { ...state.settings, defaultProvider: provider } })),
       setTheme: (theme) => set((state) => ({ settings: { ...state.settings, theme } })),
       
