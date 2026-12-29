@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useState, useEffect } from 'react';
 import { Database, Check, AlertCircle, Wifi, WifiOff, RefreshCw, Upload, Download, Loader2, Zap, Bell, BellOff } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -30,6 +31,7 @@ const DEFAULT_FIREBASE_CONFIG: FirebaseConfig = {
 };
 
 export default function FirebaseSettings() {
+  const { t } = useTranslation();
   const { toast } = useToast();
   const { settings, setFirebaseConfig, setFirebaseAutoSync, setSyncNotifications } = useSettingsStore();
   const [config, setConfig] = useState<FirebaseConfig>(
@@ -62,8 +64,8 @@ export default function FirebaseSettings() {
   const handleTestConnection = async () => {
     if (!config.apiKey || !config.projectId || !config.databaseURL) {
       toast({
-        title: 'خطأ',
-        description: 'يرجى إدخال API Key, Project ID, و Database URL',
+        title: t('settings.firebase.k8'),
+        description: t('settings.firebase.k99'),
         variant: 'destructive',
       });
       return;
@@ -80,7 +82,7 @@ export default function FirebaseSettings() {
     setIsTesting(false);
 
     toast({
-      title: result.success ? 'نجاح' : 'فشل',
+      title: result.success ? t('settings.firebase.k81') : t('settings.firebase.k100'),
       description: result.message,
       variant: result.success ? 'default' : 'destructive',
     });
@@ -89,16 +91,16 @@ export default function FirebaseSettings() {
   const handleSave = () => {
     if (!config.apiKey || !config.projectId) {
       toast({
-        title: 'خطأ',
-        description: 'يرجى إدخال API Key و Project ID على الأقل',
+        title: t('settings.firebase.k8'),
+        description: t('settings.firebase.k101'),
         variant: 'destructive',
       });
       return;
     }
     setFirebaseConfig(config);
     toast({
-      title: 'تم الحفظ',
-      description: 'تم حفظ إعدادات Firebase بنجاح',
+      title: t('settings.firebase.k10'),
+      description: t('settings.firebase.k102'),
     });
   };
 
@@ -138,14 +140,14 @@ export default function FirebaseSettings() {
       setJsonInput('');
       setConnectionStatus({ tested: false, connected: false, message: '' });
       toast({
-        title: 'تم الاستيراد',
-        description: 'تم استيراد الإعدادات من JSON',
+        title: t('settings.firebase.k15'),
+        description: t('settings.firebase.k103'),
       });
     } catch (error) {
       console.error('JSON parse error:', error);
       toast({
-        title: 'خطأ في التحليل',
-        description: 'تأكد من صحة تنسيق JSON أو لصق الكود كما هو من Firebase Console',
+        title: t('settings.firebase.k104'),
+        description: t('settings.firebase.k105'),
         variant: 'destructive',
       });
     }
@@ -157,8 +159,8 @@ export default function FirebaseSettings() {
     setConnectionStatus({ tested: false, connected: false, message: '' });
     setLastSync(null);
     toast({
-      title: 'تم الحذف',
-      description: 'تم حذف إعدادات Firebase',
+      title: t('settings.firebase.k4'),
+      description: t('settings.firebase.k106'),
     });
   };
 
@@ -172,7 +174,7 @@ export default function FirebaseSettings() {
     }
     
     toast({
-      title: result.success ? 'نجاح' : 'فشل',
+      title: result.success ? t('settings.firebase.k81') : t('settings.firebase.k100'),
       description: result.message,
       variant: result.success ? 'default' : 'destructive',
     });
@@ -184,7 +186,7 @@ export default function FirebaseSettings() {
     setIsRestoring(false);
     
     toast({
-      title: result.success ? 'نجاح' : 'فشل',
+      title: result.success ? t('settings.firebase.k81') : t('settings.firebase.k100'),
       description: result.message,
       variant: result.success ? 'default' : 'destructive',
     });
@@ -213,17 +215,13 @@ export default function FirebaseSettings() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Database className="h-5 w-5" />
-          إعدادات Firebase Realtime Database
+          {t('settings.firebase.cardTitle')}
           {isConfigured && (
             <Badge variant="default" className="mr-2">
-              <Check className="h-3 w-3 ml-1" />
-              مُفعّل
-            </Badge>
+              <Check className="h-3 w-3 ml-1" />{t('settings.firebase.m23')}</Badge>
           )}
         </CardTitle>
-        <CardDescription>
-          إعدادات Firebase Realtime Database للتخزين والمزامنة السحابية
-        </CardDescription>
+        <CardDescription>{t('settings.firebase.m24')}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Connection Status */}
@@ -250,16 +248,16 @@ export default function FirebaseSettings() {
                   <p className="font-medium">
                     {connectionStatus.tested 
                       ? connectionStatus.connected 
-                        ? 'متصل بـ Firebase' 
-                        : 'غير متصل'
-                      : 'حالة الاتصال غير معروفة'
+                        ? t('settings.firebase.k107') 
+                        : t('settings.firebase.k108')
+                      : t('settings.firebase.k109')
                     }
                   </p>
                   {connectionStatus.message && (
                     <p className="text-sm text-muted-foreground">{connectionStatus.message}</p>
                   )}
                   {connectionStatus.latency && (
-                    <p className="text-xs text-muted-foreground">زمن الاستجابة: {connectionStatus.latency}ms</p>
+                    <p className="text-xs text-muted-foreground">{t('settings.firebase.latency', { ms: connectionStatus.latency })}</p>
                   )}
                 </div>
               </div>
@@ -274,7 +272,7 @@ export default function FirebaseSettings() {
                 ) : (
                   <RefreshCw className="h-4 w-4" />
                 )}
-                <span className="mr-2">اختبار</span>
+                <span className="mr-2">{t('settings.firebase.k110')}</span>
               </Button>
             </div>
 
@@ -286,8 +284,8 @@ export default function FirebaseSettings() {
                   <div className="flex items-center gap-2">
                     <Zap className="h-4 w-4 text-amber-500" />
                     <div>
-                      <p className="font-medium text-sm">المزامنة التلقائية</p>
-                      <p className="text-xs text-muted-foreground">مزامنة البيانات تلقائياً عند كل تغيير</p>
+                      <p className="font-medium text-sm">{t('settings.firebase.k111')}</p>
+                      <p className="text-xs text-muted-foreground">{t('settings.firebase.k112')}</p>
                     </div>
                   </div>
                   <Switch
@@ -305,8 +303,8 @@ export default function FirebaseSettings() {
                       <BellOff className="h-4 w-4 text-muted-foreground" />
                     )}
                     <div>
-                      <p className="font-medium text-sm">إشعارات المزامنة</p>
-                      <p className="text-xs text-muted-foreground">عرض إشعارات صوتية ومرئية عند المزامنة</p>
+                      <p className="font-medium text-sm">{t('settings.firebase.k113')}</p>
+                      <p className="text-xs text-muted-foreground">{t('settings.firebase.k114')}</p>
                     </div>
                   </div>
                   <Switch
@@ -328,7 +326,7 @@ export default function FirebaseSettings() {
                     ) : (
                       <Upload className="h-4 w-4 ml-2" />
                     )}
-                    رفع البيانات إلى Firebase
+                    {t('settings.firebase.push')}
                   </Button>
                   <Button 
                     variant="outline" 
@@ -341,11 +339,11 @@ export default function FirebaseSettings() {
                     ) : (
                       <Download className="h-4 w-4 ml-2" />
                     )}
-                    استعادة من Firebase
+                    {t('settings.firebase.restore')}
                   </Button>
                   {lastSync && (
                     <span className="text-xs text-muted-foreground self-center mr-auto">
-                      آخر مزامنة: {formatLastSync(lastSync)}
+                      {t('settings.firebase.lastSync', { time: formatLastSync(lastSync) })}
                     </span>
                   )}
                 </div>
@@ -356,9 +354,9 @@ export default function FirebaseSettings() {
 
         {/* JSON Paste Section */}
         <div className="space-y-2">
-          <Label>لصق الإعدادات من Firebase Console</Label>
+          <Label>{t('settings.firebase.k115')}</Label>
           <Textarea
-            placeholder={`الصق كائن firebaseConfig هنا...
+            placeholder={`${t('settings.firebase.placeholder')}
 {
   "apiKey": "AIza...",
   "authDomain": "...",
@@ -373,9 +371,7 @@ export default function FirebaseSettings() {
             className="font-mono text-xs h-32"
             dir="ltr"
           />
-          <Button onClick={handleJsonPaste} variant="outline" size="sm" disabled={!jsonInput.trim()}>
-            استيراد من JSON
-          </Button>
+          <Button onClick={handleJsonPaste} variant="outline" size="sm" disabled={!jsonInput.trim()}>{t('settings.firebase.m25')}</Button>
         </div>
 
         <div className="relative">
@@ -383,7 +379,7 @@ export default function FirebaseSettings() {
             <span className="w-full border-t" />
           </div>
           <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-background px-2 text-muted-foreground">أو أدخل البيانات يدوياً</span>
+            <span className="bg-background px-2 text-muted-foreground">{t('settings.firebase.k116')}</span>
           </div>
         </div>
 
@@ -410,7 +406,7 @@ export default function FirebaseSettings() {
             />
           </div>
           <div className="space-y-2 md:col-span-2">
-            <Label htmlFor="databaseURL">Database URL * (مطلوب للاتصال)</Label>
+            <Label htmlFor="databaseURL">{t('settings.firebase.k117')}</Label>
             <Input
               id="databaseURL"
               value={config.databaseURL}
@@ -462,17 +458,15 @@ export default function FirebaseSettings() {
         </div>
 
         <div className="flex gap-2 pt-4">
-          <Button onClick={handleSave}>حفظ الإعدادات</Button>
+          <Button onClick={handleSave}>{t('settings.firebase.k118')}</Button>
           {!connectionStatus.tested && isConfigured && (
             <Button variant="outline" onClick={handleTestConnection} disabled={isTesting}>
               {isTesting && <Loader2 className="h-4 w-4 animate-spin ml-2" />}
-              اختبار الاتصال
+              {t('settings.firebase.testConnection')}
             </Button>
           )}
           {isConfigured && (
-            <Button variant="destructive" onClick={handleRemove}>
-              حذف الإعدادات
-            </Button>
+            <Button variant="destructive" onClick={handleRemove}>{t('settings.firebase.m26')}</Button>
           )}
         </div>
 

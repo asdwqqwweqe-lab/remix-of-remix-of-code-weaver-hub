@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useSettingsStore } from '@/store/settingsStore';
@@ -21,6 +22,7 @@ import {
 import { toast } from 'sonner';
 
 const CustomCssManager = () => {
+  const { t } = useTranslation();
   const { language } = useLanguage();
   const { settings, addCustomCss, removeCustomCss, toggleCustomCss, updateCustomCss } = useSettingsStore();
   
@@ -35,14 +37,14 @@ const CustomCssManager = () => {
 
   const handleAdd = () => {
     if (!newCss.name.trim() || !newCss.code.trim()) {
-      toast.error(language === 'ar' ? 'يرجى إدخال الاسم والكود' : 'Please enter name and code');
+      toast.error(language === 'ar' ? t('settings.css.k51') : 'Please enter name and code');
       return;
     }
 
     addCustomCss(newCss.name.trim(), newCss.code.trim(), newCss.description.trim());
     setNewCss({ name: '', code: '', description: '' });
     setIsAddDialogOpen(false);
-    toast.success(language === 'ar' ? 'تم إضافة الستايل' : 'Style added');
+    toast.success(language === 'ar' ? t('settings.css.k52') : 'Style added');
   };
 
   const handleUpdate = () => {
@@ -55,7 +57,7 @@ const CustomCssManager = () => {
     });
     setNewCss({ name: '', code: '', description: '' });
     setEditingId(null);
-    toast.success(language === 'ar' ? 'تم تحديث الستايل' : 'Style updated');
+    toast.success(language === 'ar' ? t('settings.css.k53') : 'Style updated');
   };
 
   const handleEdit = (css: typeof settings.customCss[0]) => {
@@ -71,17 +73,17 @@ const CustomCssManager = () => {
     await navigator.clipboard.writeText(code);
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 2000);
-    toast.success(language === 'ar' ? 'تم نسخ الكود' : 'Code copied');
+    toast.success(language === 'ar' ? t('settings.css.k54') : 'Code copied');
   };
 
   const handleDelete = (id: string, name: string) => {
     removeCustomCss(id);
-    toast.success(language === 'ar' ? `تم حذف "${name}"` : `Deleted "${name}"`);
+    toast.success(t('settings.css.deleted', { name }));
   };
 
   const presetStyles = [
     {
-      name: language === 'ar' ? 'زوايا مستديرة ناعمة' : 'Soft Rounded Corners',
+      name: language === 'ar' ? t('settings.css.k55') : 'Soft Rounded Corners',
       code: `/* Soft Rounded Corners */
 * {
   border-radius: 12px !important;
@@ -89,10 +91,10 @@ const CustomCssManager = () => {
 button, .btn {
   border-radius: 20px !important;
 }`,
-      description: language === 'ar' ? 'تطبيق زوايا مستديرة على جميع العناصر' : 'Apply rounded corners to all elements'
+      description: language === 'ar' ? t('settings.css.k56') : 'Apply rounded corners to all elements'
     },
     {
-      name: language === 'ar' ? 'ظلال محسنة' : 'Enhanced Shadows',
+      name: language === 'ar' ? t('settings.css.k57') : 'Enhanced Shadows',
       code: `/* Enhanced Shadows */
 .card, [class*="Card"] {
   box-shadow: 0 10px 40px -10px rgba(0,0,0,0.15) !important;
@@ -100,10 +102,10 @@ button, .btn {
 button:hover, .btn:hover {
   box-shadow: 0 5px 20px -5px rgba(0,0,0,0.2) !important;
 }`,
-      description: language === 'ar' ? 'إضافة ظلال أكثر وضوحاً' : 'Add more prominent shadows'
+      description: language === 'ar' ? t('settings.css.k58') : 'Add more prominent shadows'
     },
     {
-      name: language === 'ar' ? 'تأثيرات انتقالية' : 'Smooth Transitions',
+      name: language === 'ar' ? t('settings.css.k59') : 'Smooth Transitions',
       code: `/* Smooth Transitions */
 * {
   transition: all 0.3s ease !important;
@@ -111,7 +113,7 @@ button:hover, .btn:hover {
 a:hover, button:hover {
   transform: translateY(-2px);
 }`,
-      description: language === 'ar' ? 'تأثيرات انتقالية سلسة' : 'Smooth transition effects'
+      description: language === 'ar' ? t('settings.css.k60') : 'Smooth transition effects'
     }
   ];
 
@@ -122,11 +124,11 @@ a:hover, button:hover {
           <div>
             <CardTitle className="flex items-center gap-2">
               <Palette className="h-5 w-5" />
-              {language === 'ar' ? 'أكواد CSS مخصصة' : 'Custom CSS Styles'}
+              {language === 'ar' ? t('settings.css.k61') : 'Custom CSS Styles'}
             </CardTitle>
             <CardDescription>
               {language === 'ar' 
-                ? 'إضافة أكواد CSS مخصصة لتنسيق التطبيق بالكامل' 
+                ? t('settings.css.k62') 
                 : 'Add custom CSS to style the entire application'}
             </CardDescription>
           </div>
@@ -134,34 +136,34 @@ a:hover, button:hover {
             <DialogTrigger asChild>
               <Button>
                 <Plus className="h-4 w-4 me-2" />
-                {language === 'ar' ? 'إضافة ستايل' : 'Add Style'}
+                {language === 'ar' ? t('settings.css.k63') : 'Add Style'}
               </Button>
             </DialogTrigger>
             <DialogContent className="max-w-2xl">
               <DialogHeader>
                 <DialogTitle>
-                  {language === 'ar' ? 'إضافة كود CSS جديد' : 'Add New CSS Code'}
+                  {language === 'ar' ? t('settings.css.k64') : 'Add New CSS Code'}
                 </DialogTitle>
               </DialogHeader>
               <div className="space-y-4 py-4">
                 <div className="space-y-2">
-                  <Label>{language === 'ar' ? 'اسم الستايل' : 'Style Name'}</Label>
+                  <Label>{language === 'ar' ? t('settings.css.k65') : 'Style Name'}</Label>
                   <Input
                     value={newCss.name}
                     onChange={(e) => setNewCss({ ...newCss, name: e.target.value })}
-                    placeholder={language === 'ar' ? 'مثال: تنسيق الأزرار' : 'E.g., Button Styling'}
+                    placeholder={language === 'ar' ? t('settings.css.k66') : 'E.g., Button Styling'}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>{language === 'ar' ? 'الوصف (اختياري)' : 'Description (optional)'}</Label>
+                  <Label>{language === 'ar' ? t('settings.css.k48') : 'Description (optional)'}</Label>
                   <Input
                     value={newCss.description}
                     onChange={(e) => setNewCss({ ...newCss, description: e.target.value })}
-                    placeholder={language === 'ar' ? 'وصف قصير للستايل' : 'Short description'}
+                    placeholder={language === 'ar' ? t('settings.css.k67') : 'Short description'}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>{language === 'ar' ? 'كود CSS' : 'CSS Code'}</Label>
+                  <Label>{language === 'ar' ? t('settings.css.k68') : 'CSS Code'}</Label>
                   <Textarea
                     value={newCss.code}
                     onChange={(e) => setNewCss({ ...newCss, code: e.target.value })}
@@ -177,7 +179,7 @@ a:hover, button:hover {
                 {/* Preset Styles */}
                 <div className="space-y-2">
                   <Label className="text-muted-foreground">
-                    {language === 'ar' ? 'قوالب جاهزة' : 'Preset Templates'}
+                    {language === 'ar' ? t('settings.css.k69') : 'Preset Templates'}
                   </Label>
                   <div className="grid grid-cols-1 gap-2">
                     {presetStyles.map((preset, index) => (
@@ -201,10 +203,10 @@ a:hover, button:hover {
               </div>
               <DialogFooter>
                 <Button variant="outline" onClick={() => setIsAddDialogOpen(false)}>
-                  {language === 'ar' ? 'إلغاء' : 'Cancel'}
+                  {language === 'ar' ? t('settings.css.k70') : 'Cancel'}
                 </Button>
                 <Button onClick={handleAdd}>
-                  {language === 'ar' ? 'إضافة' : 'Add'}
+                  {language === 'ar' ? t('settings.css.k71') : 'Add'}
                 </Button>
               </DialogFooter>
             </DialogContent>
@@ -215,10 +217,10 @@ a:hover, button:hover {
         {settings.customCss.length === 0 ? (
           <div className="text-center py-8 text-muted-foreground border-2 border-dashed rounded-lg">
             <Palette className="h-12 w-12 mx-auto mb-3 opacity-50" />
-            <p>{language === 'ar' ? 'لم يتم إضافة أي أكواد CSS بعد' : 'No custom CSS added yet'}</p>
+            <p>{language === 'ar' ? t('settings.css.k72') : 'No custom CSS added yet'}</p>
             <p className="text-sm mt-1">
               {language === 'ar' 
-                ? 'أضف كود CSS لتخصيص مظهر التطبيق' 
+                ? t('settings.css.k73') 
                 : 'Add CSS code to customize the app appearance'}
             </p>
           </div>
@@ -234,21 +236,21 @@ a:hover, button:hover {
                 {editingId === css.id ? (
                   <div className="p-4 space-y-4">
                     <div className="space-y-2">
-                      <Label>{language === 'ar' ? 'اسم الستايل' : 'Style Name'}</Label>
+                      <Label>{language === 'ar' ? t('settings.css.k65') : 'Style Name'}</Label>
                       <Input
                         value={newCss.name}
                         onChange={(e) => setNewCss({ ...newCss, name: e.target.value })}
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>{language === 'ar' ? 'الوصف' : 'Description'}</Label>
+                      <Label>{language === 'ar' ? t('settings.css.k74') : 'Description'}</Label>
                       <Input
                         value={newCss.description}
                         onChange={(e) => setNewCss({ ...newCss, description: e.target.value })}
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>{language === 'ar' ? 'كود CSS' : 'CSS Code'}</Label>
+                      <Label>{language === 'ar' ? t('settings.css.k68') : 'CSS Code'}</Label>
                       <Textarea
                         value={newCss.code}
                         onChange={(e) => setNewCss({ ...newCss, code: e.target.value })}
@@ -265,10 +267,10 @@ a:hover, button:hover {
                           setNewCss({ name: '', code: '', description: '' });
                         }}
                       >
-                        {language === 'ar' ? 'إلغاء' : 'Cancel'}
+                        {language === 'ar' ? t('settings.css.k70') : 'Cancel'}
                       </Button>
                       <Button size="sm" onClick={handleUpdate}>
-                        {language === 'ar' ? 'حفظ' : 'Save'}
+                        {language === 'ar' ? t('settings.css.k75') : 'Save'}
                       </Button>
                     </div>
                   </div>
@@ -285,7 +287,7 @@ a:hover, button:hover {
                             <span className="font-medium truncate">{css.name}</span>
                             {css.isActive && (
                               <Badge variant="default" className="text-xs shrink-0">
-                                {language === 'ar' ? 'مفعّل' : 'Active'}
+                                {language === 'ar' ? t('settings.css.k76') : 'Active'}
                               </Badge>
                             )}
                           </div>

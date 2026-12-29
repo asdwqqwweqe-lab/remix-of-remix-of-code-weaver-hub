@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -22,6 +23,7 @@ function formatSize(bytes: number) {
 }
 
 export default function BackupManager() {
+  const { t } = useTranslation();
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -43,35 +45,35 @@ export default function BackupManager() {
     setLoading(true);
     try {
       await createBackup('Manual Backup', false);
-      toast.success('تم إنشاء النسخة الاحتياطية');
+      toast.success(t('settings.backup.k0'));
       await refresh();
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : 'فشل الإنشاء');
+      toast.error(e instanceof Error ? e.message : t('settings.backup.k1'));
     } finally {
       setLoading(false);
     }
   };
 
   const handleRestore = async (row: Row) => {
-    if (!confirm(`استعادة "${row.label}"؟ سيتم استبدال البيانات الحالية.`)) return;
+    if (!confirm(t('settings.backup.confirmRestore', { label: row.label }))) return;
     setBusyId(row.id);
     try {
       await restoreBackup(row.id);
-      toast.success('تمت الاستعادة — سيتم تحديث الصفحة');
+      toast.success(t('settings.backup.k2'));
       setTimeout(() => window.location.reload(), 800);
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : 'فشلت الاستعادة');
+      toast.error(e instanceof Error ? e.message : t('settings.backup.k3'));
     } finally {
       setBusyId(null);
     }
   };
 
   const handleDelete = async (row: Row) => {
-    if (!confirm(`حذف "${row.label}"؟`)) return;
+    if (!confirm(t('settings.backup.confirmDelete', { label: row.label }))) return;
     setBusyId(row.id);
     try {
       await deleteBackup(row.id);
-      toast.success('تم الحذف');
+      toast.success(t('settings.backup.k4'));
       await refresh();
     } finally {
       setBusyId(null);
@@ -82,22 +84,16 @@ export default function BackupManager() {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between gap-2">
         <CardTitle className="flex items-center gap-2">
-          <Cloud className="h-5 w-5 text-primary" />
-          النسخ الاحتياطية بإصدارات
-        </CardTitle>
+          <Cloud className="h-5 w-5 text-primary" />{t('settings.backup.m0')}</CardTitle>
         <Button size="sm" onClick={handleCreate} disabled={loading}>
           {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4 me-1" />}
-          نسخة يدوية
+          {t('settings.backup.manualBackup')}
         </Button>
       </CardHeader>
       <CardContent className="space-y-2">
-        <p className="text-xs text-muted-foreground">
-          يُنشأ backup تلقائي أسبوعياً. نحتفظ بآخر 10 نسخ فقط.
-        </p>
+        <p className="text-xs text-muted-foreground">{t('settings.backup.m1')}</p>
         {rows.length === 0 && !loading && (
-          <div className="text-center text-sm text-muted-foreground py-6">
-            لا توجد نسخ احتياطية بعد
-          </div>
+          <div className="text-center text-sm text-muted-foreground py-6">{t('settings.backup.m2')}</div>
         )}
         <div className="space-y-2">
           {rows.map((row) => (
@@ -108,7 +104,7 @@ export default function BackupManager() {
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-medium truncate">{row.label}</span>
-                  {row.is_auto && <Badge variant="secondary" className="text-[10px]">تلقائي</Badge>}
+                  {row.is_auto && <Badge variant="secondary" className="text-[10px]">{t('settings.backup.k5')}</Badge>}
                 </div>
                 <div className="text-xs text-muted-foreground">
                   {format(new Date(row.created_at), 'yyyy-MM-dd HH:mm')} · {formatSize(row.size_bytes)}

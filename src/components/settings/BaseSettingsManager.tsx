@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useState, useEffect } from 'react';
 import { Settings, RotateCcw, Save, Copy, Check, Upload, Download } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -60,6 +61,7 @@ interface SettingsPreset {
 }
 
 export default function BaseSettingsManager() {
+  const { t } = useTranslation();
   const { toast } = useToast();
   const [settings, setSettings] = useState<BaseSettings>(DEFAULT_SETTINGS);
   const [presets, setPresets] = useState<SettingsPreset[]>([]);
@@ -107,16 +109,16 @@ export default function BaseSettingsManager() {
   const resetToDefaults = () => {
     setSettings(DEFAULT_SETTINGS);
     toast({
-      title: 'تم الاستعادة',
-      description: 'تم استعادة الإعدادات الافتراضية',
+      title: t('settings.base.k6'),
+      description: t('settings.base.k7'),
     });
   };
 
   const saveAsPreset = () => {
     if (!newPresetName.trim()) {
       toast({
-        title: 'خطأ',
-        description: 'يرجى إدخال اسم للإعداد المسبق',
+        title: t('settings.base.k8'),
+        description: t('settings.base.k9'),
         variant: 'destructive',
       });
       return;
@@ -136,24 +138,24 @@ export default function BaseSettingsManager() {
     setIsPresetDialogOpen(false);
     
     toast({
-      title: 'تم الحفظ',
-      description: `تم حفظ الإعداد المسبق "${newPreset.name}"`,
+      title: t('settings.base.k10'),
+      description: t('settings.base.presetSaved', { name: newPreset.name }),
     });
   };
 
   const loadPreset = (preset: SettingsPreset) => {
     setSettings({ ...DEFAULT_SETTINGS, ...preset.settings });
     toast({
-      title: 'تم التحميل',
-      description: `تم تحميل الإعداد المسبق "${preset.name}"`,
+      title: t('settings.base.k11'),
+      description: t('settings.base.presetLoaded', { name: preset.name }),
     });
   };
 
   const deletePreset = (presetId: string) => {
     setPresets(prev => prev.filter(p => p.id !== presetId));
     toast({
-      title: 'تم الحذف',
-      description: 'تم حذف الإعداد المسبق',
+      title: t('settings.base.k4'),
+      description: t('settings.base.k12'),
     });
   };
 
@@ -172,8 +174,8 @@ export default function BaseSettingsManager() {
     URL.revokeObjectURL(url);
     
     toast({
-      title: 'تم التصدير',
-      description: 'تم تصدير الإعدادات بنجاح',
+      title: t('settings.base.k13'),
+      description: t('settings.base.k14'),
     });
   };
 
@@ -192,13 +194,13 @@ export default function BaseSettingsManager() {
           setPresets(prev => [...prev, ...data.presets]);
         }
         toast({
-          title: 'تم الاستيراد',
-          description: 'تم استيراد الإعدادات بنجاح',
+          title: t('settings.base.k15'),
+          description: t('settings.base.k16'),
         });
       } catch (e) {
         toast({
-          title: 'خطأ',
-          description: 'فشل في قراءة ملف الإعدادات',
+          title: t('settings.base.k8'),
+          description: t('settings.base.k17'),
           variant: 'destructive',
         });
       }
@@ -212,8 +214,8 @@ export default function BaseSettingsManager() {
     setCopiedField('all');
     setTimeout(() => setCopiedField(null), 2000);
     toast({
-      title: 'تم النسخ',
-      description: 'تم نسخ الإعدادات كـ JSON',
+      title: t('settings.base.k18'),
+      description: t('settings.base.k19'),
     });
   };
 
@@ -223,29 +225,23 @@ export default function BaseSettingsManager() {
         <div className="flex items-center justify-between">
           <div>
             <CardTitle className="flex items-center gap-2">
-              <Settings className="h-5 w-5" />
-              إعدادات التطبيق الأساسية
-            </CardTitle>
-            <CardDescription>
-              تخصيص إعدادات العرض والمحرر والذكاء الاصطناعي مع الحفاظ على الإعدادات الافتراضية
-            </CardDescription>
+              <Settings className="h-5 w-5" />{t('settings.base.m3')}</CardTitle>
+            <CardDescription>{t('settings.base.m4')}</CardDescription>
           </div>
           <div className="flex gap-2">
             <Button variant="outline" size="sm" onClick={resetToDefaults}>
-              <RotateCcw className="h-4 w-4 ml-2" />
-              استعادة الافتراضي
-            </Button>
+              <RotateCcw className="h-4 w-4 ml-2" />{t('settings.base.m5')}</Button>
           </div>
         </div>
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="display" className="w-full">
           <TabsList className="grid w-full grid-cols-5 mb-4">
-            <TabsTrigger value="display">العرض</TabsTrigger>
-            <TabsTrigger value="editor">المحرر</TabsTrigger>
-            <TabsTrigger value="ui">الواجهة</TabsTrigger>
-            <TabsTrigger value="ai">الذكاء الاصطناعي</TabsTrigger>
-            <TabsTrigger value="presets">الإعدادات المحفوظة</TabsTrigger>
+            <TabsTrigger value="display">{t('settings.base.k22')}</TabsTrigger>
+            <TabsTrigger value="editor">{t('settings.base.k23')}</TabsTrigger>
+            <TabsTrigger value="ui">{t('settings.base.k24')}</TabsTrigger>
+            <TabsTrigger value="ai">{t('settings.base.k25')}</TabsTrigger>
+            <TabsTrigger value="presets">{t('settings.base.k26')}</TabsTrigger>
           </TabsList>
 
           {/* Display Settings */}
@@ -254,7 +250,7 @@ export default function BaseSettingsManager() {
               <div className="space-y-4">
                 <div className="space-y-2">
                   <div className="flex justify-between">
-                    <Label>حجم الخط</Label>
+                    <Label>{t('settings.base.k27')}</Label>
                     <span className="text-sm text-muted-foreground">{settings.fontSize}px</span>
                   </div>
                   <Slider
@@ -268,7 +264,7 @@ export default function BaseSettingsManager() {
 
                 <div className="space-y-2">
                   <div className="flex justify-between">
-                    <Label>ارتفاع السطر</Label>
+                    <Label>{t('settings.base.k28')}</Label>
                     <span className="text-sm text-muted-foreground">{settings.lineHeight}</span>
                   </div>
                   <Slider
@@ -282,7 +278,7 @@ export default function BaseSettingsManager() {
 
                 <div className="space-y-2">
                   <div className="flex justify-between">
-                    <Label>المسافة بين الفقرات</Label>
+                    <Label>{t('settings.base.k29')}</Label>
                     <span className="text-sm text-muted-foreground">{settings.paragraphSpacing}rem</span>
                   </div>
                   <Slider
@@ -298,7 +294,7 @@ export default function BaseSettingsManager() {
               <div className="space-y-4">
                 <div className="space-y-2">
                   <div className="flex justify-between">
-                    <Label>حجم خط الكود</Label>
+                    <Label>{t('settings.base.k30')}</Label>
                     <span className="text-sm text-muted-foreground">{settings.codeFontSize}px</span>
                   </div>
                   <Slider
@@ -312,7 +308,7 @@ export default function BaseSettingsManager() {
 
                 <div className="space-y-2">
                   <div className="flex justify-between">
-                    <Label>ارتفاع سطر الكود</Label>
+                    <Label>{t('settings.base.k31')}</Label>
                     <span className="text-sm text-muted-foreground">{settings.codeLineHeight}</span>
                   </div>
                   <Slider
@@ -332,7 +328,7 @@ export default function BaseSettingsManager() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <Label>الحفظ التلقائي</Label>
+                  <Label>{t('settings.base.k32')}</Label>
                   <Switch
                     checked={settings.autoSave}
                     onCheckedChange={(v) => updateSetting('autoSave', v)}
@@ -342,8 +338,8 @@ export default function BaseSettingsManager() {
                 {settings.autoSave && (
                   <div className="space-y-2">
                     <div className="flex justify-between">
-                      <Label>فترة الحفظ التلقائي</Label>
-                      <span className="text-sm text-muted-foreground">{settings.autoSaveInterval} ثانية</span>
+                      <Label>{t('settings.base.k33')}</Label>
+                      <span className="text-sm text-muted-foreground">{t('settings.base.seconds', { count: settings.autoSaveInterval })}</span>
                     </div>
                     <Slider
                       value={[settings.autoSaveInterval]}
@@ -356,7 +352,7 @@ export default function BaseSettingsManager() {
                 )}
 
                 <div className="flex items-center justify-between">
-                  <Label>عرض عدد الكلمات</Label>
+                  <Label>{t('settings.base.k34')}</Label>
                   <Switch
                     checked={settings.showWordCount}
                     onCheckedChange={(v) => updateSetting('showWordCount', v)}
@@ -366,7 +362,7 @@ export default function BaseSettingsManager() {
 
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <Label>عرض وقت القراءة</Label>
+                  <Label>{t('settings.base.k35')}</Label>
                   <Switch
                     checked={settings.showReadingTime}
                     onCheckedChange={(v) => updateSetting('showReadingTime', v)}
@@ -374,7 +370,7 @@ export default function BaseSettingsManager() {
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <Label>التدقيق الإملائي</Label>
+                  <Label>{t('settings.base.k36')}</Label>
                   <Switch
                     checked={settings.spellCheck}
                     onCheckedChange={(v) => updateSetting('spellCheck', v)}
@@ -389,7 +385,7 @@ export default function BaseSettingsManager() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <Label>الوضع المضغوط</Label>
+                  <Label>{t('settings.base.k37')}</Label>
                   <Switch
                     checked={settings.compactMode}
                     onCheckedChange={(v) => updateSetting('compactMode', v)}
@@ -397,7 +393,7 @@ export default function BaseSettingsManager() {
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <Label>إظهار الشريط الجانبي</Label>
+                  <Label>{t('settings.base.k38')}</Label>
                   <Switch
                     checked={settings.showSidebar}
                     onCheckedChange={(v) => updateSetting('showSidebar', v)}
@@ -408,7 +404,7 @@ export default function BaseSettingsManager() {
               <div className="space-y-4">
                 <div className="space-y-2">
                   <div className="flex justify-between">
-                    <Label>عرض الشريط الجانبي</Label>
+                    <Label>{t('settings.base.k39')}</Label>
                     <span className="text-sm text-muted-foreground">{settings.sidebarWidth}px</span>
                   </div>
                   <Slider
@@ -421,7 +417,7 @@ export default function BaseSettingsManager() {
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <Label>تفعيل الرسوم المتحركة</Label>
+                  <Label>{t('settings.base.k40')}</Label>
                   <Switch
                     checked={settings.animationsEnabled}
                     onCheckedChange={(v) => updateSetting('animationsEnabled', v)}
@@ -437,7 +433,7 @@ export default function BaseSettingsManager() {
               <div className="space-y-4">
                 <div className="space-y-2">
                   <div className="flex justify-between">
-                    <Label>الحد الأقصى للتوكنات</Label>
+                    <Label>{t('settings.base.k41')}</Label>
                     <span className="text-sm text-muted-foreground">{settings.aiMaxTokens}</span>
                   </div>
                   <Slider
@@ -451,7 +447,7 @@ export default function BaseSettingsManager() {
 
                 <div className="space-y-2">
                   <div className="flex justify-between">
-                    <Label>درجة الحرارة (الإبداعية)</Label>
+                    <Label>{t('settings.base.k42')}</Label>
                     <span className="text-sm text-muted-foreground">{settings.aiTemperature}</span>
                   </div>
                   <Slider
@@ -466,7 +462,7 @@ export default function BaseSettingsManager() {
 
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <Label>تفعيل البث المباشر للردود</Label>
+                  <Label>{t('settings.base.k43')}</Label>
                   <Switch
                     checked={settings.aiStreamingEnabled}
                     onCheckedChange={(v) => updateSetting('aiStreamingEnabled', v)}
@@ -474,7 +470,7 @@ export default function BaseSettingsManager() {
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <Label>إشعارات النجاح</Label>
+                  <Label>{t('settings.base.k44')}</Label>
                   <Switch
                     checked={settings.showSuccessNotifications}
                     onCheckedChange={(v) => updateSetting('showSuccessNotifications', v)}
@@ -482,7 +478,7 @@ export default function BaseSettingsManager() {
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <Label>إشعارات الأخطاء</Label>
+                  <Label>{t('settings.base.k45')}</Label>
                   <Switch
                     checked={settings.showErrorNotifications}
                     onCheckedChange={(v) => updateSetting('showErrorNotifications', v)}
@@ -498,55 +494,45 @@ export default function BaseSettingsManager() {
               <Dialog open={isPresetDialogOpen} onOpenChange={setIsPresetDialogOpen}>
                 <DialogTrigger asChild>
                   <Button>
-                    <Save className="h-4 w-4 ml-2" />
-                    حفظ الإعدادات الحالية
-                  </Button>
+                    <Save className="h-4 w-4 ml-2" />{t('settings.base.m6')}</Button>
                 </DialogTrigger>
                 <DialogContent>
                   <DialogHeader>
-                    <DialogTitle>حفظ إعداد مسبق جديد</DialogTitle>
+                    <DialogTitle>{t('settings.base.k46')}</DialogTitle>
                   </DialogHeader>
                   <div className="space-y-4 py-4">
                     <div className="space-y-2">
-                      <Label>اسم الإعداد</Label>
+                      <Label>{t('settings.base.k47')}</Label>
                       <Input
                         value={newPresetName}
                         onChange={(e) => setNewPresetName(e.target.value)}
-                        placeholder="مثال: إعدادات القراءة"
+                        placeholder={t('settings.base.k20')}
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>الوصف (اختياري)</Label>
+                      <Label>{t('settings.base.k48')}</Label>
                       <Textarea
                         value={newPresetDescription}
                         onChange={(e) => setNewPresetDescription(e.target.value)}
-                        placeholder="وصف موجز للإعدادات..."
+                        placeholder={t('settings.base.k21')}
                         rows={2}
                       />
                     </div>
                   </div>
                   <DialogFooter>
-                    <Button variant="outline" onClick={() => setIsPresetDialogOpen(false)}>
-                      إلغاء
-                    </Button>
-                    <Button onClick={saveAsPreset}>
-                      حفظ
-                    </Button>
+                    <Button variant="outline" onClick={() => setIsPresetDialogOpen(false)}>{t('settings.base.m7')}</Button>
+                    <Button onClick={saveAsPreset}>{t('settings.base.m8')}</Button>
                   </DialogFooter>
                 </DialogContent>
               </Dialog>
 
               <Button variant="outline" onClick={exportSettings}>
-                <Download className="h-4 w-4 ml-2" />
-                تصدير الإعدادات
-              </Button>
+                <Download className="h-4 w-4 ml-2" />{t('settings.base.m9')}</Button>
 
               <label>
                 <Button variant="outline" asChild>
                   <span>
-                    <Upload className="h-4 w-4 ml-2" />
-                    استيراد الإعدادات
-                  </span>
+                    <Upload className="h-4 w-4 ml-2" />{t('settings.base.m10')}</span>
                 </Button>
                 <input
                   type="file"
@@ -562,15 +548,15 @@ export default function BaseSettingsManager() {
                 ) : (
                   <Copy className="h-4 w-4 ml-2" />
                 )}
-                نسخ كـ JSON
+                {t('settings.base.copyJson')}
               </Button>
             </div>
 
             {presets.length === 0 ? (
               <div className="text-center py-8 text-muted-foreground border rounded-lg bg-muted/20">
                 <Settings className="h-12 w-12 mx-auto mb-2 opacity-50" />
-                <p>لا توجد إعدادات محفوظة بعد</p>
-                <p className="text-sm">احفظ إعداداتك الحالية للوصول إليها لاحقاً</p>
+                <p>{t('settings.base.k49')}</p>
+                <p className="text-sm">{t('settings.base.k50')}</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -594,17 +580,13 @@ export default function BaseSettingsManager() {
                           size="sm"
                           variant="ghost"
                           onClick={() => loadPreset(preset)}
-                        >
-                          تحميل
-                        </Button>
+                        >{t('settings.base.m11')}</Button>
                         <Button
                           size="sm"
                           variant="ghost"
                           className="text-destructive hover:text-destructive"
                           onClick={() => deletePreset(preset.id)}
-                        >
-                          حذف
-                        </Button>
+                        >{t('settings.base.m12')}</Button>
                       </div>
                     </div>
                   </div>

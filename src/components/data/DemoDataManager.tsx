@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useBlogStore } from '@/store/blogStore';
@@ -20,6 +21,7 @@ import { Database, Trash2, RefreshCw, Loader2, CheckCircle } from 'lucide-react'
 import { toast } from 'sonner';
 
 const DemoDataManager = () => {
+  const { t } = useTranslation();
   const { language } = useLanguage();
   const [isLoading, setIsLoading] = useState(false);
   
@@ -33,7 +35,7 @@ const DemoDataManager = () => {
   const demoCategories = [
     { nameAr: 'البرمجة العامة', nameEn: 'General Programming', slug: 'general-programming', description: 'مواضيع عامة في البرمجة' },
     { nameAr: 'أمن المعلومات', nameEn: 'Security', slug: 'security', description: 'حماية وأمان التطبيقات' },
-    { nameAr: 'الذكاء الاصطناعي', nameEn: 'Artificial Intelligence', slug: 'ai', description: 'تعلم الآلة والذكاء الاصطناعي' },
+    { nameAr: t('settings.demo.k25'), nameEn: 'Artificial Intelligence', slug: 'ai', description: 'تعلم الآلة والذكاء الاصطناعي' },
     { nameAr: 'تطوير الويب', nameEn: 'Web Development', slug: 'web-dev', description: 'تطوير مواقع وتطبيقات الويب' },
     { nameAr: 'قواعد البيانات', nameEn: 'Databases', slug: 'databases', description: 'إدارة وتصميم قواعد البيانات' },
     { nameAr: 'DevOps', nameEn: 'DevOps', slug: 'devops', description: 'أدوات وممارسات DevOps' },
@@ -692,9 +694,9 @@ curl -H "Authorization: Bearer YOUR_TOKEN" \\
         });
       });
       
-      toast.success(language === 'ar' ? 'تم تحميل البيانات الوهمية بنجاح!' : 'Demo data loaded successfully!');
+      toast.success(language === 'ar' ? t('settings.demo.k157') : 'Demo data loaded successfully!');
     } catch (error) {
-      toast.error(language === 'ar' ? 'حدث خطأ أثناء تحميل البيانات' : 'Error loading data');
+      toast.error(language === 'ar' ? t('settings.demo.k158') : 'Error loading data');
     }
     
     setIsLoading(false);
@@ -719,18 +721,18 @@ curl -H "Authorization: Bearer YOUR_TOKEN" \\
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Database className="w-5 h-5" />
-          {language === 'ar' ? 'إدارة البيانات' : 'Data Management'}
+          {language === 'ar' ? t('settings.demo.k159') : 'Data Management'}
         </CardTitle>
         <CardDescription>
           {language === 'ar' 
-            ? 'تحميل بيانات وهمية للاختبار أو حذف جميع البيانات' 
+            ? t('settings.demo.k160') 
             : 'Load demo data for testing or clear all data'}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
           <span className="text-sm text-muted-foreground">
-            {language === 'ar' ? 'إجمالي العناصر الحالية:' : 'Total current items:'}
+            {language === 'ar' ? t('settings.demo.k161') : 'Total current items:'}
           </span>
           <span className="font-semibold">{totalItems}</span>
         </div>
@@ -746,33 +748,33 @@ curl -H "Authorization: Bearer YOUR_TOKEN" \\
             ) : (
               <RefreshCw className="w-4 h-4" />
             )}
-            {language === 'ar' ? 'تحميل بيانات وهمية' : 'Load Demo Data'}
+            {language === 'ar' ? t('settings.demo.k162') : 'Load Demo Data'}
           </Button>
 
           <AlertDialog>
             <AlertDialogTrigger asChild>
               <Button variant="destructive" className="gap-2">
                 <Trash2 className="w-4 h-4" />
-                {language === 'ar' ? 'حذف جميع البيانات' : 'Clear All Data'}
+                {language === 'ar' ? t('settings.demo.k163') : 'Clear All Data'}
               </Button>
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
                 <AlertDialogTitle>
-                  {language === 'ar' ? 'هل أنت متأكد؟' : 'Are you sure?'}
+                  {language === 'ar' ? t('settings.demo.k164') : 'Are you sure?'}
                 </AlertDialogTitle>
                 <AlertDialogDescription>
                   {language === 'ar' 
-                    ? 'سيتم حذف جميع البيانات نهائياً ولا يمكن استرجاعها.'
+                    ? t('settings.demo.k165')
                     : 'This will permanently delete all data and cannot be undone.'}
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>
-                  {language === 'ar' ? 'إلغاء' : 'Cancel'}
+                  {language === 'ar' ? t('settings.demo.k70') : 'Cancel'}
                 </AlertDialogCancel>
                 <AlertDialogAction onClick={handleClearAllData}>
-                  {language === 'ar' ? 'حذف الكل' : 'Delete All'}
+                  {language === 'ar' ? t('settings.demo.k166') : 'Delete All'}
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
@@ -781,7 +783,7 @@ curl -H "Authorization: Bearer YOUR_TOKEN" \\
 
         <div className="text-xs text-muted-foreground">
           {language === 'ar' 
-            ? '* البيانات الوهمية تشمل: مقالات، تقارير، وسوم، تصنيفات، ومجموعات'
+            ? t('settings.demo.k167')
             : '* Demo data includes: posts, reports, tags, categories, and collections'}
         </div>
       </CardContent>

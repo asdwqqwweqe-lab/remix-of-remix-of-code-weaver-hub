@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useState, useRef } from 'react';
 import { Download, Upload, FileJson, Loader2, Check, Plus, Replace, FileText, Database, Tag, FolderOpen, BookOpen, Map, Code, Languages } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -65,6 +66,7 @@ function parseFileForPreview(jsonString: string): FilePreview | null {
 }
 
 export default function DataBackupManager() {
+  const { t } = useTranslation();
   const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isImporting, setIsImporting] = useState(false);
@@ -79,13 +81,13 @@ export default function DataBackupManager() {
     try {
       downloadDataAsFile();
       toast({
-        title: 'تم التصدير',
-        description: 'تم تحميل ملف النسخة الاحتياطية',
+        title: t('settings.dataBackup.k13'),
+        description: t('settings.dataBackup.k77'),
       });
     } catch (error) {
       toast({
-        title: 'خطأ',
-        description: 'فشل في تصدير البيانات',
+        title: t('settings.dataBackup.k8'),
+        description: t('settings.dataBackup.k78'),
         variant: 'destructive',
       });
     }
@@ -105,8 +107,8 @@ export default function DataBackupManager() {
       
       if (!preview) {
         toast({
-          title: 'خطأ',
-          description: 'تنسيق الملف غير صحيح',
+          title: t('settings.dataBackup.k8'),
+          description: t('settings.dataBackup.k79'),
           variant: 'destructive',
         });
         return;
@@ -118,8 +120,8 @@ export default function DataBackupManager() {
       setShowPreviewDialog(true);
     } catch {
       toast({
-        title: 'خطأ',
-        description: 'فشل في قراءة الملف',
+        title: t('settings.dataBackup.k8'),
+        description: t('settings.dataBackup.k80'),
         variant: 'destructive',
       });
     }
@@ -150,22 +152,22 @@ export default function DataBackupManager() {
       if (result.success) {
         setImportSuccess(true);
         toast({
-          title: 'نجاح',
+          title: t('settings.dataBackup.k81'),
           description: result.message,
         });
         // Reload after short delay
         setTimeout(() => window.location.reload(), 1500);
       } else {
         toast({
-          title: 'خطأ',
+          title: t('settings.dataBackup.k8'),
           description: result.message,
           variant: 'destructive',
         });
       }
     } catch {
       toast({
-        title: 'خطأ',
-        description: 'فشل في استيراد البيانات',
+        title: t('settings.dataBackup.k8'),
+        description: t('settings.dataBackup.k82'),
         variant: 'destructive',
       });
     } finally {
@@ -193,19 +195,13 @@ export default function DataBackupManager() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <FileJson className="h-5 w-5" />
-            النسخ الاحتياطي
-          </CardTitle>
-          <CardDescription>
-            تصدير واستيراد بياناتك كملف JSON محلي
-          </CardDescription>
+            <FileJson className="h-5 w-5" />{t('settings.dataBackup.m13')}</CardTitle>
+          <CardDescription>{t('settings.dataBackup.m14')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex flex-wrap gap-3">
             <Button onClick={handleExport} variant="outline">
-              <Download className="h-4 w-4 ml-2" />
-              تصدير البيانات
-            </Button>
+              <Download className="h-4 w-4 ml-2" />{t('settings.dataBackup.m15')}</Button>
             
             <Button 
               onClick={handleImportClick} 
@@ -219,7 +215,7 @@ export default function DataBackupManager() {
               ) : (
                 <Upload className="h-4 w-4 ml-2" />
               )}
-              استيراد من ملف
+              {t('settings.dataBackup.importFile')}
             </Button>
             
             <input
@@ -231,9 +227,7 @@ export default function DataBackupManager() {
             />
           </div>
           
-          <p className="text-sm text-muted-foreground">
-            يتضمن التصدير: المنشورات، التقارير، خرائط الطريق، التصنيفات، الوسوم، والمجموعات
-          </p>
+          <p className="text-sm text-muted-foreground">{t('settings.dataBackup.m16')}</p>
         </CardContent>
       </Card>
 
@@ -242,12 +236,8 @@ export default function DataBackupManager() {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <FileText className="h-5 w-5" />
-              معاينة الملف
-            </DialogTitle>
-            <DialogDescription>
-              محتوى ملف النسخة الاحتياطية
-            </DialogDescription>
+              <FileText className="h-5 w-5" />{t('settings.dataBackup.m17')}</DialogTitle>
+            <DialogDescription>{t('settings.dataBackup.m18')}</DialogDescription>
           </DialogHeader>
           
           {filePreview && (
@@ -255,15 +245,15 @@ export default function DataBackupManager() {
               {/* File Info */}
               <div className="rounded-lg border bg-muted/50 p-3 space-y-1">
                 <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">اسم الملف:</span>
+                  <span className="text-muted-foreground">{t('settings.dataBackup.k92')}</span>
                   <span className="font-medium truncate max-w-[200px]">{pendingFile?.name}</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">الإصدار:</span>
+                  <span className="text-muted-foreground">{t('settings.dataBackup.k93')}</span>
                   <span>{filePreview.version}</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">تاريخ التصدير:</span>
+                  <span className="text-muted-foreground">{t('settings.dataBackup.k94')}</span>
                   <span dir="ltr">{new Date(filePreview.exportedAt).toLocaleDateString('ar-SA')}</span>
                 </div>
               </div>
@@ -271,20 +261,20 @@ export default function DataBackupManager() {
               {/* Stats */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <h4 className="font-medium">محتوى الملف</h4>
-                  <Badge variant="default">{filePreview.totalItems} عنصر</Badge>
+                  <h4 className="font-medium">{t('settings.dataBackup.k95')}</h4>
+                  <Badge variant="default">{t('settings.dataBackup.items', { count: filePreview.totalItems })}</Badge>
                 </div>
                 <ScrollArea className="h-[200px] rounded-lg border p-3">
                   <div className="divide-y">
-                    <StatItem icon={FileText} label="المنشورات" count={filePreview.stats.posts} />
-                    <StatItem icon={FolderOpen} label="التصنيفات" count={filePreview.stats.categories} />
-                    <StatItem icon={Tag} label="الوسوم" count={filePreview.stats.tags} />
-                    <StatItem icon={Code} label="الأكواد" count={filePreview.stats.snippets} />
-                    <StatItem icon={Database} label="المجموعات" count={filePreview.stats.collections} />
-                    <StatItem icon={Languages} label="اللغات" count={filePreview.stats.languages} />
-                    <StatItem icon={BookOpen} label="التقارير" count={filePreview.stats.reports} />
-                    <StatItem icon={Map} label="خرائط الطريق" count={filePreview.stats.roadmaps} />
-                    <StatItem icon={Map} label="الأقسام" count={filePreview.stats.sections} />
+                    <StatItem icon={FileText} label={t('settings.dataBackup.k83')} count={filePreview.stats.posts} />
+                    <StatItem icon={FolderOpen} label={t('settings.dataBackup.k84')} count={filePreview.stats.categories} />
+                    <StatItem icon={Tag} label={t('settings.dataBackup.k85')} count={filePreview.stats.tags} />
+                    <StatItem icon={Code} label={t('settings.dataBackup.k86')} count={filePreview.stats.snippets} />
+                    <StatItem icon={Database} label={t('settings.dataBackup.k87')} count={filePreview.stats.collections} />
+                    <StatItem icon={Languages} label={t('settings.dataBackup.k88')} count={filePreview.stats.languages} />
+                    <StatItem icon={BookOpen} label={t('settings.dataBackup.k89')} count={filePreview.stats.reports} />
+                    <StatItem icon={Map} label={t('settings.dataBackup.k90')} count={filePreview.stats.roadmaps} />
+                    <StatItem icon={Map} label={t('settings.dataBackup.k91')} count={filePreview.stats.sections} />
                   </div>
                 </ScrollArea>
               </div>
@@ -301,15 +291,11 @@ export default function DataBackupManager() {
                     setPendingFileContent('');
                     setFilePreview(null);
                   }}
-                >
-                  إلغاء
-                </Button>
+                >{t('settings.dataBackup.m7')}</Button>
                 <Button 
                   className="flex-1"
                   onClick={handleProceedToImport}
-                >
-                  متابعة الاستيراد
-                </Button>
+                >{t('settings.dataBackup.m19')}</Button>
               </div>
             </div>
           )}
@@ -320,10 +306,8 @@ export default function DataBackupManager() {
       <Dialog open={showModeDialog} onOpenChange={setShowModeDialog}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>طريقة الاستيراد</DialogTitle>
-            <DialogDescription>
-              اختر كيف تريد استيراد البيانات من الملف
-            </DialogDescription>
+            <DialogTitle>{t('settings.dataBackup.k96')}</DialogTitle>
+            <DialogDescription>{t('settings.dataBackup.m20')}</DialogDescription>
           </DialogHeader>
           <div className="grid gap-3 py-4">
             <Button
@@ -335,10 +319,8 @@ export default function DataBackupManager() {
                 <Plus className="h-5 w-5 text-primary" />
               </div>
               <div className="text-right">
-                <div className="font-medium">إضافة البيانات</div>
-                <div className="text-sm text-muted-foreground">
-                  إضافة العناصر الجديدة فقط دون حذف الموجودة
-                </div>
+                <div className="font-medium">{t('settings.dataBackup.k97')}</div>
+                <div className="text-sm text-muted-foreground">{t('settings.dataBackup.m21')}</div>
               </div>
             </Button>
             
@@ -351,10 +333,8 @@ export default function DataBackupManager() {
                 <Replace className="h-5 w-5 text-destructive" />
               </div>
               <div className="text-right">
-                <div className="font-medium">استبدال البيانات</div>
-                <div className="text-sm text-muted-foreground">
-                  حذف جميع البيانات الحالية واستبدالها بالملف
-                </div>
+                <div className="font-medium">{t('settings.dataBackup.k98')}</div>
+                <div className="text-sm text-muted-foreground">{t('settings.dataBackup.m22')}</div>
               </div>
             </Button>
           </div>
