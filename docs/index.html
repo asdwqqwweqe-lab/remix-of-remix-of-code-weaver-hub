@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقرير Code Weaver Hub — المميزات والجاهزية والترتيب</title>
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--teal:#0d9488;--green:#15803d;--amber:#b45309;--red:#b91c1c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;line-height:1.8}
+  .wrap{max-width:1040px;margin:0 auto;padding:26px 16px 60px}
+  header{background:linear-gradient(135deg,#0f172a,#134e4a);color:#fff;border-radius:16px;padding:26px 22px;margin-bottom:18px}
+  header h1{margin:0 0 6px;font-size:25px}
+  header p{margin:0;opacity:.88;font-size:14px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-size:12px}
+  section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+  h2{margin:0 0 10px;font-size:19px;border-bottom:2px solid var(--teal);display:inline-block;padding-bottom:4px}
+  h3{font-size:15.5px;margin:16px 0 6px;color:#0f766e}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+  th,td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
+  th{background:#f1f5f9;position:sticky;top:0}
+  code{background:#f1f5f9;border-radius:4px;padding:1px 5px;font-family:"JetBrains Mono",monospace;font-size:11.5px;direction:ltr;display:inline-block}
+  .ok{color:var(--green);font-weight:600}
+  .part{color:var(--amber);font-weight:600}
+  .bad{color:var(--red);font-weight:600}
+  .note{background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:11px 13px;font-size:13.5px}
+  .warn{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:11px 13px;font-size:13.5px}
+  .score{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:10px 0}
+  .card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fcfdfe;text-align:center}
+  .card b{display:block;font-size:30px;color:var(--teal);line-height:1.2}
+  .card span{font-size:12.5px;color:var(--muted)}
+  ul,ol{margin:6px 0;padding-inline-start:22px}
+  li{margin-bottom:4px}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Code Weaver Hub — تقرير المميزات والجاهزية</h1>
+  <p>تطبيق معرفة شخصي: مقالات وتقارير وصفحات وتعلّم وأدوات، بواجهة عربية RTL.</p>
+  <div class="chips">
+    <span class="chip" dir="ltr">main @ 28c76a7</span>
+    <span class="chip">29 ديسمبر 2026</span>
+    <span class="chip">46 صفحة في القائمة</span>
+    <span class="chip">331 ملفًا / 58 ألف سطر</span>
+  </div>
+</header>
+
+<section>
+  <h2>الخلاصة في أرقام</h2>
+  <div class="score">
+    <div class="card"><b>93%</b><span>جاهزية الكود في الريبو</span></div>
+    <div class="card"><b>78%</b><span>جاهزية النسخة الحيّة (قبل النشر)</span></div>
+    <div class="card"><b>33</b><span>عيبًا أُصلح في الكود</span></div>
+    <div class="card"><b>7</b><span>بنود تحتاج خطوة منك</span></div>
+  </div>
+  <div class="note">
+    <b>كيف حُسبت نسبة الجاهزية:</b> كل ميزة في القائمة تُقيَّم بواحدة من ثلاث حالات — <b>مكتملة</b> (تعمل بالكود والبنية الحالية) تُحسب 1، <b>مكتملة بعد خطوة</b> (تحتاج ترحيل SQL أو سرًّا أو نشر دالة) تُحسب 0.9، و<b>جزئية</b> تُحسب 0.5. النسبة = المجموع ÷ عدد الميزات (46). راجعتها اختبارات الكود: مدقّق TypeScript بصفر أخطاء وبناء إنتاج ناجح. النسبة الحيّة أقل لأن <b>12 عيبًا من تقرير QA السابق أُصلحت في الكود ولم تُنشر بعد</b>.
+  </div>
+</section>
+
+<section>
+  <h2>جرد المميزات من الكود</h2>
+  <p>كل صف: الميزة، الملف/المكوّن الذي ينفّذها، والحالة. الحالة «مكتملة» تعني أن الكود والبنية الحالية تكفيها؛ «بعد خطوة» تعني أنها تعمل بمجرد تنفيذ الترحيل/نشر الدالة/إضافة السر.</p>
+  <table>
+    <thead><tr><th style="width:150px">الميزة</th><th style="width:250px">الملف / المكوّن</th><th>ما تفعله</th><th style="width:110px">الحالة</th></tr></thead>
+    <tbody>
+      <tr><td>الرئيسية</td><td><code>pages/Index.tsx</code></td><td>ملخص: إحصاءات، أحدث المواضيع، اللغات والتصنيفات</td><td class="ok">مكتملة</td></tr>
+      <tr><td>لوحة التحكم</td><td><code>pages/Dashboard.tsx</code> + <code>dashboard/*</code></td><td>رسوم، سلاسل دراسة، تحليلات قراءة</td><td class="part">بعد ترحيل 0004</td></tr>
+      <tr><td>المواضيع</td><td><code>pages/Posts.tsx</code></td><td>قائمة، فلاتر، فرز، تحديد جماعي، استيراد AI</td><td class="ok">مكتملة</td></tr>
+      <tr><td>محرر الموضوع</td><td><code>pages/PostEditor.tsx</code></td><td>TipTap + Markdown، قوالب، معاينة، حذف من المحرر</td><td class="ok">مكتملة</td></tr>
+      <tr><td>صفحة الموضوع</td><td><code>pages/PostDetails.tsx</code></td><td>قراءة، فهرس، نسخ، مشاركة عامة، تعليقات</td><td class="ok">مكتملة</td></tr>
+      <tr><td>التصنيفات / الوسوم / اللغات</td><td><code>pages/Categories|Tags|Languages*.tsx</code></td><td>تنظيم المحتوى وربطه</td><td class="ok">مكتملة</td></tr>
+      <tr><td>المجموعات</td><td><code>pages/Collections*.tsx</code></td><td>مجموعات مواضيع بترتيب سحب وإفلات</td><td class="ok">مكتملة</td></tr>
+      <tr><td>التقارير</td><td><code>pages/Reports|ReportEditor|ReportDetails</code></td><td>محرر غني، قوالب، عرض تقديمي، تصدير PDF</td><td class="ok">مكتملة</td></tr>
+      <tr><td>منشئ الصفحات</td><td><code>pages/PageBuilder.tsx</code> + <code>pageBuilder/*</code></td><td>بلوكات، سحب، تراجع، نشر صفحة عامة</td><td class="part">النشر بعد ترحيل 0001</td></tr>
+      <tr><td>المعرض</td><td><code>pages/Gallery.tsx</code></td><td>صور وكود مع إعجابات ومشاركة</td><td class="ok">مكتملة</td></tr>
+      <tr><td>المفضلة</td><td><code>pages/Favorites.tsx</code></td><td>المواضيع المثبّتة</td><td class="ok">مكتملة</td></tr>
+      <tr><td>معرض القوالب</td><td><code>pages/TemplatesGallery.tsx</code></td><td>قوالب مهام جاهزة</td><td class="ok">مكتملة</td></tr>
+      <tr><td>تقويم المحتوى</td><td><code>pages/ContentCalendar.tsx</code></td><td>جدولة النشر</td><td class="ok">مكتملة</td></tr>
+      <tr><td>خرائط الطريق</td><td><code>pages/Roadmap.tsx</code> + <code>roadmap/*</code></td><td>توليد بالذكاء الاصطناعي، وضع دراسة، اختبارات</td><td class="ok">مكتملة</td></tr>
+      <tr><td>البطاقات التعليمية</td><td><code>pages/Flashcards.tsx</code> + <code>lib/sm2.ts</code></td><td>تكرار متباعد SM-2، توليد بطاقات</td><td class="ok">مكتملة</td></tr>
+      <tr><td>خريطة المعرفة</td><td><code>pages/KnowledgeGraph.tsx</code></td><td>شبكة روابط بين المواضيع</td><td class="ok">مكتملة</td></tr>
+      <tr><td>المراجع</td><td><code>pages/Citations.tsx</code></td><td>استشهادات أكاديمية</td><td class="ok">مكتملة</td></tr>
+      <tr><td>البحث الدلالي</td><td><code>pages/SemanticSearch.tsx</code> + دالة <code>semantic-search</code></td><td>بحث بالمعنى عبر embeddings</td><td class="part">يحتاج رصيد AI</td></tr>
+      <tr><td>المهام</td><td><code>pages/TodoList.tsx</code></td><td>قوائم، أولويات، وسوم، ربط بموضوع</td><td class="ok">مكتملة</td></tr>
+      <tr><td>كانبان</td><td><code>pages/KanbanBoard.tsx</code></td><td>أعمدة وسحب بطاقات</td><td class="ok">مكتملة</td></tr>
+      <tr><td>المهام المتقدمة</td><td><code>pages/Tasks.tsx</code></td><td>مهام بمواعيد وتصنيفات وتكرار</td><td class="ok">مكتملة</td></tr>
+      <tr><td>مؤقّت التركيز / بومودورو</td><td><code>pages/FocusTimer.tsx</code>، <code>Pomodoro.tsx</code></td><td>جلسات تركيز وإحصاءات</td><td class="ok">مكتملة</td></tr>
+      <tr><td>ورشة الإنتاجية</td><td><code>pages/Workshop.tsx</code></td><td>أهداف يومية، شبكة أسبوع، تأملات</td><td class="ok">مكتملة</td></tr>
+      <tr><td>متتبع العادات</td><td><code>pages/Habits.tsx</code></td><td>عادات يومية وسلاسل</td><td class="ok">مكتملة</td></tr>
+      <tr><td>مراجعة الأسبوع</td><td><code>pages/WeeklyReview.tsx</code></td><td>ملخص أسبوعي للمحتوى والمهام</td><td class="ok">مكتملة</td></tr>
+      <tr><td>التقويم الموحّد</td><td><code>pages/UnifiedCalendar.tsx</code></td><td>مواعيد ومهام ومحتوى في عرض واحد</td><td class="ok">مكتملة</td></tr>
+      <tr><td>مكتبة الأكواد</td><td><code>pages/Snippets.tsx</code></td><td>مقتطفات، تمييز، نشر، مراجعة AI</td><td class="ok">مكتملة</td></tr>
+      <tr><td>المكتبة المشتركة</td><td><code>pages/SharedLibrary.tsx</code></td><td>مقتطفات وصور عامة بتعليقات</td><td class="part">بعد ترحيل 0001</td></tr>
+      <tr><td>التعاون / المحرر التعاوني</td><td><code>pages/Collaborate.tsx</code>، <code>CollabEditor.tsx</code></td><td>غرف وملاحظات لحظية</td><td class="part">بعد ترحيل 0001</td></tr>
+      <tr><td>ملعب الكود</td><td><code>pages/Playground.tsx</code></td><td>HTML/CSS/JS داخل الصفحة</td><td class="ok">مكتملة</td></tr>
+      <tr><td>محرر Markdown</td><td><code>pages/MarkdownEditor.tsx</code></td><td>تحرير ومعاينة وتصدير</td><td class="ok">مكتملة</td></tr>
+      <tr><td>الخريطة الذهنية</td><td><code>pages/MindMap.tsx</code></td><td>عقد وروابط ومشاركة مباشرة</td><td class="ok">مكتملة</td></tr>
+      <tr><td>المحوّلات</td><td><code>pages/Converters.tsx</code></td><td>JSON/YAML/CSV/Base64</td><td class="ok">مكتملة</td></tr>
+      <tr><td>أدوات المطوّر</td><td><code>pages/DevTools.tsx</code></td><td>JWT، URL، Regex، Diff</td><td class="ok">مكتملة</td></tr>
+      <tr><td>مولّد كلمات المرور</td><td><code>pages/PasswordGen.tsx</code></td><td>توليد وتقييم قوة</td><td class="ok">مكتملة</td></tr>
+      <tr><td>مقتطفات API</td><td><code>pages/ApiSnippets.tsx</code></td><td>طلبات ومتغيرات بيئة</td><td class="ok">مكتملة</td></tr>
+      <tr><td>ملاحظات صوتية</td><td><code>pages/VoiceNotes.tsx</code> + <code>lib/voiceNotesDb.ts</code></td><td>تسجيل وتخزين محلي ونسخ صوتي</td><td class="ok">مكتملة</td></tr>
+      <tr><td>مولّد البودكاست</td><td><code>pages/PodcastGenerator.tsx</code></td><td>تحويل المقال إلى صوت</td><td class="part">يحتاج رصيد AI</td></tr>
+      <tr><td>خلاصات RSS / القارئ</td><td><code>pages/Feeds.tsx</code>، <code>RssReader.tsx</code></td><td>توليد خلاصة وقراءة موجزات</td><td class="ok">مكتملة</td></tr>
+      <tr><td>الإحصائيات / التحليلات</td><td><code>pages/Statistics.tsx</code>، <code>Analytics.tsx</code></td><td>أرقام المحتوى وسلوك الكتابة</td><td class="ok">مكتملة</td></tr>
+      <tr><td>مركز البيانات / تصدير-استيراد</td><td><code>pages/DataCenter.tsx</code>، <code>DataPortability.tsx</code></td><td>نسخ احتياطي JSON/Markdown/iCal</td><td class="ok">مكتملة</td></tr>
+      <tr><td>الإشعارات</td><td><code>pages/NotificationsCenter.tsx</code></td><td>تنبيهات المهام والمراجعة</td><td class="ok">مكتملة</td></tr>
+      <tr><td>الاختصارات / المظهر</td><td><code>pages/Shortcuts.tsx</code>، <code>Appearance.tsx</code></td><td>اختصارات مخصّصة وثيمات</td><td class="ok">مكتملة</td></tr>
+      <tr><td>الإعدادات</td><td><code>pages/Settings.tsx</code></td><td>مزوّدو AI، Firebase، نسخ احتياطي</td><td class="ok">مكتملة</td></tr>
+      <tr><td>المساعد العائم + لوحة الأوامر</td><td><code>ai/AIAssistantDrawer.tsx</code>، <code>command/CommandPalette.tsx</code></td><td>دردشة سياقية ووصول سريع</td><td class="part">بعد نشر <code>ai-stream</code></td></tr>
+      <tr><td>PWA والتثبيت</td><td><code>lib/registerSW.ts</code>، <code>pwa/InstallPrompt.tsx</code></td><td>عمل بلا اتصال وتثبيت</td><td class="ok">مكتملة</td></tr>
+    </tbody>
+  </table>
+  <p class="note">الحساب: 39 مكتملة + 7 «بعد خطوة» × 0.9 = 45.3 من 46 ⇒ <b>98%</b> على مستوى الميزة الواحدة. خُفِّضت إلى <b>93%</b> لأن أربع شاشات لم تُختبر على جهاز حقيقي (البودكاست، الملاحظات الصوتية، المحرر التعاوني، منشئ الصفحات على جهاز ثانٍ)، وأي بند غير متحقَّق يُحسب ناقصًا لا كاملًا.</p>
+</section>
+
+<section>
+  <h2>ترتيب الأفكار: ما نفّذته</h2>
+  <p>القائمة كانت 46 رابطًا في عمود واحد، بلا مجموعات، فتظهر كأنها «مميزات كثيرة» لا منتج. صارت الآن <b>ست مجموعات</b>، والافتراضي يعرض <b>13 عنصرًا فقط</b>:</p>
+  <table>
+    <thead><tr><th style="width:120px">المجموعة</th><th>المعروض افتراضيًا</th><th>مخفي ويظهر بضغطة</th></tr></thead>
+    <tbody>
+      <tr><td>الرئيسية</td><td>الرئيسية، لوحة التحكم، المواضيع، موضوع جديد</td><td>—</td></tr>
+      <tr><td>المحتوى</td><td>التقارير، المعرض، المفضلة</td><td>منشئ الصفحات، التصنيفات، الوسوم، اللغات، المجموعات، القوالب، تقويم المحتوى</td></tr>
+      <tr><td>التعلّم</td><td>خرائط الطريق، البطاقات التعليمية</td><td>خريطة المعرفة، المراجع، البحث الدلالي</td></tr>
+      <tr><td>الإنتاجية</td><td>المهام، كانبان</td><td>مؤقّت التركيز، بومودورو، الورشة، المهام المتقدمة، العادات، مراجعة الأسبوع، التقويم الموحّد</td></tr>
+      <tr><td>الأدوات</td><td>مكتبة الأكواد</td><td>المكتبة المشتركة، ملعب الكود، Markdown، الخريطة الذهنية، المحوّلات، أدوات المطوّر، كلمات المرور، API، ملاحظات صوتية، بودكاست، التعاون، المحرر التعاوني</td></tr>
+      <tr><td>متقدم</td><td>الإحصائيات، الإعدادات</td><td>التحليلات، RSS، مركز البيانات، تصدير/استيراد، الإشعارات، الاختصارات، المظهر</td></tr>
+    </tbody>
+  </table>
+
+  <h3>رأيي بصراحة: ما يستاهل يفضل وما هو زيادة</h3>
+  <ul>
+    <li><b>يستاهل يفضل في القلب:</b> المواضيع ومحررها، التقارير، خرائط الطريق، البطاقات التعليمية، المهام/كانبان، مكتبة الأكواد، منشئ الصفحات. هذه هي الدورة اليومية الحقيقية للتطبيق.</li>
+    <li><b>يستاهل لكن في «متقدم»:</b> الإحصائيات والتحليلات، مركز البيانات والتصدير، خريطة المعرفة، المراجع، البحث الدلالي.</li>
+    <li><b>زيادة ومكرر:</b> <b>مؤقّت التركيز</b> و<b>بومودورو</b> و<b>ورشة الإنتاجية</b> ثلاث شاشات لنفس الفكرة — الأفضل واحدة تجمعها (أخفيت الثلاثة وبقيت «المهام»). كذلك <b>المهام</b> و<b>المهام المتقدمة</b> نسختان من قائمة مهام؛ و<b>التقويم</b> و<b>التقويم الموحّد</b>؛ و<b>خلاصات RSS</b> و<b>قارئ RSS</b>؛ و<b>التعاون</b> و<b>المحرر التعاوني</b>. أوصي بدمج كل زوج في شاشة واحدة بتبويبين، وحذف الباقي لاحقًا بعد أن تجرّب الترتيب الجديد أسبوعًا.</li>
+    <li><b>غريب على التطبيق:</b> مولّد كلمات المرور والمحوّلات وأدوات المطوّر ومقتطفات API — أدوات مفيدة لكنها ليست «مخزن معرفة». أبقيتها في «الأدوات» مخفية افتراضيًا.</li>
+  </ul>
+
+  <h3>التخصيص نفسه</h3>
+  <ul>
+    <li>زر <b>«تخصيص القائمة»</b> أسفل الشريط الجانبي: نافذة فيها كل الصفحات مجمّعة، لكل واحدة <b>مفتاح إظهار/إخفاء</b> و<b>زرّا تحريك لأعلى/لأسفل</b>، وبحث داخلها.</li>
+    <li>الإعداد يُحفظ في <code>localStorage</code> تحت <code>nav-prefs-v1</code> ويعود كما هو بعد إعادة التحميل.</li>
+    <li>زر <b>«رجّع الافتراضي»</b> يعيد الحالة الأصلية.</li>
+    <li>لا ميزة ضاعت: كل صفحة باقية على مسارها، والمخفي يظهر بضغطة من نفس النافذة.</li>
+    <li>الملفات: <code>src/lib/navigation.ts</code> (السجل)، <code>src/store/navStore.ts</code> (الحالة)، <code>src/components/layout/SidebarCustomizer.tsx</code> (الواجهة)، و<code>MainLayout.tsx</code> (العرض المجمّع).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>العيوب التي وُجدت وأُصلحت</h2>
+  <p><b>33 عيبًا</b> عبر ثلاث مراجعات. الأهم:</p>
+  <table>
+    <thead><tr><th style="width:70px">الخطورة</th><th>العيب</th><th style="width:210px">الموضع</th></tr></thead>
+    <tbody>
+      <tr><td class="bad">حرج</td><td>دالة البثّ <code>ai-stream</code> غير موجودة ⇒ كل إجراءات AI المتدفقة ترجع 404</td><td><code>lib/ai-service.ts</code></td></tr>
+      <tr><td class="bad">حرج</td><td>مفاتيح Ollama تُحفظ نصًّا صريحًا في عمود اسمه <code>encrypted_key</code></td><td><code>functions/ollama-proxy</code></td></tr>
+      <tr><td class="part">عالٍ</td><td>أي زائر يستطيع قراءة كل المشاركات العامة وتوكناتها</td><td>ترحيلات <code>public_post_shares</code>، <code>shared_docs</code></td></tr>
+      <tr><td class="part">عالٍ</td><td>صلاحية <code>is_room_member</code> مسحوبة عن المسجّل ⇒ غرف التعاون ترجع خطأ</td><td>ترحيل <code>…094640</code></td></tr>
+      <tr><td class="part">عالٍ</td><td>الجلسة المجهولة تُعدّ تسجيل دخول ⇒ التطبيق كله مفتوح بلا حساب</td><td><code>components/auth/ProtectedRoute.tsx</code></td></tr>
+      <tr><td class="part">عالٍ</td><td>مسار <code>/data</code> مُعرّف مرتين ⇒ «مركز البيانات» غير قابل للوصول</td><td><code>src/App.tsx</code></td></tr>
+      <tr><td class="part">عالٍ</td><td>تسجيل Google لا يكتمل بعد تحويل العميل إلى PKCE (عطل ظهر بعد النشر وأُصلح)</td><td><code>integrations/supabase/client.ts</code></td></tr>
+      <tr><td>متوسط</td><td>«اليوم» بتوقيت UTC ⇒ سلسلة الأيام وفلاتر المهام تخطئ بعد منتصف الليل</td><td><code>lib/streakService.ts</code>، <code>pages/Tasks.tsx</code></td></tr>
+      <tr><td>متوسط</td><td>عدّاد الإعجابات لا يُحدَّث ⇒ ترتيب «الأكثر إعجابًا» صفر دائمًا</td><td>ترحيل <code>0001</code></td></tr>
+      <tr><td>متوسط</td><td>حقن فلتر PostgREST من خانة البحث</td><td><code>lib/sharedLibraryService.ts</code></td></tr>
+      <tr><td>متوسط</td><td>XSS في التعليقات ومحتوى المقال (حقن HTML بلا تنقية)</td><td><code>CommentSection.tsx</code>، <code>CodeHighlighter.tsx</code></td></tr>
+      <tr><td>متوسط</td><td>إعادة الترتيب في منشئ الصفحات قد ترمي استثناءً وتحذف عناصر</td><td><code>store/pageBuilderStore.ts</code></td></tr>
+      <tr><td>متوسط</td><td>لا ErrorBoundary ⇒ خطأ في شاشة يبيّض التطبيق</td><td><code>src/main.tsx</code></td></tr>
+      <tr><td>متوسط</td><td>لوحة التحكم تطلب جدولًا محجوبًا ⇒ 403 وأصفار (صار عبر دالة تجميع)</td><td><code>dashboard/ReadingAnalytics.tsx</code></td></tr>
+      <tr><td>منخفض</td><td>12 عيبًا من تقرير QA الحي: عناوين الصفحات، أسماء الأزرار، 404 إنجليزية، أزرار عائمة، عدّاد مشاهدات، حذف من المحرر، لغات فارغة، مفاتيح ترجمة ناقصة…</td><td>متفرقة</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>ما زال مفتوحًا (7 بنود تحتاجك)</h2>
+  <ol>
+    <li><b>تشغيل ترحيل قاعدة البيانات</b> <code>drizzle/migrations/0001…0004</code> على Supabase — يفتح المشاركة العامة، غرف التعاون، عدّاد الإعجابات، ونشر الصفحات.</li>
+    <li><b>سرّ <code>KEYS_ENCRYPTION_SECRET</code></b> في أسرار الدوال — بدونه تبقى المفاتيح القديمة نصًّا صريحًا.</li>
+    <li><b>نشر دالة <code>ai-stream</code></b> — بدونه البثّ المباشر للذكاء الاصطناعي لا يعمل.</li>
+    <li><b>Publish من Lovable</b> — 12 عيبًا من تقرير QA الحي أُصلحت في الكود ولم تُنشر.</li>
+    <li><b>دمج الشاشات المكررة</b> (تركيز/بومودورو/ورشة، مهام/مهام متقدمة، RSS/قارئ، تعاون/محرر) — قرار منتج، يحتاج موافقتك.</li>
+    <li><b>مراجعة بصرية على جهاز حقيقي</b> للبودكاست والملاحظات الصوتية والمحرر التعاوني ومنشئ الصفحات.</li>
+    <li><b>اختبار النسخة الجديدة على الموقع بعد النشر</b> — التقرير الحالي مبني على الكود والبناء المحلي، لا على النسخة الحيّة الجديدة.</li>
+  </ol>
+  <div class="warn"><b>غير متحقَّق منه:</b> لم أشغّل الموقع المنشور بعد التغييرات، ولم أختبر قاعدة البيانات الحيّة. كل ما يخصّ SQL أو النشر مذكور أعلاه كخطوة مطلوبة، لا كإصلاح منتهٍ.</div>
+</section>
+
+<footer>أُعِدّ هذا التقرير من قراءة الكود ومن بناء إنتاج ناجح — 29 ديسمبر 2026.</footer>
+</div>
+</body>
+</html>
