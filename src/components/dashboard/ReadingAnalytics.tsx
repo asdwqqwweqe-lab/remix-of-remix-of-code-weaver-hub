@@ -49,7 +49,13 @@ export default function ReadingAnalytics() {
   useEffect(() => {
     let mounted = true;
     (async () => {
-      const { data, error } = await supabase.rpc('get_reading_stats', { p_days: 30 });
+      const typedClient = supabase as unknown as {
+        rpc: (
+          functionName: string,
+          args: { p_days: number },
+        ) => Promise<{ data: unknown; error: unknown }>;
+      };
+      const { data, error } = await typedClient.rpc('get_reading_stats', { p_days: 30 });
       if (!mounted) return;
       if (error || !data) {
         setUnavailable(true);

@@ -1,5 +1,5 @@
 import {
-  Home, BarChart3, FileText, Plus, FolderOpen, Tag, Code, Map, LayoutTemplate, Layers,
+  Home, BarChart3, FileText, Plus, FolderOpen, Tag, Code, Map as MapIcon, LayoutTemplate, Layers,
   BookOpen, Image, ListTodo, BookMarked, Network, CalendarDays, Rss, Users2, Database,
   Timer, Kanban, FileCode, GitBranch, Mic, GraduationCap, Flame, Repeat, Keyboard,
   CheckSquare, KeyRound, Send, Sparkles, Wrench, Zap, Star, CalendarCheck, Download,
@@ -56,7 +56,7 @@ export const NAV_ITEMS: NavItemDef[] = [
   { id: 'calendar', path: '/calendar', icon: CalendarDays, ar: 'تقويم المحتوى', en: 'Content calendar', group: 'content', defaultVisible: false },
 
   // Learning
-  { id: 'roadmap', path: '/roadmap', icon: Map, ar: 'خريطة الطريق', en: 'Roadmap', group: 'learn', defaultVisible: true },
+  { id: 'roadmap', path: '/roadmap', icon: MapIcon, ar: 'خريطة الطريق', en: 'Roadmap', group: 'learn', defaultVisible: true },
   { id: 'flashcards', path: '/flashcards', icon: GraduationCap, ar: 'البطاقات التعليمية', en: 'Flashcards', group: 'learn', defaultVisible: true },
   { id: 'graph', path: '/graph', icon: Network, ar: 'خريطة المعرفة', en: 'Knowledge graph', group: 'learn', defaultVisible: false },
   { id: 'citations', path: '/citations', icon: BookMarked, ar: 'المراجع', en: 'Citations', group: 'learn', defaultVisible: false },
