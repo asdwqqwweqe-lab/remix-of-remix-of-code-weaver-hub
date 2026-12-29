@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useState, lazy, Suspense } from 'react';
+import { ReactNode, useEffect, useMemo, useState, lazy, Suspense } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -55,6 +55,9 @@ import {
   Database, Timer, Kanban, FileCode, GitBranch, Mic, Flame, Repeat, GraduationCap, CheckSquare, KeyRound, Send, Sparkles, Wrench, Zap,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { NAV_GROUPS, NAV_ITEM_BY_ID } from '@/lib/navigation';
+import { resolveNavOrder, useNavStore } from '@/store/navStore';
+import SidebarCustomizer from '@/components/layout/SidebarCustomizer';
 
 interface MainLayoutProps {
   children: ReactNode;
@@ -106,54 +109,16 @@ const MainLayout = ({ children }: MainLayoutProps) => {
     localStorage.setItem(SIDEBAR_COLLAPSED_KEY, sidebarCollapsed.toString());
   }, [sidebarCollapsed]);
 
-  const navItems = [
-    { path: '/', icon: Home, label: t('nav.home') },
-    { path: '/dashboard', icon: BarChart3, label: language === 'ar' ? 'لوحة التحكم' : 'Dashboard' },
-    { path: '/posts', icon: FileText, label: t('nav.posts') },
-    { path: '/posts/new', icon: Plus, label: t('nav.newPost') },
-    { path: '/categories', icon: FolderOpen, label: t('nav.categories') },
-    { path: '/tags', icon: Tag, label: t('nav.tags') },
-    { path: '/languages', icon: Code, label: t('nav.programmingLanguages') },
-    { path: '/roadmap', icon: Map, label: language === 'ar' ? 'خريطة الطريق' : 'Roadmap' },
-    { path: '/reports', icon: ReportIcon, label: language === 'ar' ? 'التقارير' : 'Reports' },
-    { path: '/page-builder', icon: LayoutTemplate, label: language === 'ar' ? 'منشئ الصفحات' : 'Page Builder' },
-    { path: '/snippets', icon: Layers, label: t('nav.snippets') },
-    { path: '/collections', icon: BookOpen, label: t('nav.collections') },
-    { path: '/gallery', icon: Image, label: language === 'ar' ? 'المعرض' : 'Gallery' },
-    { path: '/todo', icon: ListTodo, label: language === 'ar' ? 'المهام' : 'Todo' },
-    { path: '/citations', icon: BookMarked, label: language === 'ar' ? 'المراجع' : 'Citations' },
-    { path: '/graph', icon: Network, label: language === 'ar' ? 'خريطة المعرفة' : 'Knowledge Graph' },
-    { path: '/calendar', icon: CalendarDays, label: language === 'ar' ? 'تقويم المحتوى' : 'Content Calendar' },
-    { path: '/feeds', icon: Rss, label: language === 'ar' ? 'خلاصات RSS' : 'RSS Feeds' },
-    { path: '/reader', icon: Rss, label: language === 'ar' ? 'قارئ RSS' : 'RSS Reader' },
-    { path: '/library', icon: Users2, label: language === 'ar' ? 'المكتبة المشتركة' : 'Shared Library' },
-    { path: '/collaborate', icon: Users2, label: language === 'ar' ? 'التعاون' : 'Collaborate' },
-    { path: '/data', icon: Database, label: language === 'ar' ? 'مركز البيانات' : 'Data Center' },
-    { path: '/playground', icon: Code, label: language === 'ar' ? 'ملعب الكود' : 'Playground' },
-    { path: '/pomodoro', icon: Timer, label: language === 'ar' ? 'مؤقّت التركيز' : 'Focus Timer' },
-    { path: '/kanban', icon: Kanban, label: language === 'ar' ? 'كانبان' : 'Kanban' },
-    { path: '/markdown', icon: FileCode, label: language === 'ar' ? 'محرر Markdown' : 'Markdown Editor' },
-    { path: '/mindmap', icon: GitBranch, label: language === 'ar' ? 'خريطة ذهنية' : 'Mind Map' },
-    { path: '/voice-notes', icon: Mic, label: language === 'ar' ? 'ملاحظات صوتية' : 'Voice Notes' },
-    { path: '/flashcards', icon: GraduationCap, label: language === 'ar' ? 'البطاقات التعليمية' : 'Flashcards' },
-    { path: '/habits', icon: Flame, label: language === 'ar' ? 'متتبع العادات' : 'Habits' },
-    { path: '/converters', icon: Repeat, label: language === 'ar' ? 'المحوّلات' : 'Converters' },
-    { path: '/shortcuts', icon: Keyboard, label: language === 'ar' ? 'الاختزالات' : 'Shortcuts' },
-    { path: '/tasks', icon: CheckSquare, label: language === 'ar' ? 'المهام المتقدمة' : 'Advanced Tasks' },
-    { path: '/password', icon: KeyRound, label: language === 'ar' ? 'مولّد كلمات المرور' : 'Password Gen' },
-    { path: '/focus', icon: Timer, label: language === 'ar' ? 'تركيز متقدم' : 'Focus Pro' },
-    { path: '/api-snippets', icon: Send, label: language === 'ar' ? 'مقتطفات API' : 'API Snippets' },
-    { path: '/appearance', icon: Sparkles, label: language === 'ar' ? 'المظهر' : 'Appearance' },
-    { path: '/analytics', icon: BarChart3, label: language === 'ar' ? 'التحليلات' : 'Analytics' },
-    { path: '/devtools', icon: Wrench, label: language === 'ar' ? 'أدوات المطوّر' : 'Dev Tools' },
-    { path: '/workshop', icon: Zap, label: language === 'ar' ? 'ورشة الإنتاجية' : 'Workshop' },
-    { path: '/favorites', icon: Star, label: t('nav.favorites') },
-    { path: '/statistics', icon: BarChart3, label: t('nav.statistics') },
-    { path: '/weekly-review', icon: CalendarCheck, label: language === 'ar' ? 'مراجعة الأسبوع' : 'Weekly Review' },
-    { path: '/templates', icon: LayoutTemplate, label: language === 'ar' ? 'معرض القوالب' : 'Templates' },
-    { path: '/export-import', icon: Download, label: language === 'ar' ? 'تصدير/استيراد' : 'Export/Import' },
-    { path: '/settings', icon: Settings, label: language === 'ar' ? 'الإعدادات' : 'Settings' },
-  ];
+  // Sidebar contents come from lib/navigation + the user's own preferences
+  const { order: navOrder, hidden: navHidden } = useNavStore();
+  const navItems = useMemo(
+    () =>
+      resolveNavOrder(navOrder)
+        .filter((id) => !navHidden.includes(id))
+        .map((id) => NAV_ITEM_BY_ID.get(id))
+        .filter((item): item is NonNullable<typeof item> => Boolean(item)),
+    [navOrder, navHidden]
+  );
 
   return (
     <div className="min-h-screen bg-background flex">
@@ -195,32 +160,50 @@ const MainLayout = ({ children }: MainLayoutProps) => {
         {/* Navigation */}
         <ScrollArea className="flex-1 py-4">
           <nav className={cn("space-y-1", sidebarCollapsed ? "px-2" : "px-3")}>
-            {navItems.map((item) => {
-              const isActive = location.pathname === item.path;
+            {NAV_GROUPS.map((group) => {
+              const items = navItems.filter((item) => item.group === group.id);
+              if (items.length === 0) return null;
               return (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  onClick={() => setSidebarOpen(false)}
-                  title={sidebarCollapsed ? item.label : undefined}
-                  className={cn(
-                    "flex items-center gap-3 rounded-lg transition-colors",
-                    sidebarCollapsed ? "justify-center p-2.5" : "px-3 py-2.5",
-                    isActive
-                      ? "bg-sidebar-primary text-sidebar-primary-foreground"
-                      : "text-sidebar-foreground hover:bg-sidebar-accent"
+                <div key={group.id} className="pb-2">
+                  {!sidebarCollapsed && (
+                    <p className="px-3 pt-2 pb-1 text-[11px] font-semibold tracking-wide text-muted-foreground/70">
+                      {language === 'ar' ? group.ar : group.en}
+                    </p>
                   )}
-                >
-                  <item.icon className="w-5 h-5 shrink-0" />
-                  {!sidebarCollapsed && <span className="font-medium">{item.label}</span>}
-                </Link>
+                  {items.map((item) => {
+                    const isActive =
+                      item.path === '/'
+                        ? location.pathname === '/'
+                        : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`);
+                    const label = language === 'ar' ? item.ar : item.en;
+                    return (
+                      <Link
+                        key={item.id}
+                        to={item.path}
+                        onClick={() => setSidebarOpen(false)}
+                        title={sidebarCollapsed ? label : undefined}
+                        className={cn(
+                          "flex items-center gap-3 rounded-lg transition-colors",
+                          sidebarCollapsed ? "justify-center p-2.5" : "px-3 py-2.5",
+                          isActive
+                            ? "bg-sidebar-primary text-sidebar-primary-foreground"
+                            : "text-sidebar-foreground hover:bg-sidebar-accent"
+                        )}
+                      >
+                        <item.icon className="w-5 h-5 shrink-0" />
+                        {!sidebarCollapsed && <span className="font-medium">{label}</span>}
+                      </Link>
+                    );
+                  })}
+                </div>
               );
             })}
           </nav>
         </ScrollArea>
 
         {/* Sidebar Footer */}
-        <div className="p-3 border-t border-sidebar-border">
+        <div className="p-3 border-t border-sidebar-border space-y-2">
+          <SidebarCustomizer collapsed={sidebarCollapsed} />
           <div className={cn("flex items-center", sidebarCollapsed ? "flex-col gap-2" : "gap-2")}>
             <Button aria-label="Language"
               variant="ghost"
